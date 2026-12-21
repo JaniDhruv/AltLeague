@@ -1,5 +1,12 @@
 # Task completion log
 
+## A2.2: China and Netherlands full-field core comparison (2026-12-22)
+
+- Added independent session expectations and comparison report; coverage now distinguishes the two matched sessions from the 28 pending sessions.
+- Validation: all 40 entrants matched on car, position/status, constructor, points and available lap counts using the tested A2.1 helper. Three unpublished China DSQ lap counts were explicitly excluded. Report has zero differences.
+- Source mappings and audit-only blank-points policy are documented in the data-audit README. Times/gaps/causes/penalty history were not checked. A2 remains open.
+- This task adds evidence, not new production behavior. A2.1's seven tests were rerun before commit.
+
 ## A2.1: offline classification comparison utility (2026-12-22)
 
 - Added a dependency-free audit helper using installed Node v22.18.0; this does not select the product stack.

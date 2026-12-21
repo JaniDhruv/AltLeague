@@ -39,6 +39,14 @@ Additional evidence artifacts:
 
 The coverage CSV is a review snapshot, not a production importer output. Initialize it once and preserve future curated review state separately from regenerated source counts.
 
+### Session reconciliation progress
+
+`2025-session-oracles.json` holds hand-transcribed official expectations for China and Netherlands GP classifications. `2025-session-reconciliation.json` records 40 matched entries, comparing car identity, position/status, constructor, points and published lap counts. Three China DSQ lap counts are unpublished and excluded from lap comparison. Elapsed times, gaps, detailed retirement causes and penalty histories are outside this comparison. The other 28 sessions remain pending.
+
+Audit normalization: numeric F1DB positions remain numeric even when `reasonRetired` is populated; unclassified `DNF` maps to official `NC`; official `DQ` maps to `DSQ`. Blank F1DB points were treated as zero only for these reviewed non-scoring rows; blank points in a numeric top-ten position were rejected. This is an evidence comparison, not the production normalization contract.
+
+The offline comparator runs on normalized records and is covered by `node --test scripts/tests/reconcile-results.test.mjs` (Node v22.18.0 used). Audit-only normalization was performed with PowerShell `Import-Csv`; local normalized inputs are in ignored `data/raw/reconciliation-input.json`. Official expected values were entered independently from source pages rather than derived from the F1DB results.
+
 All review rows start unreviewed. Mechanical-looking strings remain ambiguous until corroborated; no row is automatically promoted to MECHANICAL_CONFIRMED. DSQ/DNS are eligibility statuses, independent of causal taxonomy.
 
 ## Next gates

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-22",
+  "columns": ["car", "position", "team", "laps", "points"],
+  "provenance": "Hand-transcribed factual expectations from official result pages. Team names mapped to F1DB IDs. DQ maps to DSQ; NC remains NC. Null laps means unpublished, not zero. Only these fields are reconciled.",
+  "sessions": [
+    {
+      "raceId": "1127", "session": "race", "grandPrixId": "china",
+      "url": "https://www.formula1.com/en/results/2025/races/1255/china/race-result",
+      "rows": [
+        [81,1,"mclaren",56,25],[4,2,"mclaren",56,18],
+        [63,3,"mercedes",56,15],[1,4,"red-bull",56,12],
+        [31,5,"haas",56,10],[12,6,"mercedes",56,8],
+        [23,7,"williams",56,6],[87,8,"haas",56,4],
+        [18,9,"aston-martin",56,2],[55,10,"williams",56,1],
+        [6,11,"racing-bulls",56,0],[30,12,"red-bull",56,0],
+        [7,13,"alpine",56,0],[5,14,"kick-sauber",55,0],
+        [27,15,"kick-sauber",55,0],[22,16,"racing-bulls",55,0],
+        [14,"NC","aston-martin",4,0],[16,"DSQ","ferrari",null,0],
+        [44,"DSQ","ferrari",null,0],[10,"DSQ","alpine",null,0]
+      ]
+    },
+    {
+      "raceId": "1140", "session": "race", "grandPrixId": "netherlands",
+      "url": "https://www.formula1.com/en/results/2025/races/1267/netherlands/race-result",
+      "rows": [
+        [81,1,"mclaren",72,25],[1,2,"red-bull",72,18],
+        [6,3,"racing-bulls",72,15],[63,4,"mercedes",72,12],
+        [23,5,"williams",72,10],[87,6,"haas",72,8],
+        [18,7,"aston-martin",72,6],[14,8,"aston-martin",72,4],
+        [22,9,"red-bull",72,2],[31,10,"haas",72,1],
+        [43,11,"alpine",72,0],[30,12,"racing-bulls",72,0],
+        [55,13,"williams",72,0],[27,14,"kick-sauber",72,0],
+        [5,15,"kick-sauber",72,0],[12,16,"mercedes",72,0],
+        [10,17,"alpine",72,0],[4,18,"mclaren",64,0],
+        [16,"NC","ferrari",52,0],[44,"NC","ferrari",22,0]
+      ]
+    }
+  ]
+}
