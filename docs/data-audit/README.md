@@ -32,6 +32,13 @@ Generated files:
 - `2025-summary.json`: counts, retirement labels and initial transfer records.
 - `2025-retirement-review.csv`: race and sprint exceptions, including classified retirements, for evidence review.
 
+Additional evidence artifacts:
+
+- `2025-official-oracles.json`: independently transcribed official final standings and China sprint expectations, with source links.
+- `2025-session-coverage.csv`: initial 30-session inventory, derived by grouping the pinned race/sprint CSVs by race ID and session. Every session has 20 rows and 20 distinct driver IDs. Exception counts include retirement reasons and nonnumeric result statuses. Official reconciliation and retirement review are pending; telemetry has not been acquired. The existing F1DB attribution above applies to this derived inventory.
+
+The coverage CSV is a review snapshot, not a production importer output. Initialize it once and preserve future curated review state separately from regenerated source counts.
+
 All review rows start unreviewed. Mechanical-looking strings remain ambiguous until corroborated; no row is automatically promoted to MECHANICAL_CONFIRMED. DSQ/DNS are eligibility statuses, independent of causal taxonomy.
 
 ## Next gates

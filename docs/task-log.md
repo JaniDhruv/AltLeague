@@ -1,5 +1,11 @@
 # Task completion log
 
+## A3.1: complete session coverage inventory
+
+- Created `data-audit/2025-session-coverage.csv` from the pinned source, one row per GP/sprint session with counts and explicit pending review states.
+- Validation: PowerShell assertions passed for 30 sessions and 20 unique driver IDs per session. Raw result availability is not labelled official verification; telemetry is not acquired.
+- Parent A3 remains open for reviewed rules profiles, retirement evidence and completed official reconciliation. Evidence-only snapshot; no production TDD cycle claimed.
+
 ## A1.2: regulation edition inventory
 
 - Checked FIA archive entries for 2025 Issues 1–5; inspected Issue 4 scoring/countback/classification provisions against the existing Issue 5 ledger.
