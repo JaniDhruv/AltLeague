@@ -1,0 +1,32 @@
+{
+  "season": 2025,
+  "status": "manually_transcribed_official_expectations",
+  "sources": {
+    "drivers": "https://www.formula1.com/en/results/2025/drivers",
+    "constructors": "https://www.formula1.com/en/results/2025/team",
+    "chinaSprint": "https://www.formula1.com/en/results/2025/races/1255/china/sprint-results"
+  },
+  "driverStandings": [
+    ["lando-norris",423], ["max-verstappen",421], ["oscar-piastri",410],
+    ["george-russell",319], ["charles-leclerc",242], ["lewis-hamilton",156],
+    ["kimi-antonelli",150], ["alexander-albon",73], ["carlos-sainz-jr",64],
+    ["fernando-alonso",56], ["nico-hulkenberg",51], ["isack-hadjar",51],
+    ["oliver-bearman",41], ["liam-lawson",38], ["esteban-ocon",38],
+    ["lance-stroll",33], ["yuki-tsunoda",33], ["pierre-gasly",22],
+    ["gabriel-bortoleto",19], ["franco-colapinto",0], ["jack-doohan",0]
+  ],
+  "constructorStandings": [
+    ["mclaren",833], ["mercedes",469], ["red-bull",451], ["ferrari",398],
+    ["williams",137], ["racing-bulls",92], ["aston-martin",89],
+    ["haas",79], ["kick-sauber",70], ["alpine",22]
+  ],
+  "transfer": {
+    "driverId": "yuki-tsunoda",
+    "chinaSprintPosition": 6,
+    "chinaSprintConstructor": "racing-bulls",
+    "chinaSprintPoints": 3,
+    "seasonPoints": 33,
+    "expectedConstructorContributions": {"racing-bulls":3,"red-bull":30}
+  },
+  "notes": "Arrays are in official championship order. IDs map names to F1DB identifiers. Points/order expectations were transcribed from official pages, not calculated by the engine. Contribution split is a hand-worked expectation requiring event-wise replay. This is not a complete session reconciliation."
+}

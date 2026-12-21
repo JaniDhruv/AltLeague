@@ -1,5 +1,12 @@
 # Task completion log
 
+## A6.1: official standings and transfer expectations
+
+- Added manually transcribed official driver/constructor points and ordering in `data-audit/2025-official-oracles.json` with source URLs.
+- Independently checked the China sprint: Tsunoda P6, Racing Bulls, three points.
+- Validation: PowerShell JSON parse and row-by-row comparison with the pinned F1DB standings: 21/21 drivers and 10/10 constructors matched; sprint example matched. No scoring engine used or claimed.
+- Parent A6 remains open: remaining scenario fixtures and full tie-break explanations still need verification. This is evidence work, not a production TDD cycle.
+
 ## Workflow: task-sized commits
 
 - Change: record one local commit per completed task or explicitly scoped subtask, with green tests for production changes.

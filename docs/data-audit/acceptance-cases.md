@@ -16,7 +16,7 @@ Given final corrected results containing Hamilton, Leclerc and Gasly as DSQ, att
 
 ## Historical transfer: event-specific constructor
 
-For Lawson/Tsunoda, rounds 1–2 use Red Bull/Racing Bulls respectively; round 3 uses Racing Bulls/Red Bull. Driver totals accumulate across transfers. Every race and sprint contribution goes to that event's constructor. Verify the supplied three-point sprint attribution against official results before freezing numerical totals.
+For Lawson/Tsunoda, rounds 1–2 use Red Bull/Racing Bulls respectively; round 3 uses Racing Bulls/Red Bull. Driver totals accumulate across transfers. Every race and sprint contribution goes to that event's constructor. Formula 1's official China sprint result confirms Tsunoda P6, Racing Bulls, three points. Official final standings show Tsunoda 33, Red Bull 451 and Racing Bulls 92. Expectations and source URLs are frozen in `2025-official-oracles.json`; independent event-by-event replay is still required.
 
 ## First TDD sequence
 
