@@ -1,5 +1,11 @@
 # Task completion log
 
+## A1.2: regulation edition inventory
+
+- Checked FIA archive entries for 2025 Issues 1–5; inspected Issue 4 scoring/countback/classification provisions against the existing Issue 5 ledger.
+- Recorded the amendment-text extraction caveat and independent official confirmation of fastest-lap bonus removal.
+- Validation: source review with exact URLs in official-evidence.md; no production code. A1 remains open for event applicability, sanctions and distance adjustments.
+
 ## A6.1: official standings and transfer expectations
 
 - Added manually transcribed official driver/constructor points and ordering in `data-audit/2025-official-oracles.json` with source URLs.

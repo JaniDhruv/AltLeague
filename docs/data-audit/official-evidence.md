@@ -30,8 +30,22 @@ The supplied P4 scenario remains an explicit assumption, not a forecast of Norri
 
 ## Remaining work
 
+### Regulation version inventory (A1.2)
+
+The [FIA archive](https://www.fia.com/regulation/category/110), checked on 2026-12-21, lists 2025 Sporting Issues 1–5, with Issue 4 dated February 26 and Issue 5 dated April 30. No later 2025 sporting edition is listed there; this does not exclude event-specific decisions.
+
+[Issue 4](https://www.fia.com/system/files/documents/fia_2025_formula_1_sporting_regulations_-_issue_4_-_2025-02-26.pdf) was inspected for scoring bands, countback and classification. Those inspected provisions agree with the Issue 5 ledger. Use Issue 4 as the initial pre-April-30 reference and Issue 5 afterward, subject to event-specific review.
+
+Important extraction caveat: Issue 4 extracted text contains the old fastest-lap paragraph amid amendment markup. Plain text alone cannot establish which marked passages remain operative. [Formula 1's official 2025 rule-change explanation](https://www.formula1.com/en/latest/article/from-fastest-lap-to-increased-rookie-running-7-rule-changes-you-need-to-know.pgdSMDnDyv1aJUgtcKPp6) independently confirms removal of that bonus. Do not implement a bonus from the extracted historical paragraph.
+
+This completes the edition-inventory subtask, not full A1 sign-off; distance adjustments, sanctions and event-specific applicability still need review.
+
+### Transfer and standings expectations (A6.1)
+
+`2025-official-oracles.json` now contains official final standings expectations. All 21 driver and 10 constructor rows matched F1DB on points/order. The official China sprint confirms Tsunoda's three Racing Bulls points. Source-table reconciliation does not replace independent engine replay.
+
 - Verify earlier/later regulatory issues and their applicability per event.
 - Reconcile every session against final official results, not just these initial cases.
-- Confirm the early Tsunoda sprint-point attribution and final championship totals independently.
+- Reproduce the verified Tsunoda sprint-point attribution and final championship totals using the future rules engine.
 - Propagate reviewed evidence into the retirement queue with a reproducible review-overlay mechanism; rerunning the audit must not erase curated decisions.
 - Freeze machine-readable acceptance fixtures only after the corresponding evidence is complete.
