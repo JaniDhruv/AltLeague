@@ -1,5 +1,12 @@
 # Task completion log
 
+## A2.1: offline classification comparison utility (2026-12-22)
+
+- Added a dependency-free audit helper using installed Node v22.18.0; this does not select the product stack.
+- Red: `node --test scripts/tests/reconcile-results.test.mjs` failed with ERR_MODULE_NOT_FOUND before implementation.
+- Green: the same command passed all seven tests after implementation. Cases cover mismatches, missing/unexpected entries, duplicate keys, classified retirement versus NC/DSQ, unknown official laps and invalid rows.
+- Comparison is keyed by car number within one session. It compares normalized position, team, points and published laps; null official laps are explicitly outside comparison scope. No scoring or causal inference is performed.
+
 ## A3.1: complete session coverage inventory
 
 - Created `data-audit/2025-session-coverage.csv` from the pinned source, one row per GP/sprint session with counts and explicit pending review states.
