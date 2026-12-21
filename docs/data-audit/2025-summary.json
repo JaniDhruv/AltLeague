@@ -1,0 +1,146 @@
+﻿{
+    "season":  2025,
+    "raceCount":  24,
+    "raceResultCount":  480,
+    "sprintCount":  6,
+    "sprintResultCount":  120,
+    "raceStatuses":  [
+                         {
+                             "Name":  "DNF",
+                             "Count":  46
+                         },
+                         {
+                             "Name":  "DSQ",
+                             "Count":  6
+                         },
+                         {
+                             "Name":  "DNS",
+                             "Count":  4
+                         }
+                     ],
+    "retirementReasons":  [
+                              {
+                                  "Name":  "Accident",
+                                  "Count":  11
+                              },
+                              {
+                                  "Name":  "Accident on formation lap",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Brakes",
+                                  "Count":  3
+                              },
+                              {
+                                  "Name":  "Car underweight",
+                                  "Count":  2
+                              },
+                              {
+                                  "Name":  "Illegal skid block wear",
+                                  "Count":  4
+                              },
+                              {
+                                  "Name":  "Collision damage",
+                                  "Count":  10
+                              },
+                              {
+                                  "Name":  "Collision",
+                                  "Count":  11
+                              },
+                              {
+                                  "Name":  "Engine",
+                                  "Count":  5
+                              },
+                              {
+                                  "Name":  "Fuel system",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Throttle",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Oil pressure",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Injury",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Overheating",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Transmission",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Undertray",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Chassis",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Suspension",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Hydraulics",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Handling",
+                                  "Count":  1
+                              },
+                              {
+                                  "Name":  "Puncture",
+                                  "Count":  2
+                              },
+                              {
+                                  "Name":  "Pit stop issue",
+                                  "Count":  1
+                              }
+                          ],
+    "historicalTransfers":  [
+                                {
+                                    "round":  "1",
+                                    "driverId":  "yuki-tsunoda",
+                                    "constructorId":  "racing-bulls",
+                                    "points":  ""
+                                },
+                                {
+                                    "round":  "1",
+                                    "driverId":  "liam-lawson",
+                                    "constructorId":  "red-bull",
+                                    "points":  ""
+                                },
+                                {
+                                    "round":  "2",
+                                    "driverId":  "liam-lawson",
+                                    "constructorId":  "red-bull",
+                                    "points":  ""
+                                },
+                                {
+                                    "round":  "2",
+                                    "driverId":  "yuki-tsunoda",
+                                    "constructorId":  "racing-bulls",
+                                    "points":  ""
+                                },
+                                {
+                                    "round":  "3",
+                                    "driverId":  "yuki-tsunoda",
+                                    "constructorId":  "red-bull",
+                                    "points":  ""
+                                },
+                                {
+                                    "round":  "3",
+                                    "driverId":  "liam-lawson",
+                                    "constructorId":  "racing-bulls",
+                                    "points":  ""
+                                }
+                            ],
+    "warning":  "Source audit only. No official FIA cross-check or independent scoring replay completed. Categories require human evidence review."
+}
