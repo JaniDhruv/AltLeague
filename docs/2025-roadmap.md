@@ -26,6 +26,14 @@ Initial evidence: [data audit](data-audit/README.md). A source audit is not an i
 
 ## Execution rules
 
+### Task commits
+
+Create one focused local commit per completed task. For a larger task, define named subtasks and commit each completed subtask; leave the parent unchecked until all exit criteria pass. Include the task ID in the commit message. Do not push unless requested.
+
+For production behavior, run and record the expected failing test before implementation, then run passing tests and relevant checks after implementation/refactoring. Commit tests and implementation together in a green state. Do not claim a red/green cycle without actually running both stages. Bug fixes start with a failing regression test.
+
+For evidence, data and documentation tasks, record source/consistency checks instead of artificial unit tests. Inspect the staged diff, exclude raw downloads/secrets/unrelated changes, and record any remaining limitations before committing. User authorization to make these task commits persists; no per-task confirmation is needed unless environment permissions require it.
+
 Work in dependency order: A → B → C → D → E → F. The January demo can ship after D. Modelling follows F → G → H → I. Release preparation J applies to both Core and Modelled.
 
 Every production behavior follows red → green → refactor: write its acceptance example, run a failing test and confirm the reason, implement minimally, then refactor and run relevant checks. Research spikes may explore data without production tests, but any promoted logic must pass through TDD. Record commands and outcomes in each task's completion note.
