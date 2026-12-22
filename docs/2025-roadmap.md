@@ -46,7 +46,7 @@ Do not block all work on one unresolvable retirement: mark it unsupported, recor
 - [x] **A2 — Event reconciliation:** compared all 24 GPs and six sprints with published Formula 1 classifications. See the [session report](data-audit/2025-session-reconciliation.json) and [six decisions](data-audit/README.md#session-reconciliation).
 - [x] **A3 — Coverage matrix:** [30 sessions](data-audit/2025-session-coverage.csv) checked against the raw entries, published results and review queue. Rules profiles identify the edition for A1 review.
 - [ ] **A4 — Retirement review:** separate participation/classification status from cause. Review DSQ, DNS and classified retirements as well as DNF. Give each intervention a decision: confirmed mechanical, non-mechanical, ambiguous or unsupported, with evidence and reviewer note. User confirmation of an assumption must not rewrite the evidence classification.
-- [ ] **A5 — Snapshot manifest:** record release, retrieval date, artifact URL, schema/adapter version, attribution and a reproducible import procedure. Document allowed derived-data distribution separately from application licensing.
+- [x] **A5 — Snapshot manifest:** [Pinned the 2025 archive and audit adapter](data-audit/2025-snapshot.json) and verified [offline reproduction](data-audit/README.md#reproduction).
 - [ ] **A6 — Freeze independent examples:** corroborate Dutch Norris-to-P4, China DSQ rejection, Lawson/Tsunoda constructor attribution and championship ties. Add sprint, zero-point, invalid-position and unchanged-baseline cases.
 
 Deliverables: rules ledger, event coverage/reconciliation tables, reviewed retirement queue, snapshot manifest, acceptance fixtures.

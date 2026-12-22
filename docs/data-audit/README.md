@@ -25,6 +25,29 @@ The Dutch GP has Norris at numeric P18, 64 completed laps, with retirement reaso
 
 ## Reproduction
 
+The [2025 manifest](2025-snapshot.json) pins the original evidence adapter by Git revision. Retrieval date comes from the local archive creation date. Hashes identify the local downloads. For a fresh audit use Windows PowerShell and Node 22 from the repository root with a new raw directory. Use the pinned revision's scripts and reference files for historical reproduction. Skip the download lines when checking existing files.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$m = Get-Content -Raw docs/data-audit/2025-snapshot.json | ConvertFrom-Json
+$root = "data/raw/f1db-$($m.release)"
+New-Item -ItemType Directory -Path $root | Out-Null
+Invoke-WebRequest -UseBasicParsing -Uri $m.artifact.url -OutFile "$root/f1db-csv.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $m.license.source -OutFile "$root/LICENSE"
+if ((Get-FileHash "$root/f1db-csv.zip").Hash -ne $m.artifact.sha256) { throw 'Archive changed' }
+if ((Get-FileHash "$root/LICENSE").Hash -ne $m.license.sha256) { throw 'License changed' }
+Expand-Archive -LiteralPath "$root/f1db-csv.zip" -DestinationPath "$root/csv"
+& ./scripts/audit-f1db.ps1 -DataDirectory "$root/csv" -OutputDirectory "$root/generated"
+node scripts/reconcile-2025.mjs
+if ($LASTEXITCODE) { throw 'Review the comparison before using this snapshot' }
+```
+
+For an already extracted copy, skip directory creation and extraction as well. Compare the generated summary and queue with the original evidence at the pinned revision. Keep generated files outside the curated review directory.
+
+### Distribution
+
+The [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/) permit sharing and adapting the F1DB extract, including commercially. Include the manifest credit, source and license links, supplied notices and a description of changes. Avoid implying endorsement or adding restrictions on the licensed material. The repository AGPL covers application code separately. Assess independent Formula 1 reference material and future telemetry under their own terms before redistribution.
+
 Run `scripts/audit-f1db.ps1` from the repository root in an environment that permits local scripts. Parameters allow another season, data directory and output directory. It is an exploratory data spike, not production code or an independent standings calculation.
 
 Generated files:

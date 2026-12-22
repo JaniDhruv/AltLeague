@@ -1,5 +1,9 @@
 # Task completion log
 
+## A5 — Pinned evidence snapshot
+
+Verified the manifest against the local ZIP size, both SHA-256 hashes and adapter Git revision. Re-extracted the pinned archive into an ignored directory and compared CSV hashes. After Windows blocked direct script execution, a process-only PowerShell override ran the audit against that copy. Both generated files matched the originals byte for byte. The offline comparison exited 0 and all 14 tests passed. No live redownload was tested. The retrieval date uses local file creation metadata.
+
 ## A3 — Session coverage matrix
 
 Checked all 30 unique raceId/session keys against the pinned calendar, result counts, unique drivers, A2 reports and A4 queue using Import-Csv and ConvertFrom-Json. Re-read the saved CSV and summed 600 source rows, 599 published rows, six unavailable lap counts and 73 exceptions. Date-based profiles cover six Issue 4 sessions and 24 Issue 5 sessions. A1 applicability and A4 decisions remain open.

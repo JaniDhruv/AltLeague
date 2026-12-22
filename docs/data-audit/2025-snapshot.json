@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "season": 2025,
+  "source": "F1DB",
+  "release": "v2026.23.0",
+  "retrievedOn": "2026-12-21",
+  "artifact": {
+    "url": "https://github.com/f1db/f1db/releases/download/v2026.23.0/f1db-csv.zip",
+    "bytes": 4521987,
+    "sha256": "4507ECB6CCDABA59A65432BCF2645BEE9473A5D7EE04E70295C420A57A353780"
+  },
+  "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://raw.githubusercontent.com/f1db/f1db/v2026.23.0/LICENSE",
+    "sha256": "9E5F1B3C610B9C2DA5C313BF81D577A7D1ACEC686BDB0384EDEFA6DF0F90CD94"
+  },
+  "attribution": "F1DB by Marcel Overdijk and contributors. AltLeague filtered the 2025 results, grouped sessions and added provisional review categories.",
+  "auditAdapter": {
+    "revision": "6653767c4ff02629b37605b360e059ff8712c8c5",
+    "extract": "scripts/audit-f1db.ps1",
+    "compare": "scripts/reconcile-2025.mjs",
+    "oracleSchemaVersion": 1
+  },
+  "expected": {
+    "races": 24,
+    "raceRows": 480,
+    "sprints": 6,
+    "sprintRows": 120,
+    "reviewRows": 73
+  }
+}
