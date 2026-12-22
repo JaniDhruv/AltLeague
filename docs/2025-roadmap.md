@@ -47,7 +47,7 @@ Do not block all work on one unresolvable retirement: mark it unsupported, recor
 - [x] **A3 — Coverage matrix:** [30 sessions](data-audit/2025-session-coverage.csv) checked against the raw entries, published results and review queue. Rules profiles identify the edition for A1 review.
 - [x] **A4 — Retirement review:** [Reviewed all 73 cases](data-audit/2025-retirement-decisions.json) with [eligibility rules](data-audit/README.md#retirement-decisions), evidence and notes separate from the original queue.
 - [x] **A5 — Snapshot manifest:** [Pinned the 2025 archive and audit adapter](data-audit/2025-snapshot.json) and verified [offline reproduction](data-audit/README.md#reproduction).
-- [ ] **A6 — Freeze independent examples:** corroborate Dutch Norris-to-P4, China DSQ rejection, Lawson/Tsunoda constructor attribution and championship ties. Add sprint, zero-point, invalid-position and unchanged-baseline cases.
+- [x] **A6 — Freeze independent examples:** [Frozen independent examples](data-audit/2025-acceptance.json) cover replacements, rejection, unchanged results, sprint scoring, transfers and championship countback.
 
 Deliverables: rules ledger, event coverage/reconciliation tables, reviewed retirement queue, snapshot manifest, acceptance fixtures.
 

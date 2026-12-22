@@ -1,5 +1,9 @@
 # Task completion log
 
+## A6 — Independent acceptance fixtures
+
+Two evidence tests failed on the missing 2025-acceptance.json file. All 19 tests passed after adding the hand-worked cases. Checked three field orders, all four tied driver pairs, driver and constructor deltas, China sprint cutoff and both transfer totals against published results. The examples specify future engine behavior. They do not constitute an independent replay.
+
 ## A4 — Retirement decisions
 
 Three new evidence tests failed on the missing overlay, then all 17 tests passed after recording the decisions. Matched every session count against the coverage CSV. The 73 entries comprise 10 confirmed mechanical, 42 non-mechanical, eight ambiguous and 13 unsupported decisions. Recorded incidents generally rely on the pinned F1DB reason. Technical confirmation requires separate evidence. No scenario or training data was generated.

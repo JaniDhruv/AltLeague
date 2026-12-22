@@ -1,6 +1,6 @@
 # Official evidence ledger
 
-Reviewed 2026-12-22. A1 covers 2025 scoring and classification. A2 records the published results and corrections. A6 acceptance examples remain in progress.
+Reviewed 2026-12-22. A1 covers 2025 scoring and classification. A2 records the published results and corrections. A6 [acceptance examples](acceptance-cases.md) are frozen.
 
 ## Rules reference
 
@@ -61,4 +61,3 @@ Important extraction caveat: Issue 4 extracted text contains the old fastest-lap
 
 - Reproduce the verified Tsunoda sprint-point attribution and final championship totals using the future rules engine.
 - Keep [A4 decisions](2025-retirement-decisions.json) separate from regenerated audit inputs.
-- Freeze machine-readable acceptance fixtures only after the corresponding evidence is complete.

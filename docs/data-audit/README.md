@@ -91,10 +91,6 @@ Position records the published result including numeric retirements, with WITHDR
 
 These are intervention decisions. A mechanical problem before a start can still be unsupported. Scenario choices never modify this file.
 
-## Next gates
+## Next steps
 
-1. Validate source points against official driver and constructor totals.
-2. Freeze the independently worked acceptance cases before production implementation.
-3. Select the runtime/toolchain. The `python` command currently resolves to an inaccessible executable in this environment; no Python environment has been installed.
-
-Milestone 0 is not signed off yet. No production scoring implementation or TDD red/green cycle has been claimed.
+The [acceptance fixtures](2025-acceptance.json) complete the Stage A evidence set. B1 selects the runtime and test tooling. Independent production replay of both championships remains a later gate.
