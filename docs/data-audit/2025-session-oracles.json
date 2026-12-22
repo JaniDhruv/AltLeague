@@ -5,6 +5,38 @@
   "provenance": "Hand-transcribed factual expectations from official result pages. Team names mapped to F1DB IDs. DQ maps to DSQ; NC remains NC. Null laps means unpublished, not zero. Only these fields are reconciled.",
   "sessions": [
     {
+      "raceId": "1127", "session": "sprint", "grandPrixId": "china",
+      "url": "https://www.formula1.com/en/results/2025/races/1255/china/sprint-results",
+      "rows": [
+        [44,1,"ferrari",19,8],[81,2,"mclaren",19,7],
+        [1,3,"red-bull",19,6],[63,4,"mercedes",19,5],
+        [16,5,"ferrari",19,4],[22,6,"racing-bulls",19,3],
+        [12,7,"mercedes",19,2],[4,8,"mclaren",19,1],
+        [18,9,"aston-martin",19,0],[14,10,"aston-martin",19,0],
+        [23,11,"williams",19,0],[10,12,"alpine",19,0],
+        [6,13,"racing-bulls",19,0],[30,14,"red-bull",19,0],
+        [87,15,"haas",19,0],[31,16,"haas",19,0],
+        [55,17,"williams",19,0],[5,18,"kick-sauber",19,0],
+        [27,19,"kick-sauber",19,0],[7,20,"alpine",19,0]
+      ]
+    },
+    {
+      "raceId": "1128", "session": "race", "grandPrixId": "japan",
+      "url": "https://www.formula1.com/en/results/2025/races/1256/japan/race-result",
+      "rows": [
+        [1,1,"red-bull",53,25],[4,2,"mclaren",53,18],
+        [81,3,"mclaren",53,15],[16,4,"ferrari",53,12],
+        [63,5,"mercedes",53,10],[12,6,"mercedes",53,8],
+        [44,7,"ferrari",53,6],[6,8,"racing-bulls",53,4],
+        [23,9,"williams",53,2],[87,10,"haas",53,1],
+        [14,11,"aston-martin",53,0],[22,12,"red-bull",53,0],
+        [10,13,"alpine",53,0],[55,14,"williams",53,0],
+        [7,15,"alpine",53,0],[27,16,"kick-sauber",53,0],
+        [30,17,"racing-bulls",53,0],[31,18,"haas",53,0],
+        [5,19,"kick-sauber",53,0],[18,20,"aston-martin",52,0]
+      ]
+    },
+    {
       "raceId": "1127", "session": "race", "grandPrixId": "china",
       "url": "https://www.formula1.com/en/results/2025/races/1255/china/race-result",
       "rows": [

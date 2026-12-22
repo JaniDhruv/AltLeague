@@ -1,5 +1,9 @@
 # Task completion log
 
+## A2.3 — China sprint and Japanese GP
+
+Compared 40 more entries against the linked official results using Import-Csv and reconcileResults. All matched, including cars 22 and 30 on either side of the team swap. Sprint scoring positions end at P8. Four sessions checked so far.
+
 ## A2.2: China and Netherlands full-field core comparison (2026-12-22)
 
 - Added independent session expectations and comparison report; coverage now distinguishes the two matched sessions from the 28 pending sessions.

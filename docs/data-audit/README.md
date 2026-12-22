@@ -41,7 +41,7 @@ The coverage CSV is a review snapshot, not a production importer output. Initial
 
 ### Session reconciliation progress
 
-`2025-session-oracles.json` holds hand-transcribed official expectations for China and Netherlands GP classifications. `2025-session-reconciliation.json` records 40 matched entries, comparing car identity, position/status, constructor, points and published lap counts. Three China DSQ lap counts are unpublished and excluded from lap comparison. Elapsed times, gaps, detailed retirement causes and penalty histories are outside this comparison. The other 28 sessions remain pending.
+The report covers 80 entries across the China sprint and GP, Japanese GP and Dutch GP. It compares car number, position/status, constructor, points and published laps. Three China GP DSQ lap counts are unpublished. Timing, gaps, retirement causes and penalty histories require separate checks.
 
 Audit normalization: numeric F1DB positions remain numeric even when `reasonRetired` is populated; unclassified `DNF` maps to official `NC`; official `DQ` maps to `DSQ`. Blank F1DB points were treated as zero only for these reviewed non-scoring rows; blank points in a numeric top-ten position were rejected. This is an evidence comparison, not the production normalization contract.
 

@@ -11,6 +11,22 @@
   "sessions": [
     {
       "raceId": "1127",
+      "session": "sprint",
+      "url": "https://www.formula1.com/en/results/2025/races/1255/china/sprint-results",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1128",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1256/japan/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1127",
       "session": "race",
       "url": "https://www.formula1.com/en/results/2025/races/1255/china/race-result",
       "rowsChecked": 20,
