@@ -1,5 +1,9 @@
 # Task completion log
 
+## C2 — aggregate points by driver and event constructor
+
+Red on missing altleague.championship. All 25 Python and 19 Node tests passed. The full import yielded Tsunoda 3 Racing Bulls and 30 Red Bull points, Lawson 0 Red Bull and 38 Racing Bulls. Tests use false source points and a recorded penalty to guard against reapplication.
+
 ## C1 — score 2025 race and sprint classifications
 
 Red on missing altleague.scoring. Then 22 Python and 19 Node tests passed. A separate check found zero differences from source points. The 2025 replay covers the observed full-point sessions only. No bonus or additional penalty is applied.
