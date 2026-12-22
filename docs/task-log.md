@@ -1,5 +1,9 @@
 # Task completion log
 
+## B4.2 — Join and validate the pinned archive
+
+Red on missing altleague.import_2025, then six synthetic archive tests passed. Covered CSV quoting, broken fields, ZIP digest, catalog and session joins, duplicate identities, position gaps, review consistency and inventory. python -m altleague.import_2025 loaded 480 GP entries and 120 sprint entries, matched 73 reviews and applied six corrections. A separate comparison against session-oracles matched all 599 published positions, teams, available lap counts and source points, plus the one withdrawal. No championship calculation performed.
+
 ## B4.1 — Normalize one 2025 result
 
 The initial unittest run failed on missing altleague.f1db. After implementing normalization, all 12 Python and 19 Node tests passed. Covered source preservation, classified retirements, sprint cutoff, invalid fields and guarded A2 exceptions. B4 remains open for joins, complete inventory and the import report.

@@ -1,0 +1,18 @@
+{
+  "snapshot": "f1db-v2026.23.0",
+  "races": 24,
+  "sprints": 6,
+  "raceRows": 480,
+  "sprintRows": 120,
+  "reviewRows": 73,
+  "statuses": {
+    "CLASSIFIED": 533,
+    "NC": 55,
+    "DNS": 5,
+    "DSQ": 6,
+    "WITHDRAWN": 1
+  },
+  "corrections": 6,
+  "drivers": 21,
+  "constructors": 10
+}

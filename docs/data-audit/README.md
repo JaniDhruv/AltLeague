@@ -91,6 +91,10 @@ Position records the published result including numeric retirements, with WITHDR
 
 These are intervention decisions. A mechanical problem before a start can still be unsupported. Scenario choices never modify this file.
 
-## Next steps
+## Production import
 
-The [acceptance fixtures](2025-acceptance.json) complete the Stage A evidence set. B1 selects the runtime and test tooling. Independent production replay of both championships remains a later gate.
+Run `python -m altleague.import_2025` from the repository root with the pinned ZIP under `data/raw/f1db-v2026.23.0/`. The command verifies the SHA-256 digest and reads the archive without extracting it. Compare stdout with [the import report](2025-import-report.json). The earlier PowerShell workflow reproduces the independent source audit.
+
+`load_2025()` returns an immutable tuple ordered by round, sprint before GP. Each result retains the raw CSV fields, original line number and session. Use the session kind to select the member from `FILES`. The season identifies the source release. Review keys use raceId/session/driverId. Consult the six A2 decisions for rows marked as corrected.
+
+The 600 entries include Spain's withdrawal. The [599 published rows](2025-session-oracles.json) serve as an independent cross-check. Imported points are comparison values only. Scoring and championship replay remain Stage C work.

@@ -58,7 +58,7 @@ Exit: every historical session is accounted for; discrepancies are resolved; sup
 - [x] **B1 — Toolchain decision:** [Selected the engine, UI and test tools](toolchain.md) and pinned Python and Node. No third-party packages required.
 - [x] **B2 — Reproducible setup:** [Offline setup](../README.md#run-the-offline-tests) verified from a clean index export. Added engine and test packages plus [CI](../.github/workflows/test.yml).
 - [x] **B3 — Domain records:** [Immutable records](../altleague/domain.py) cover seasons, sessions, entries, drivers, constructors, classifications, scoring profiles, evidence and versioned scenarios. Team membership is event-specific.
-- [ ] **B4 — Import adapter:** test parsing, IDs, joins, duplicate rejection, blank versus zero handling and status mapping. Preserve raw values/provenance. Validate all 2025 records and produce an import report.
+- [x] **B4 — Import adapter:** [Import adapter](../altleague/import_2025.py) verified against all 600 entries and 599 published results. See the [import report](data-audit/2025-import-report.json).
 - [ ] **B5 — Fixture packaging:** store only small permitted fixtures with attribution; keep full snapshots outside ordinary source control. Tests run offline.
 
 Exit: clean setup works, initial tests pass, the complete 2025 normalized snapshot validates, and malformed input fails visibly. No standings oracle may be computed by the same function under test.
