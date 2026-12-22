@@ -77,7 +77,7 @@ Exit: exact final driver and constructor tables match; all session point differe
 ## D. First explicit scenario and demo
 
 - [x] **D1 — Scenario validation:** [Validate](../altleague/scenario.py) a single acknowledged finish for a confirmed mechanical retirement in a 2025 Grand Prix.
-- [ ] **D2 — Reclassification:** remove the old entry, insert at the assumed place, shift affected eligible entrants and preserve excluded statuses. Keep the historical snapshot immutable.
+- [x] **D2 — Reclassification:** [Reclassify one field](../altleague/reclassify.py) while keeping excluded results and other sessions intact.
 - [ ] **D3 — Full impact:** recompute all affected drivers, constructors and championship ordering; explain cutoff losses and team deltas. Pass the independently worked Dutch oracle.
 - [ ] **D4 — Minimal interface:** choose season, driver and event; view evidence; enter the assumed position; compare historical/scenario results; reset. Provide accessible tables, keyboard controls and input/error/loading states.
 - [ ] **D5 — Reproduction:** versioned export/import includes source snapshot, rules and engine identifiers. Reject incompatible or malformed imports; confirm round-trip equality without needing a live provider.

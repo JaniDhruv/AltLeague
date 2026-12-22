@@ -1,5 +1,9 @@
 # Task completion log
 
+## D2 — reclassify one Grand Prix without changing history
+
+Red on missing altleague.reclassify. All 38 Python and 19 Node tests passed, including both Dutch placements and China P10. An assumed finish has no inferred lap count. Original laps are retained in history.
+
 ## D1 — validate explicit retirement assumptions
 
 Red on missing altleague.scenario. 36 Python and 19 Node tests passed. Covered eligibility, acknowledgement, duplicate entries, session identity and position limits. Ambiguous evidence remains excluded.
