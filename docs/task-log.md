@@ -1,5 +1,9 @@
 # Task completion log
 
+## C3 — rank championships by GP countback and expose unresolved ties
+
+Red on missing altleague.ordering. Then 28 Python and 19 Node tests passed. Verified all four frozen tie witnesses, places beyond P10 and a sprint-only tie for both titles. All 21 imported drivers resolved by points and GP finishes.
+
 ## C2 — aggregate points by driver and event constructor
 
 Red on missing altleague.championship. All 25 Python and 19 Node tests passed. The full import yielded Tsunoda 3 Racing Bulls and 30 Red Bull points, Lawson 0 Red Bull and 38 Racing Bulls. Tests use false source points and a recorded penalty to guard against reapplication.

@@ -68,7 +68,7 @@ Exit: clean setup works, initial tests pass, the complete 2025 normalized snapsh
 
 - [x] **C1 — Event points:** [Score corrected race and sprint positions](../altleague/scoring.py). All 600 entries matched the pinned points, including excluded entries and classified retirements.
 - [x] **C2 — Season aggregation:** [Aggregate driver and constructor points](../altleague/championship.py) with event-specific membership and separate transfer contributions.
-- [ ] **C3 — Ordering:** implement verified championship tie-breaks; represent unresolved rule cases explicitly.
+- [x] **C3 — Ordering:** [Rank both titles by GP countback](../altleague/ordering.py) and retain unresolved ties for FIA determination.
 - [ ] **C4 — Reconcile:** compare calculated session points, cumulative totals where available, and final championship points/order against independent official expectations. Produce a mismatch report, including empty success results.
 
 Exit: exact final driver and constructor tables match; all session point differences are resolved; edge-case tests pass. This gate precedes counterfactual calculations.
