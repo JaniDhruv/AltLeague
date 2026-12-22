@@ -1,5 +1,9 @@
 # Task completion log
 
+## B3 — Domain records
+
+Red on missing altleague.domain, then six Python tests passed including the setup check. A follow-up test exposed an accepted unknown status. After validating status and non-starter laps, python -m unittest passed 7/7 and node --test scripts/tests/*.test.mjs passed 19/19. Records preserve numeric retirements, separate evidence from assumptions and bind constructors to event entries. Input parsing belongs to B4 and scenario eligibility to D1.
+
 ## B2 — Reproducible setup
 
 Red with ModuleNotFoundError on altleague under unittest discovery. Created the local package and verified one passing import test. Exported the staged tree with git checkout-index to an empty ignored directory without raw data. The documented uv offline command passed there, as did all 19 Node tests. GitHub Actions is configured but has not run remotely.
