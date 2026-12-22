@@ -1,5 +1,9 @@
 # Task completion log
 
+## B4.1 — Normalize one 2025 result
+
+The initial unittest run failed on missing altleague.f1db. After implementing normalization, all 12 Python and 19 Node tests passed. Covered source preservation, classified retirements, sprint cutoff, invalid fields and guarded A2 exceptions. B4 remains open for joins, complete inventory and the import report.
+
 ## B3 — Domain records
 
 Red on missing altleague.domain, then six Python tests passed including the setup check. A follow-up test exposed an accepted unknown status. After validating status and non-starter laps, python -m unittest passed 7/7 and node --test scripts/tests/*.test.mjs passed 19/19. Records preserve numeric retirements, separate evidence from assumptions and bind constructors to event entries. Input parsing belongs to B4 and scenario eligibility to D1.
