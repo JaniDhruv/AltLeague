@@ -80,7 +80,7 @@ Exit: exact final driver and constructor tables match; all session point differe
 - [x] **D2 — Reclassification:** [Reclassify one field](../altleague/reclassify.py) while keeping excluded results and other sessions intact.
 - [x] **D3 — Full impact:** [Calculate race and championship impact](../altleague/impact.py), including position changes, points lost at the cutoff and constructor deltas.
 - [x] **D4 — Minimal interface:** [Build an offline HTML demo](../altleague/demo.py) with evidence, acknowledged position selection, result comparisons and reset.
-- [ ] **D5 — Reproduction:** versioned export/import includes source snapshot, rules and engine identifiers. Reject incompatible or malformed imports; confirm round-trip equality without needing a live provider.
+- [x] **D5 — Reproduction:** [Export and validate versioned scenario JSON](../altleague/web/scenario-files.js) locally. Imports resolve only to verified choices.
 - [ ] **D6 — Demo rehearsal:** run the full journey on a clean setup, capture test results and prepare a short explanation of assumptions and limitations.
 
 Exit: an end-to-end test covers selection → scenario → all affected points → export → re-import. Historical totals remain unchanged. This is the January 18 demo deliverable.

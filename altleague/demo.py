@@ -46,6 +46,7 @@ def render(cases):
     template = (WEB / "index.html").read_text(encoding="utf-8")
     payload = json.dumps(cases, separators=(",", ":")).replace("<", "\\u003c")
     return (template.replace("/*CSS*/", (WEB / "style.css").read_text(encoding="utf-8"))
+            .replace("/*CODEC*/", (WEB / "scenario-files.js").read_text(encoding="utf-8"))
             .replace("/*JS*/", (WEB / "app.js").read_text(encoding="utf-8"))
             .replace("/*DATA*/", payload))
 

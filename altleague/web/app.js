@@ -64,7 +64,7 @@ function render() {
   $("tie").textContent=field.some(r=>r.beforeTied||(active&&r.afterTied)) ? "* Countback exhausted. FIA determination required." : "";
   for(const button of document.querySelectorAll("[data-view]"))
     button.setAttribute("aria-pressed",String(button.dataset.view===view));
-  // FILE STATE
+  $("save").disabled=!active;
 }
 function clearResult(){
   active=null;
@@ -126,7 +126,42 @@ try {
     button.onclick=()=>{view=button.dataset.view;render();};
   }
   $("run").disabled=false;
-  // FILE ACTIONS
+  $("save").onclick=()=>{
+    if(!active) return;
+    const position=current.outcomes.indexOf(active)+1;
+    const text=scenarioFiles.encode(current,position);
+    const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="altleague-"+current.driver+"-"+current.event+"-p"+position+".json";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  $("open").onclick=()=>$("file").click();
+  $("file").onchange=async()=>{
+    const file=$("file").files[0];
+    if(!file) return;
+    $("open").disabled=true;
+    try {
+      if(file.size>scenarioFiles.maxBytes) throw Error("Scenario file exceeds 4 KB.");
+      const {race,position}=scenarioFiles.decode(await file.text(),cases);
+      $("season").value=race.season;
+      selectSeason();
+      $("driver").value=race.driver;
+      selectDriver();
+      $("event").value=race.raceId;
+      selectEvent();
+      $("position").value=position;
+      $("ack").checked=true;
+      $("controls").requestSubmit();
+      $("status").textContent+=" · Imported";
+    } catch (error) {
+      showError(error.message);
+    } finally {
+      $("file").value="";
+      $("open").disabled=false;
+    }
+  };
 } catch {
   $("status").textContent="Demo unavailable";
   showError("Could not load the results. Rebuild the demo with the pinned 2025 archive.");

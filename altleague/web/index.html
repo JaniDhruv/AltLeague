@@ -38,7 +38,11 @@
 <button id="run" type="submit" disabled>Run scenario →</button>
 <button id="reset" type="button">Reset to actual results</button>
 </form>
-<!--FILES-->
+<div class="files">
+<button id="save" type="button" disabled>Export JSON</button>
+<button id="open" type="button">Import JSON</button>
+<input type="file" accept=".json,application/json" id="file" hidden>
+</div>
 </aside>
 <section class="results" aria-label="Results">
 <div id="error" role="alert"></div>
@@ -60,5 +64,6 @@
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. AltLeague added review decisions and calculated alternate standings.</footer>
 </main>
 <script type="application/json" id="data">/*DATA*/</script>
+<script>/*CODEC*/</script>
 <script>/*JS*/</script>
 </body></html>

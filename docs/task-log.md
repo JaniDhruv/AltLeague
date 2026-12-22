@@ -1,5 +1,9 @@
 # Task completion log
 
+## D5 — export and restore versioned local scenario files
+
+Red on missing scenario-files.js. 42 Python and 21 Node tests passed. Headless Chrome captured the exported Blob, reset, switched drivers, restored the P4 result from a File and rejected malformed JSON without replacing the valid result. Payloads include schema, engine, rules and snapshot IDs. The UI never trusts external point totals.
+
 ## D4 — build a standalone interactive scenario demo
 
 Red on missing demo module. All 42 Python and 19 Node tests passed. python -m altleague.demo built a local HTML file with ten reviewed choices and precomputed position outcomes. Headless Chrome verified validation, P4 totals, Ocon cutoff, three tables, reset and driver switching. No hosted service required.
