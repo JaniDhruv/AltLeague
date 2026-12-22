@@ -1,5 +1,9 @@
 # Task completion log
 
+## A3 — Session coverage matrix
+
+Checked all 30 unique raceId/session keys against the pinned calendar, result counts, unique drivers, A2 reports and A4 queue using Import-Csv and ConvertFrom-Json. Re-read the saved CSV and summed 600 source rows, 599 published rows, six unavailable lap counts and 73 exceptions. Date-based profiles cover six Issue 4 sessions and 24 Issue 5 sessions. A1 applicability and A4 decisions remain open.
+
 ## A2.6 — Protect the reviewed session report
 
 Red with node --test scripts/tests/reviewed-report.test.mjs on missing reviewed-report.mjs, then 13 tests passed. Added a missing-session regression that failed with Missing expected exception. After checking the raw session keys, node --test scripts/tests/*.test.mjs passed 14/14 and node scripts/reconcile-2025.mjs exited 0. The six differences remain visible. This checks published classifications only. Production replay remains pending.

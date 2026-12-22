@@ -35,9 +35,9 @@ Generated files:
 Additional evidence artifacts:
 
 - `2025-official-oracles.json`: independently transcribed official final standings and China sprint expectations, with source links.
-- `2025-session-coverage.csv`: initial 30-session inventory, derived by grouping the pinned race/sprint CSVs by race ID and session. Every session has 20 rows and 20 distinct driver IDs. Exception counts include retirement reasons and nonnumeric result statuses. Reconciliation status refers to the core fields below. Retirement review remains open and telemetry has not been acquired. The existing F1DB attribution above applies to this derived inventory.
+- `2025-session-coverage.csv` records all 30 sessions. Join by raceId and session. Compare resultRows with publishedRows for the Spain withdrawal. Exception notes list upstream statuses, then any reviewed field changes by car number. Numeric retirements retain their classification. The F1DB attribution above applies.
 
-The coverage CSV is a review snapshot, not a production importer output. Initialize it once and preserve future curated review state separately from regenerated source counts.
+The rules profile selects the reference edition by event date per the [edition inventory](official-evidence.md). Issue 4 covers rounds 1–5 and Issue 5 starts at Miami. A1 still needs to verify applicability. Six sessions have no review candidates. The remaining 24 contain 73 entries for A4. Timing and telemetry are unavailable throughout. Keep future review decisions separate from generated source counts.
 
 ### Session reconciliation
 
