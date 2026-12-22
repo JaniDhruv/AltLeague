@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Evidence review is in progress. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
+Stages A and B are complete. Exact historical replay is next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
 
 ## What complete means
 
@@ -18,9 +18,10 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Download F1DB v2026.23.0 and its license locally; exclude raw downloads from Git.
 - [x] Inspect 2025: 24 GP events, 480 race results, six sprints, 120 sprint results.
 - [x] Generate provisional retirement review queue and transfer observations.
-- [x] Draft independently worked scenario expectations, pending official corroboration.
+- [x] Freeze independently worked scenario expectations against published results.
 - [x] Verify official classifications and applicable regulations.
-- [ ] Implement production data normalization, scoring, scenarios, UI, or model.
+- [x] Normalize and validate the pinned 2025 results.
+- [ ] Implement scoring, scenarios, UI and modelling.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
 
@@ -59,7 +60,7 @@ Exit: every historical session is accounted for; discrepancies are resolved; sup
 - [x] **B2 — Reproducible setup:** [Offline setup](../README.md#run-the-offline-tests) verified from a clean index export. Added engine and test packages plus [CI](../.github/workflows/test.yml).
 - [x] **B3 — Domain records:** [Immutable records](../altleague/domain.py) cover seasons, sessions, entries, drivers, constructors, classifications, scoring profiles, evidence and versioned scenarios. Team membership is event-specific.
 - [x] **B4 — Import adapter:** [Import adapter](../altleague/import_2025.py) verified against all 600 entries and 599 published results. See the [import report](data-audit/2025-import-report.json).
-- [ ] **B5 — Fixture packaging:** store only small permitted fixtures with attribution; keep full snapshots outside ordinary source control. Tests run offline.
+- [x] **B5 — Fixture packaging:** [Small offline fixtures and attribution](../tests/fixtures/README.md) verified in a clean export without raw or normalized snapshots.
 
 Exit: clean setup works, initial tests pass, the complete 2025 normalized snapshot validates, and malformed input fails visibly. No standings oracle may be computed by the same function under test.
 

@@ -1,6 +1,7 @@
 import hashlib
 import unittest
 from io import BytesIO
+from pathlib import Path
 from zipfile import ZipFile
 
 from altleague.import_2025 import import_snapshot, report
@@ -8,18 +9,10 @@ from altleague.import_2025 import import_snapshot, report
 
 class ImportTests(unittest.TestCase):
     def setUp(self):
-        header = ("year,round,raceId,driverId,constructorId,driverNumber,positionNumber,"
-                  "positionText,reasonRetired,laps,points\n")
         self.race = "f1db-races-race-results.csv"
         self.sprint = "f1db-races-sprint-race-results.csv"
-        self.files = {
-            "f1db-drivers.csv": "id\na\nb\n",
-            "f1db-constructors.csv": "id\nred\nblue\n",
-            "f1db-races.csv": "id,year,round,sprintRaceDate\n99,2025,1,2025-03-01\n",
-            self.race: header + "2025,1,99,a,red,1,1,1,,50,25\n"
-                                '2025,1,99,b,blue,2,,DNF,"motor, rear",4,\n',
-            self.sprint: header + "2025,1,99,a,red,1,2,2,,10,7\n2025,1,99,b,blue,2,1,1,,10,8\n",
-        }
+        fixture = Path(__file__).parent / "fixtures" / "weekend"
+        self.files = {path.name: path.read_text(encoding="utf-8") for path in fixture.glob("*.csv")}
         self.coverage = [dict(raceId="99", session=k, round="1", resultRows="2",
                               rulesProfile="2025-issue-4") for k in ("race", "sprint")]
         self.expected = dict(races=1, sprints=1, raceRows=2, sprintRows=2, reviewRows=1)

@@ -1,5 +1,9 @@
 # Task completion log
 
+## B5 — Small offline fixtures
+
+The focused import test failed on missing f1db-races.csv after switching to file fixtures. Added a fictional four-result weekend and documented attribution. Confirmed git check-ignore covers raw and normalized data and git ls-files data is empty. A clean index export without a data directory passed all 18 Python and 19 Node tests. The full-season import remains a separate local check.
+
 ## B4.2 — Join and validate the pinned archive
 
 Red on missing altleague.import_2025, then six synthetic archive tests passed. Covered CSV quoting, broken fields, ZIP digest, catalog and session joins, duplicate identities, position gaps, review consistency and inventory. python -m altleague.import_2025 loaded 480 GP entries and 120 sprint entries, matched 73 reviews and applied six corrections. A separate comparison against session-oracles matched all 599 published positions, teams, available lap counts and source points, plus the one withdrawal. No championship calculation performed.
