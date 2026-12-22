@@ -1,5 +1,9 @@
 # Task completion log
 
+## A2.5 — Full 2025 published results
+
+Compared 599 published entries against 600 pinned rows via node scripts/reconcile-2025.mjs. The raw comparison returned 1 for six reviewed differences documented in the audit README. No points differed. Matched all 30 coverage keys uniquely, with 24 exact sessions and six flagged. Six DSQ lap counts remain unavailable. No timing or cause validation claimed.
+
 ## A2.4 — Reproducible offline comparison
 
 Red on missing session-audit.mjs, then 10/10 passed with node --test scripts/tests/*.test.mjs. From the repository root on Windows with Node 22 and PowerShell, node scripts/reconcile-2025.mjs read the pinned CSVs directly and reported zero differences for the four reference sessions. Output goes to stdout and differences set a failing exit status.

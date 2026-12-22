@@ -1,6 +1,6 @@
 # Milestone 0 evidence record
 
-Audit date: 2026-12-21. Working season: 2025. Status: initial source inspection complete; independent official validation pending.
+Audit date: 2026-12-21. Working season: 2025. Status: core results compared on 2026-12-22. Rules and cause review remain open.
 
 ## Source and provenance
 
@@ -35,23 +35,27 @@ Generated files:
 Additional evidence artifacts:
 
 - `2025-official-oracles.json`: independently transcribed official final standings and China sprint expectations, with source links.
-- `2025-session-coverage.csv`: initial 30-session inventory, derived by grouping the pinned race/sprint CSVs by race ID and session. Every session has 20 rows and 20 distinct driver IDs. Exception counts include retirement reasons and nonnumeric result statuses. Official reconciliation and retirement review are pending; telemetry has not been acquired. The existing F1DB attribution above applies to this derived inventory.
+- `2025-session-coverage.csv`: initial 30-session inventory, derived by grouping the pinned race/sprint CSVs by race ID and session. Every session has 20 rows and 20 distinct driver IDs. Exception counts include retirement reasons and nonnumeric result statuses. Reconciliation status refers to the core fields below. Retirement review remains open and telemetry has not been acquired. The existing F1DB attribution above applies to this derived inventory.
 
 The coverage CSV is a review snapshot, not a production importer output. Initialize it once and preserve future curated review state separately from regenerated source counts.
 
-### Session reconciliation progress
+### Session reconciliation
 
-The report covers 80 entries across the China sprint and GP, Japanese GP and Dutch GP. It compares car number, position/status, constructor, points and published laps. Three China GP DSQ lap counts are unpublished. Timing, gaps, retirement causes and penalty histories require separate checks.
+Run `node scripts/reconcile-2025.mjs` from the repository root with Node 22 and Windows PowerShell. It reads the pinned CSVs and independent `2025-session-oracles.json` and prints `2025-session-reconciliation.json`. Each URL identifies the published Formula 1 result used as the final classification as of the review date, including corrections displayed there. This snapshot does not reconstruct steward decision histories or check times, gaps or retirement causes.
 
-Audit normalization: numeric F1DB positions remain numeric even when `reasonRetired` is populated; unclassified `DNF` maps to official `NC`; official `DQ` maps to `DSQ`. Blank F1DB points were treated as zero only for these reviewed non-scoring rows; blank points in a numeric top-ten position were rejected. This is an evidence comparison, not the production normalization contract.
+All 24 GPs and six sprints were compared by car number, position/status, constructor, points and published laps. The 599 published rows agree on points. Six DSQ lap counts were unpublished and excluded. F1DB has 600 rows. The report preserves all six differences, with official values under `expected`. Apply these decisions only to the specified records during future import.
 
-The offline comparator runs on normalized records and is covered by `node --test scripts/tests/reconcile-results.test.mjs` (Node v22.18.0 used). Audit-only normalization was performed with PowerShell `Import-Csv`; local normalized inputs are in ignored `data/raw/reconciliation-input.json`. Official expected values were entered independently from source pages rather than derived from the F1DB results.
+- Australia GP #6 Hadjar — use DNS from the published result. Retain the source formation-lap accident and DNF label for provenance. Exclude from retirement replacements.
+- Spain GP #18 Stroll — preserve the F1DB DNS entry for participation history only. Omit from classification and scoring following his [withdrawal](https://www.formula1.com/es-ES/latest/article/breaking-aston-martin-announce-stroll-to-miss-spanish-grand-prix.4FI8kbD2YhaiuMDhXgW8KO).
+- Miami sprint #16, Austria GP #55, Great Britain GP #43 and Italy GP #27 — use the published zero laps for these DNS entries. Preserve the blank upstream values.
+
+For comparison, retain numeric classified retirements, map unclassified DNF to NC and DQ to DSQ, and prefer explicit DNS over NC. Blank points are zero outside scoring places. Missing points within the top ten (sprint top eight) fail the audit.
 
 All review rows start unreviewed. Mechanical-looking strings remain ambiguous until corroborated; no row is automatically promoted to MECHANICAL_CONFIRMED. DSQ/DNS are eligibility statuses, independent of causal taxonomy.
 
 ## Next gates
 
-1. Validate official results and the season's applicable FIA regulations, including shortened-race bands and countback.
+1. Finish reviewing the season's applicable FIA regulations, including shortened-race bands and countback.
 2. Review retirement causes with evidence URLs and explicit decisions.
 3. Validate source points against official driver and constructor totals.
 4. Freeze the independently worked acceptance cases before production implementation.

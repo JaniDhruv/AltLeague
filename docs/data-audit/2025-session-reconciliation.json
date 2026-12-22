@@ -10,6 +10,29 @@
   "source": "F1DB v2026.23.0",
   "sessions": [
     {
+      "raceId": "1126",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1254/australia/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": [
+        {
+          "car": 6,
+          "field": "position",
+          "expected": "DNS",
+          "actual": "NC"
+        }
+      ]
+    },
+    {
+      "raceId": "1127",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1255/china/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 3,
+      "differences": []
+    },
+    {
       "raceId": "1127",
       "session": "sprint",
       "url": "https://www.formula1.com/en/results/2025/races/1255/china/sprint-results",
@@ -26,17 +49,244 @@
       "differences": []
     },
     {
-      "raceId": "1127",
+      "raceId": "1129",
       "session": "race",
-      "url": "https://www.formula1.com/en/results/2025/races/1255/china/race-result",
+      "url": "https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result",
       "rowsChecked": 20,
-      "unpublishedLapCounts": 3,
+      "unpublishedLapCounts": 1,
+      "differences": []
+    },
+    {
+      "raceId": "1130",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1131",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1259/miami/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1131",
+      "session": "sprint",
+      "url": "https://www.formula1.com/en/results/2025/races/1259/miami/sprint-results",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": [
+        {
+          "car": 16,
+          "field": "laps",
+          "expected": 0,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "raceId": "1132",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1260/emilia-romagna/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1133",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1261/monaco/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1134",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1262/spain/race-result",
+      "rowsChecked": 19,
+      "unpublishedLapCounts": 0,
+      "differences": [
+        {
+          "car": 18,
+          "field": "entry",
+          "expected": "absent",
+          "actual": "present"
+        }
+      ]
+    },
+    {
+      "raceId": "1135",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1263/canada/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1136",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1264/austria/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": [
+        {
+          "car": 55,
+          "field": "laps",
+          "expected": 0,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "raceId": "1137",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1277/great-britain/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": [
+        {
+          "car": 43,
+          "field": "laps",
+          "expected": 0,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "raceId": "1138",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1265/belgium/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1138",
+      "session": "sprint",
+      "url": "https://www.formula1.com/en/results/2025/races/1265/belgium/sprint-results",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1139",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1266/hungary/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
       "differences": []
     },
     {
       "raceId": "1140",
       "session": "race",
       "url": "https://www.formula1.com/en/results/2025/races/1267/netherlands/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1141",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1268/italy/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": [
+        {
+          "car": 27,
+          "field": "laps",
+          "expected": 0,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "raceId": "1142",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1269/azerbaijan/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1143",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1270/singapore/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1144",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1271/united-states/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1144",
+      "session": "sprint",
+      "url": "https://www.formula1.com/en/results/2025/races/1271/united-states/sprint-results",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1145",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1272/mexico/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1146",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1273/brazil/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1146",
+      "session": "sprint",
+      "url": "https://www.formula1.com/en/results/2025/races/1273/brazil/sprint-results",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1147",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1274/las-vegas/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 2,
+      "differences": []
+    },
+    {
+      "raceId": "1148",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1275/qatar/race-result",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1148",
+      "session": "sprint",
+      "url": "https://www.formula1.com/en/results/2025/races/1275/qatar/sprint-results",
+      "rowsChecked": 20,
+      "unpublishedLapCounts": 0,
+      "differences": []
+    },
+    {
+      "raceId": "1149",
+      "session": "race",
+      "url": "https://www.formula1.com/en/results/2025/races/1276/abu-dhabi/race-result",
       "rowsChecked": 20,
       "unpublishedLapCounts": 0,
       "differences": []
