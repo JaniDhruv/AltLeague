@@ -1,5 +1,9 @@
 # Task completion log
 
+## A1 — Rules ledger
+
+Checked FIA archive dates and Sporting Regulations Issues 4 and 5, including distance adjustments, sanctions, ties and classification. A one-off Node check compared full points and numeric/NC threshold eligibility across 599 published rows with zero mismatches. No reduced awards appeared. Production replay and boundary tests remain separate.
+
 ## A5 — Pinned evidence snapshot
 
 Verified the manifest against the local ZIP size, both SHA-256 hashes and adapter Git revision. Re-extracted the pinned archive into an ignored directory and compared CSV hashes. After Windows blocked direct script execution, a process-only PowerShell override ran the audit against that copy. Both generated files matched the originals byte for byte. The offline comparison exited 0 and all 14 tests passed. No live redownload was tested. The retrieval date uses local file creation metadata.

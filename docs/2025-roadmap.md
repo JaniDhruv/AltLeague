@@ -19,7 +19,7 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Inspect 2025: 24 GP events, 480 race results, six sprints, 120 sprint results.
 - [x] Generate provisional retirement review queue and transfer observations.
 - [x] Draft independently worked scenario expectations, pending official corroboration.
-- [ ] Verify official classifications and applicable regulations.
+- [x] Verify official classifications and applicable regulations.
 - [ ] Implement production data normalization, scoring, scenarios, UI, or model.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
@@ -42,7 +42,7 @@ Do not block all work on one unresolvable retirement: mark it unsupported, recor
 
 ## A. Finish the evidence foundation
 
-- [ ] **A1 — Official rules ledger:** find applicable 2025 regulations and amendments. Record article/source links for GP and sprint scoring, shortened events, classification thresholds and rounding, DSQ, penalties, ties and any unresolved ties. Verify rules rather than copying the supplied summary.
+- [x] **A1 — Official rules ledger:** [Verified the FIA rules and amendments](data-audit/official-evidence.md#rules-reference) for both editions and checked the scoring tables against all 30 sessions.
 - [x] **A2 — Event reconciliation:** compared all 24 GPs and six sprints with published Formula 1 classifications. See the [session report](data-audit/2025-session-reconciliation.json) and [six decisions](data-audit/README.md#session-reconciliation).
 - [x] **A3 — Coverage matrix:** [30 sessions](data-audit/2025-session-coverage.csv) checked against the raw entries, published results and review queue. Rules profiles identify the edition for A1 review.
 - [ ] **A4 — Retirement review:** separate participation/classification status from cause. Review DSQ, DNS and classified retirements as well as DNF. Give each intervention a decision: confirmed mechanical, non-mechanical, ambiguous or unsupported, with evidence and reviewer note. User confirmation of an assumption must not rewrite the evidence classification.
