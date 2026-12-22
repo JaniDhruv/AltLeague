@@ -66,7 +66,7 @@ Exit: clean setup works, initial tests pass, the complete 2025 normalized snapsh
 
 ## C. Exact historical replay
 
-- [ ] **C1 — Event points:** test GP and sprint scoring, applicable event exceptions, DSQ/DNS exclusion and no unsupported bonus points. Source points serve as a comparison, not the scoring implementation.
+- [x] **C1 — Event points:** [Score corrected race and sprint positions](../altleague/scoring.py). All 600 entries matched the pinned points, including excluded entries and classified retirements.
 - [ ] **C2 — Season aggregation:** accumulate driver and event-specific constructor totals; handle substitutions, transfers and penalties without double counting.
 - [ ] **C3 — Ordering:** implement verified championship tie-breaks; represent unresolved rule cases explicitly.
 - [ ] **C4 — Reconcile:** compare calculated session points, cumulative totals where available, and final championship points/order against independent official expectations. Produce a mismatch report, including empty success results.

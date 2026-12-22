@@ -1,5 +1,9 @@
 # Task completion log
 
+## C1 — score 2025 race and sprint classifications
+
+Red on missing altleague.scoring. Then 22 Python and 19 Node tests passed. A separate check found zero differences from source points. The 2025 replay covers the observed full-point sessions only. No bonus or additional penalty is applied.
+
 ## B5 — Small offline fixtures
 
 The focused import test failed on missing f1db-races.csv after switching to file fixtures. Added a fictional four-result weekend and documented attribution. Confirmed git check-ignore covers raw and normalized data and git ls-files data is empty. A clean index export without a data directory passed all 18 Python and 19 Node tests. The full-season import remains a separate local check.
