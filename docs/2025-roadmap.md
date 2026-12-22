@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Stages A through C are complete. Single-race scenarios are next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
+Stages A through D are complete. Season browsing is next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
 
 ## What complete means
 
@@ -22,7 +22,8 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Verify official classifications and applicable regulations.
 - [x] Normalize and validate the pinned 2025 results.
 - [x] Reproduce both championships from corrected classifications.
-- [ ] Implement scenarios, UI and modelling.
+- [x] Build and rehearse the single-race scenario interface.
+- [ ] Complete season-wide scenarios, browsing and modelling.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
 
@@ -81,7 +82,7 @@ Exit: exact final driver and constructor tables match; all session point differe
 - [x] **D3 — Full impact:** [Calculate race and championship impact](../altleague/impact.py), including position changes, points lost at the cutoff and constructor deltas.
 - [x] **D4 — Minimal interface:** [Build an offline HTML demo](../altleague/demo.py) with evidence, acknowledged position selection, result comparisons and reset.
 - [x] **D5 — Reproduction:** [Export and validate versioned scenario JSON](../altleague/web/scenario-files.js) locally. Imports resolve only to verified choices.
-- [ ] **D6 — Demo rehearsal:** run the full journey on a clean setup, capture test results and prepare a short explanation of assumptions and limitations.
+- [x] **D6 — Demo rehearsal:** [Rehearsed the full offline demo](demo.md) in a clean index export and verified the JSON round trip and unchanged baseline.
 
 Exit: an end-to-end test covers selection → scenario → all affected points → export → re-import. Historical totals remain unchanged. This is the January 18 demo deliverable.
 

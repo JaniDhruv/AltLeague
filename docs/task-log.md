@@ -1,5 +1,9 @@
 # Task completion log
 
+## D6 — rehearse the offline Dutch GP scenario end to end
+
+The clean export passed 42 Python and 21 Node tests before adding the pinned ZIP. Both generated HTML files matched by SHA-256. node scripts/rehearse.mjs passed in both locations using Chrome. The browser check reads the export Blob in memory and does not operate a native file picker. See docs/demo.md for assumptions and the walkthrough.
+
 ## D5 — export and restore versioned local scenario files
 
 Red on missing scenario-files.js. 42 Python and 21 Node tests passed. Headless Chrome captured the exported Blob, reset, switched drivers, restored the P4 result from a File and rejected malformed JSON without replacing the valid result. Payloads include schema, engine, rules and snapshot IDs. The UI never trusts external point totals.

@@ -1,6 +1,10 @@
 # AltLeague
 Explore the “what ifs” of sport, starting with Formula 1. Simulate alternate seasons, uncover maximum points potential, and imagine a driver’s perfect campaign by changing assumptions about performance, machinery, and luck.
 
+## Try the 2025 what-if demo
+
+With the pinned archive available, run `python -m altleague.demo` and open `data/normalized/altleague.html` in a browser. Choose a confirmed mechanical retirement and an assumed finish, then compare both championships. The [demo guide](docs/demo.md) includes the Dutch GP walkthrough and clean setup instructions.
+
 ## Run the offline tests
 
 Install [CPython](https://www.python.org/downloads/) and [Node.js](https://nodejs.org/en/download) matching the versions in `.python-version` and `.node-version`. From the repository root run both commands. No package installation, credentials or race downloads are needed.
