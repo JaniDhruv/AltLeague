@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Stages A and B are complete. Exact historical replay is next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
+Stages A through C are complete. Single-race scenarios are next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
 
 ## What complete means
 
@@ -21,7 +21,8 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Freeze independently worked scenario expectations against published results.
 - [x] Verify official classifications and applicable regulations.
 - [x] Normalize and validate the pinned 2025 results.
-- [ ] Implement scoring, scenarios, UI and modelling.
+- [x] Reproduce both championships from corrected classifications.
+- [ ] Implement scenarios, UI and modelling.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
 
@@ -69,7 +70,7 @@ Exit: clean setup works, initial tests pass, the complete 2025 normalized snapsh
 - [x] **C1 — Event points:** [Score corrected race and sprint positions](../altleague/scoring.py). All 600 entries matched the pinned points, including excluded entries and classified retirements.
 - [x] **C2 — Season aggregation:** [Aggregate driver and constructor points](../altleague/championship.py) with event-specific membership and separate transfer contributions.
 - [x] **C3 — Ordering:** [Rank both titles by GP countback](../altleague/ordering.py) and retain unresolved ties for FIA determination.
-- [ ] **C4 — Reconcile:** compare calculated session points, cumulative totals where available, and final championship points/order against independent official expectations. Produce a mismatch report, including empty success results.
+- [x] **C4 — Reconcile:** [Reproduced the 2025 standings](data-audit/2025-replay-report.json) with zero session, cumulative or final discrepancies. [Reproduction steps](data-audit/README.md#championship-replay).
 
 Exit: exact final driver and constructor tables match; all session point differences are resolved; edge-case tests pass. This gate precedes counterfactual calculations.
 

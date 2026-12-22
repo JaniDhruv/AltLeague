@@ -97,4 +97,14 @@ Run `python -m altleague.import_2025` from the repository root with the pinned Z
 
 `load_2025()` returns an immutable tuple ordered by round, sprint before GP. Each result retains the raw CSV fields, original line number and session. Use the session kind to select the member from `FILES`. The season identifies the source release. Review keys use raceId/session/driverId. Consult the six A2 decisions for rows marked as corrected.
 
-The 600 entries include Spain's withdrawal. The [599 published rows](2025-session-oracles.json) serve as an independent cross-check. Imported points are comparison values only. Scoring and championship replay remain Stage C work.
+The 600 entries include Spain's withdrawal. The [599 published rows](2025-session-oracles.json) serve as an independent cross-check. Imported points are comparison values only.
+
+## Championship replay
+
+Run `python -m altleague.replay` to reproduce [the replay report](2025-replay-report.json). The pinned ZIP supplies corrected inputs through the importer. Each round includes its sprint where applicable. The engine calculates points independently, then compares them with the following references.
+
+- All 600 source point fields and 599 published results keyed by event, session and car. Spain's withdrawal contributes zero and has no published row.
+- All 491 driver and 240 constructor cumulative points entries in the pinned race standings CSVs. Early standings omit some zero-point entrants. A missing positive score or an absent round table fails reconciliation.
+- All 21 drivers and 10 constructors in the [official final tables](2025-official-oracles.json), checking both totals and order. Unresolved countback produces a discrepancy even if the display order matches.
+
+This replay uses the published post-penalty field. It does not reconstruct steward rulings, shortened-event awards or tied finishing positions.

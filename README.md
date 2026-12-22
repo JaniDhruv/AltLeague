@@ -13,3 +13,9 @@ node --test scripts/tests/*.test.mjs
 On Windows with uv and the pinned interpreter already installed, use `uv run --offline --no-project python -m unittest` if the Store alias fails. The first command discovers engine tests in `tests/`. The second checks the committed evidence.
 
 See the [toolchain](docs/toolchain.md), [2025 roadmap](docs/2025-roadmap.md) and [data audit](docs/data-audit/README.md) for the separate full-season comparison.
+
+## Replay the 2025 season
+
+With the [pinned F1DB archive](docs/data-audit/README.md#production-import) in place, run `python -m altleague.replay` from the repository root. The command prints both championship tables and a list of discrepancies. A nonzero exit signals an input failure or a discrepancy.
+
+The [verified replay](docs/data-audit/2025-replay-report.json) covers the actual 2025 season. All 30 sessions awarded full points. The engine uses corrected classifications, attributes each entry to its constructor that weekend and breaks championship ties using Grand Prix finishes.
