@@ -1,5 +1,9 @@
 # Task completion log
 
+## B1 — Toolchain decision
+
+Confirmed Node 22.18.0, npm 10.9.3 and uv 0.13.0. The python alias failed. Ran managed CPython 3.14.7 directly and imported csv and unittest. All 19 Node tests passed. Pinned interpreter versions for dependency-free Core development.
+
 ## A6 — Independent acceptance fixtures
 
 Two evidence tests failed on the missing 2025-acceptance.json file. All 19 tests passed after adding the hand-worked cases. Checked three field orders, all four tied driver pairs, driver and constructor deltas, China sprint cutoff and both transfer totals against published results. The examples specify future engine behavior. They do not constitute an independent replay.

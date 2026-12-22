@@ -55,7 +55,7 @@ Exit: every historical session is accounted for; discrepancies are resolved; sup
 
 ## B. Establish the development and data foundation
 
-- [ ] **B1 — Toolchain decision:** verify installed runtimes (the current Python command failed), select engine/UI/test tooling, document the choice and pin dependencies. Avoid choosing hosting or an AI framework unnecessarily.
+- [x] **B1 — Toolchain decision:** [Selected the engine, UI and test tools](toolchain.md) and pinned Python and Node. No third-party packages required.
 - [ ] **B2 — Reproducible setup:** create source/test structure, one documented setup path, fast test command and continuous integration. Verify a fresh checkout can execute the initial test.
 - [ ] **B3 — Domain records:** define season, session, event entry, driver, constructor, classification, scoring profile, evidence reference and scenario schema. Driver-to-team membership belongs to the event entry.
 - [ ] **B4 — Import adapter:** test parsing, IDs, joins, duplicate rejection, blank versus zero handling and status mapping. Preserve raw values/provenance. Validate all 2025 records and produce an import report.
@@ -147,4 +147,4 @@ Accounts, payments, AI assistants, 3D and other sports remain outside this compl
 
 ## Next work queue
 
-Start with A1, A2 and A6: establish official rule/classification evidence, reconcile the Dutch/China/transfer examples, then finish coverage and retirement decisions. Move to B only after the data gate is satisfied. Report progress as completed task IDs, evidence paths, checks run and remaining blockers—not an unsupported percentage complete.
+Follow the first open task in dependency order. Report completed task IDs, evidence paths, checks run and remaining blockers.
