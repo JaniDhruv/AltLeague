@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Status: planned, except the initial audit listed below. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
+Evidence review is in progress. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
 
 ## What complete means
 
@@ -43,7 +43,7 @@ Do not block all work on one unresolvable retirement: mark it unsupported, recor
 ## A. Finish the evidence foundation
 
 - [ ] **A1 — Official rules ledger:** find applicable 2025 regulations and amendments. Record article/source links for GP and sprint scoring, shortened events, classification thresholds and rounding, DSQ, penalties, ties and any unresolved ties. Verify rules rather than copying the supplied summary.
-- [ ] **A2 — Event reconciliation:** compare the pinned source with final official classifications for all 24 GPs and six sprints. Capture each event's source, finality/correction status, discrepancies and resolution.
+- [x] **A2 — Event reconciliation:** compared all 24 GPs and six sprints with published Formula 1 classifications. See the [session report](data-audit/2025-session-reconciliation.json) and [six decisions](data-audit/README.md#session-reconciliation).
 - [ ] **A3 — Coverage matrix:** one row per session with results completeness, entry count, rules profile, exception notes, retirement evidence status and later telemetry availability. Timing not yet acquired is explicitly marked missing.
 - [ ] **A4 — Retirement review:** separate participation/classification status from cause. Review DSQ, DNS and classified retirements as well as DNF. Give each intervention a decision: confirmed mechanical, non-mechanical, ambiguous or unsupported, with evidence and reviewer note. User confirmation of an assumption must not rewrite the evidence classification.
 - [ ] **A5 — Snapshot manifest:** record release, retrieval date, artifact URL, schema/adapter version, attribution and a reproducible import procedure. Document allowed derived-data distribution separately from application licensing.

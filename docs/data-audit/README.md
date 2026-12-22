@@ -41,6 +41,8 @@ The coverage CSV is a review snapshot, not a production importer output. Initial
 
 ### Session reconciliation
 
+The command checks the printed report against the committed review snapshot and rejects unreviewed source sessions. A changed result or a resolved discrepancy requires fresh review. Compare stdout with the snapshot before updating it. Run `node --test scripts/tests/*.test.mjs` for the offline tests.
+
 Run `node scripts/reconcile-2025.mjs` from the repository root with Node 22 and Windows PowerShell. It reads the pinned CSVs and independent `2025-session-oracles.json` and prints `2025-session-reconciliation.json`. Each URL identifies the published Formula 1 result used as the final classification as of the review date, including corrections displayed there. This snapshot does not reconstruct steward decision histories or check times, gaps or retirement causes.
 
 All 24 GPs and six sprints were compared by car number, position/status, constructor, points and published laps. The 599 published rows agree on points. Six DSQ lap counts were unpublished and excluded. F1DB has 600 rows. The report preserves all six differences, with official values under `expected`. Apply these decisions only to the specified records during future import.

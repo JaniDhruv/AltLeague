@@ -1,5 +1,9 @@
 # Task completion log
 
+## A2.6 — Protect the reviewed session report
+
+Red with node --test scripts/tests/reviewed-report.test.mjs on missing reviewed-report.mjs, then 13 tests passed. Added a missing-session regression that failed with Missing expected exception. After checking the raw session keys, node --test scripts/tests/*.test.mjs passed 14/14 and node scripts/reconcile-2025.mjs exited 0. The six differences remain visible. This checks published classifications only. Production replay remains pending.
+
 ## A2.5 — Full 2025 published results
 
 Compared 599 published entries against 600 pinned rows via node scripts/reconcile-2025.mjs. The raw comparison returned 1 for six reviewed differences documented in the audit README. No points differed. Matched all 30 coverage keys uniquely, with 24 exact sessions and six flagged. Six DSQ lap counts remain unavailable. No timing or cause validation claimed.

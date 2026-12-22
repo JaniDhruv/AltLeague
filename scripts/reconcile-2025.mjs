@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { auditSessions } from './lib/session-audit.mjs';
+import { verifyReview } from './lib/reviewed-report.mjs';
 
 const reference = JSON.parse(readFileSync('docs/data-audit/2025-session-oracles.json','utf8'));
 const data = JSON.parse(execFileSync('powershell.exe', ['-NoProfile','-Command',`
@@ -20,4 +21,5 @@ const sessions = auditSessions(data, reference.sessions);
 const report = {checkedOn:reference.checkedOn, scope:['car','position','team','published laps','points'],
   source:'F1DB v2026.23.0', sessions};
 console.log(JSON.stringify(report, null, 2));
-if (sessions.some(s => s.differences.length)) process.exitCode = 1;
+const reviewed = JSON.parse(readFileSync('docs/data-audit/2025-session-reconciliation.json', 'utf8'));
+verifyReview(report, reviewed, data);
