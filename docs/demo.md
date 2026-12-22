@@ -14,6 +14,8 @@ The user supplies the finishing place. All other classified drivers keep their r
 
 ## Rebuild and rehearse
 
+For CSS or JavaScript edits, open `altleague/web/index.html` after building once. It loads the source assets directly and reads `data/normalized/cases.js`. If using Live Server, serve the repository root. Rebuild to refresh the standalone `data/normalized/altleague.html` after editing.
+
 Use the [pinned runtimes](toolchain.md) and place the [verified ZIP](data-audit/README.md#production-import) at `data/raw/f1db-v2026.23.0/f1db-csv.zip`. Run these commands from the repository root.
 
 ```sh

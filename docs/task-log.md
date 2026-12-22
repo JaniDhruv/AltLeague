@@ -1,5 +1,9 @@
 # Task completion log
 
+## D4.1 — Load source assets directly
+
+Reproduced an unstyled index.html in Chrome. The new regression test failed on the missing source links. The source page now references the CSS, scripts and generated case data. The standalone build still embeds everything. Rebuilt both outputs, checked both pages in Chrome and passed 43 Python tests, 21 Node tests and the browser rehearsal.
+
 ## D6 — rehearse the offline Dutch GP scenario end to end
 
 The clean export passed 42 Python and 21 Node tests before adding the pinned ZIP. Both generated HTML files matched by SHA-256. node scripts/rehearse.mjs passed in both locations using Chrome. The browser check reads the export Blob in memory and does not operate a native file picker. See docs/demo.md for assumptions and the walkthrough.

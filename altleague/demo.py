@@ -42,13 +42,20 @@ def build_cases(history, decisions, events):
     return sorted(cases, key=lambda c: c["raceId"] != "1140")
 
 
+def _case_script(cases):
+    payload = json.dumps(cases, separators=(",", ":")).replace("<", "\\u003c")
+    return f"const demoCases = {payload};"
+
+
 def render(cases):
     template = (WEB / "index.html").read_text(encoding="utf-8")
-    payload = json.dumps(cases, separators=(",", ":")).replace("<", "\\u003c")
-    return (template.replace("/*CSS*/", (WEB / "style.css").read_text(encoding="utf-8"))
-            .replace("/*CODEC*/", (WEB / "scenario-files.js").read_text(encoding="utf-8"))
-            .replace("/*JS*/", (WEB / "app.js").read_text(encoding="utf-8"))
-            .replace("/*DATA*/", payload))
+    css = (WEB / "style.css").read_text(encoding="utf-8")
+    template = template.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
+    for name in ("scenario-files.js", "app.js"):
+        script = (WEB / name).read_text(encoding="utf-8")
+        template = template.replace(f'<script src="{name}"></script>', f"<script>{script}</script>")
+    return template.replace('<script src="../../data/normalized/cases.js"></script>',
+                            f"<script>{_case_script(cases)}</script>")
 
 
 def build(root=Path(".")):
@@ -59,6 +66,7 @@ def build(root=Path(".")):
     cases = build_cases(load_2025(root), decisions, events)
     output = root / "data/normalized/altleague.html"
     output.parent.mkdir(parents=True, exist_ok=True)
+    output.with_name("cases.js").write_text(_case_script(cases), encoding="utf-8")
     output.write_text(render(cases), encoding="utf-8")
     return output
 

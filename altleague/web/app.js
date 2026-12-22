@@ -101,7 +101,7 @@ function showError(message){
   $("error").scrollIntoView({block:"nearest"});
 }
 try {
-  cases=JSON.parse($("data").textContent);
+  cases=demoCases;
   choices("season",[...new Set(cases.map(c=>c.season))].map(n=>[n,n]));
   selectSeason();
   $("season").onchange=selectSeason;
@@ -164,5 +164,5 @@ try {
   };
 } catch {
   $("status").textContent="Demo unavailable";
-  showError("Could not load the results. Rebuild the demo with the pinned 2025 archive.");
+  showError("Run python -m altleague.demo from the project root, then reload. For a local server, serve the project root.");
 }
