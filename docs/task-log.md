@@ -1,5 +1,9 @@
 # Task completion log
 
+## D4 — build a standalone interactive scenario demo
+
+Red on missing demo module. All 42 Python and 19 Node tests passed. python -m altleague.demo built a local HTML file with ten reviewed choices and precomputed position outcomes. Headless Chrome verified validation, P4 totals, Ocon cutoff, three tables, reset and driver switching. No hosted service required.
+
 ## D3 — compare race points and both championship tables
 
 Red on missing altleague.impact. Corrected the synthetic P2 tie expectation because a classified P18 breaks it. 40 Python and 19 Node tests passed. The complete Dutch P4 replay gave Norris 435 and McLaren 845. All three hand-worked delta sets passed.
