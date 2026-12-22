@@ -1,5 +1,9 @@
 # Task completion log
 
+## A2.4 — Reproducible offline comparison
+
+Red on missing session-audit.mjs, then 10/10 passed with node --test scripts/tests/*.test.mjs. From the repository root on Windows with Node 22 and PowerShell, node scripts/reconcile-2025.mjs read the pinned CSVs directly and reported zero differences for the four reference sessions. Output goes to stdout and differences set a failing exit status.
+
 ## A2.3 — China sprint and Japanese GP
 
 Compared 40 more entries against the linked official results using Import-Csv and reconcileResults. All matched, including cars 22 and 30 on either side of the team swap. Sprint scoring positions end at P8. Four sessions checked so far.
