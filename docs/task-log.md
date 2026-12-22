@@ -1,5 +1,9 @@
 # Task completion log
 
+## A4 — Retirement decisions
+
+Three new evidence tests failed on the missing overlay, then all 17 tests passed after recording the decisions. Matched every session count against the coverage CSV. The 73 entries comprise 10 confirmed mechanical, 42 non-mechanical, eight ambiguous and 13 unsupported decisions. Recorded incidents generally rely on the pinned F1DB reason. Technical confirmation requires separate evidence. No scenario or training data was generated.
+
 ## A1 — Rules ledger
 
 Checked FIA archive dates and Sporting Regulations Issues 4 and 5, including distance adjustments, sanctions, ties and classification. A one-off Node check compared full points and numeric/NC threshold eligibility across 599 published rows with zero mismatches. No reduced awards appeared. Production replay and boundary tests remain separate.

@@ -60,7 +60,7 @@ Additional evidence artifacts:
 - `2025-official-oracles.json`: independently transcribed official final standings and China sprint expectations, with source links.
 - `2025-session-coverage.csv` records all 30 sessions. Join by raceId and session. Compare resultRows with publishedRows for the Spain withdrawal. Exception notes list upstream statuses, then any reviewed field changes by car number. Numeric retirements retain their classification. The F1DB attribution above applies.
 
-The rules profile selects the reference edition by event date per the [edition inventory](official-evidence.md). Issue 4 covers rounds 1–5 and Issue 5 starts at Miami. A1 still needs to verify applicability. Six sessions have no review candidates. The remaining 24 contain 73 entries for A4. Timing and telemetry are unavailable throughout. Keep future review decisions separate from generated source counts.
+The rules profile selects the reference edition by event date per the [edition inventory](official-evidence.md). Issue 4 covers rounds 1–5 and Issue 5 starts at Miami. Six sessions have no review candidates. The remaining 24 contain 73 reviewed entries. Timing and telemetry are unavailable throughout. Keep future review decisions separate from generated source counts.
 
 ### Session reconciliation
 
@@ -76,14 +76,25 @@ All 24 GPs and six sprints were compared by car number, position/status, constru
 
 For comparison, retain numeric classified retirements, map unclassified DNF to NC and DQ to DSQ, and prefer explicit DNS over NC. Blank points are zero outside scoring places. Missing points within the top ten (sprint top eight) fail the audit.
 
-All review rows start unreviewed. Mechanical-looking strings remain ambiguous until corroborated; no row is automatically promoted to MECHANICAL_CONFIRMED. DSQ/DNS are eligibility statuses, independent of causal taxonomy.
+### Retirement decisions
+
+Join [reviewed decisions](2025-retirement-decisions.json) to the generated queue by raceId, session and driverId. The queue's reviewed flag and provisional category belong to the original extraction. The separate decision file is authoritative for A4. Run `node --test scripts/tests/*.test.mjs` after regenerating the queue. A changed status or reason requires a new review.
+
+Position records the published result including numeric retirements, with WITHDRAWN for Spain's omitted entry. Source status and reason retain F1DB values. Each evidence URL supports the intervention decision. For F1DB links use the pinned CSV named in the manifest's extraction script and the row key above. The [session references](2025-session-oracles.json) supply classifications by car. A classification alone cannot confirm mechanical failure.
+
+| Decision | Count | Reliability scenario policy |
+| --- | ---: | --- |
+| MECHANICAL_CONFIRMED | 10 | Team or Formula 1 reporting supports a technical retirement. Require an explicit assumed finish. |
+| NON_MECHANICAL | 42 | Exclude recorded crashes, contact damage and operational errors. Most rely on the pinned cause label and remain open to contrary evidence. |
+| AMBIGUOUS | 8 | Exclude from automatic selection. Any later explicit override must acknowledge the uncertain cause and preserve the original evidence. |
+| UNSUPPORTED | 13 | Block six DSQs, five DNS results, one withdrawal and the exceptional delayed Belgian sprint participation. |
+
+These are intervention decisions. A mechanical problem before a start can still be unsupported. Scenario choices never modify this file.
 
 ## Next gates
 
-1. Finish reviewing the season's applicable FIA regulations, including shortened-race bands and countback.
-2. Review retirement causes with evidence URLs and explicit decisions.
-3. Validate source points against official driver and constructor totals.
-4. Freeze the independently worked acceptance cases before production implementation.
-5. Select the runtime/toolchain. The `python` command currently resolves to an inaccessible executable in this environment; no Python environment has been installed.
+1. Validate source points against official driver and constructor totals.
+2. Freeze the independently worked acceptance cases before production implementation.
+3. Select the runtime/toolchain. The `python` command currently resolves to an inaccessible executable in this environment; no Python environment has been installed.
 
 Milestone 0 is not signed off yet. No production scoring implementation or TDD red/green cycle has been claimed.

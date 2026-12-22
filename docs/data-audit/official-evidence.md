@@ -60,5 +60,5 @@ Important extraction caveat: Issue 4 extracted text contains the old fastest-lap
 `2025-official-oracles.json` now contains official final standings expectations. All 21 driver and 10 constructor rows matched F1DB on points/order. The official China sprint confirms Tsunoda's three Racing Bulls points. Source-table reconciliation does not replace independent engine replay.
 
 - Reproduce the verified Tsunoda sprint-point attribution and final championship totals using the future rules engine.
-- Propagate reviewed evidence into the retirement queue with a reproducible review-overlay mechanism; rerunning the audit must not erase curated decisions.
+- Keep [A4 decisions](2025-retirement-decisions.json) separate from regenerated audit inputs.
 - Freeze machine-readable acceptance fixtures only after the corresponding evidence is complete.
