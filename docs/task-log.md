@@ -1,5 +1,9 @@
 # Task completion log
 
+## D3 — compare race points and both championship tables
+
+Red on missing altleague.impact. Corrected the synthetic P2 tie expectation because a classified P18 breaks it. 40 Python and 19 Node tests passed. The complete Dutch P4 replay gave Norris 435 and McLaren 845. All three hand-worked delta sets passed.
+
 ## D2 — reclassify one Grand Prix without changing history
 
 Red on missing altleague.reclassify. All 38 Python and 19 Node tests passed, including both Dutch placements and China P10. An assumed finish has no inferred lap count. Original laps are retained in history.
