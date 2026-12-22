@@ -1,5 +1,9 @@
 # Task completion log
 
+## D1 — validate explicit retirement assumptions
+
+Red on missing altleague.scenario. 36 Python and 19 Node tests passed. Covered eligibility, acknowledgement, duplicate entries, session identity and position limits. Ambiguous evidence remains excluded.
+
 ## C4 — reconcile 2025 replay with session and championship evidence
 
 Red on missing altleague.replay. Then 32 Python and 19 Node tests passed, including deliberate source, reference, cumulative and ranking mismatches. python -m altleague.replay exited 0. Repeated the full replay and compared it with the saved report. Matched 600 source scores, 599 published scores, 731 F1DB round totals and both final tables. Each championship totals 2,640 points.
