@@ -56,7 +56,7 @@ Exit: every historical session is accounted for; discrepancies are resolved; sup
 ## B. Establish the development and data foundation
 
 - [x] **B1 — Toolchain decision:** [Selected the engine, UI and test tools](toolchain.md) and pinned Python and Node. No third-party packages required.
-- [ ] **B2 — Reproducible setup:** create source/test structure, one documented setup path, fast test command and continuous integration. Verify a fresh checkout can execute the initial test.
+- [x] **B2 — Reproducible setup:** [Offline setup](../README.md#run-the-offline-tests) verified from a clean index export. Added engine and test packages plus [CI](../.github/workflows/test.yml).
 - [ ] **B3 — Domain records:** define season, session, event entry, driver, constructor, classification, scoring profile, evidence reference and scenario schema. Driver-to-team membership belongs to the event entry.
 - [ ] **B4 — Import adapter:** test parsing, IDs, joins, duplicate rejection, blank versus zero handling and status mapping. Preserve raw values/provenance. Validate all 2025 records and produce an import report.
 - [ ] **B5 — Fixture packaging:** store only small permitted fixtures with attribution; keep full snapshots outside ordinary source control. Tests run offline.

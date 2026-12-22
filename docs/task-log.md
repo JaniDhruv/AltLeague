@@ -1,5 +1,9 @@
 # Task completion log
 
+## B2 — Reproducible setup
+
+Red with ModuleNotFoundError on altleague under unittest discovery. Created the local package and verified one passing import test. Exported the staged tree with git checkout-index to an empty ignored directory without raw data. The documented uv offline command passed there, as did all 19 Node tests. GitHub Actions is configured but has not run remotely.
+
 ## B1 — Toolchain decision
 
 Confirmed Node 22.18.0, npm 10.9.3 and uv 0.13.0. The python alias failed. Ran managed CPython 3.14.7 directly and imported csv and unittest. All 19 Node tests passed. Pinned interpreter versions for dependency-free Core development.
