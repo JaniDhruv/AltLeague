@@ -35,11 +35,11 @@ async function journey(expected) {
       check(row.delta === (expected.constructorDelta[row.id] ?? 0), "team " + row.id);
     }
   }
-  async function upload(text) {
+  async function upload(text, id="file") {
     const files = new DataTransfer();
     files.items.add(new File([text], "demo.json", {type:"application/json"}));
-    byId("file").files = files.files;
-    await byId("file").onchange();
+    byId(id).files = files.files;
+    await byId(id).onchange();
   }
   try {
     choose("season", "2025");
@@ -75,6 +75,52 @@ async function journey(expected) {
     check(byId("error").textContent && byId("metrics").textContent.includes("435"), "invalid import");
     byId("reset").click();
     check(byId("body").innerHTML === baseline, "reset after import");
+    byId("seasonMode").click();
+    const switchView = name => document.querySelector('[data-season="'+name+'"]').click();
+    const board = byId("seasonBody");
+    let count=0;
+    for(const option of byId("weekend").options){
+      choose("weekend",option.value);
+      count+=board.rows.length;
+    }
+    check(count===600 && byId("weekend").options.length===30,"calendar");
+    byId("templates").open=true;
+    choose("template","0");
+    check(!byId("presetForm").checkValidity(),"preset confirmation");
+    byId("finish0").value="3";
+    byId("finish0").dispatchEvent(new Event("input"));
+    check(byId("seasonSave").disabled,"preview applied too early");
+    byId("presetAck").click();
+    byId("presetForm").requestSubmit();
+    check(board.rows.length===21 && board.rows[0].cells[4].textContent==="438","edited preset");
+    const expectedDrivers=board.innerHTML;
+    switchView("teams");
+    check(board.rows.length===10 && board.rows[0].cells[4].textContent==="848","team total");
+    const expectedTeams=board.innerHTML;
+    switchView("timeline");
+    choose("track","drivers/fernando-alonso");
+    check(board.rows.length===30 && board.rows[29].cells[5].textContent==="55","combined Alonso total");
+    const timeline=board.innerHTML;
+    HTMLAnchorElement.prototype.click=function(){
+      saved=fetch(this.href).then(response=>response.text());
+    };
+    byId("seasonSave").click();
+    HTMLAnchorElement.prototype.click=original;
+    const seasonText=await saved;
+    check(JSON.parse(seasonText).edits.length===2,"season export");
+    byId("changes").querySelector("button[aria-label]").click();
+    check(board.rows[29].cells[5].textContent==="57","individual reset");
+    byId("seasonReset").click();
+    check(byId("seasonSave").disabled,"full reset");
+    await upload(seasonText,"seasonFile");
+    for(const [name,html] of [["drivers",expectedDrivers],["teams",expectedTeams],["timeline",timeline]]){
+      switchView(name);
+      check(board.innerHTML===html,"season round trip "+name);
+    }
+    switchView("ceilings");
+    check(board.rows[0].cells[4].textContent==="623","driver ceiling");
+    choose("ceilingType","teams");
+    check(board.rows[0].cells[4].textContent==="1079","team ceiling");
     document.title = "DEMO_PASS";
   } catch (error) {
     document.title = "DEMO_FAIL " + error.message;
@@ -94,4 +140,4 @@ const output = execFileSync(browser, [
 ], {encoding:"utf8", maxBuffer:8_000_000, timeout:30000, windowsHide:true});
 const title = output.match(/<title>(.*?)<\/title>/)?.[1];
 if (title !== "DEMO_PASS") throw Error(title || "Browser did not finish the rehearsal");
-console.log("PASS: Dutch GP P4, all driver and constructor deltas, reset, JSON round trip and invalid import.");
+console.log("PASS: single race, calendar, editable preset, both titles, running totals, resets, ceilings and JSON round trips.");

@@ -51,6 +51,16 @@ button:disabled{opacity:.55;cursor:default}
 #seasonViews button{padding:9px 11px}
 #track{max-width:380px}
 #seasonBody tr.changed{background:#22342e}
+.intro{margin:0 0 22px;max-width:70ch}
+#templates{border-bottom:1px solid var(--line);padding-bottom:15px}
+summary{cursor:pointer;color:var(--lime);font-weight:650}
+#preview small{display:block;margin-top:5px}
+#preview a{font-size:13px}
+#ceilingControls p{font-size:14px;margin-top:12px;max-width:70ch}
+#ceilingType{max-width:330px}
+#seasonPanel .results{min-width:0}
+#seasonPanel aside{min-width:0}
+#seasonPanel select{max-width:100%}
 .files{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
 .files button{padding:10px 4px}
 #metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}

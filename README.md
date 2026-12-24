@@ -3,7 +3,7 @@ Explore the “what ifs” of sport, starting with Formula 1. Simulate alternate
 
 ## Try the 2025 what-if demo
 
-With the pinned archive available, run `python -m altleague.demo` and open `data/normalized/altleague.html` in a browser. Choose a confirmed mechanical retirement and an assumed finish, then compare both championships. The [demo guide](docs/demo.md) includes the Dutch GP walkthrough and clean setup instructions.
+With the pinned archive available, run `python -m altleague.demo` and open `data/normalized/altleague.html` in a browser. Choose **Single race** for the Dutch GP walkthrough or **Full season** to browse all 30 sessions, combine assumed finishes, compare running totals and inspect theoretical points ceilings. The [demo guide](docs/demo.md) covers editable presets, file formats and setup.
 
 ## Run the offline tests
 

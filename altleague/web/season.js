@@ -99,6 +99,27 @@ const seasonLab = (() => {
     return {drivers:table(weekends,"id"),teams:table(weekends,"team")};
   }
 
-  return {maxBytes,key,group,encode,decode,compare};
+  function presets(options) {
+    const templates=[
+      ["Dutch P4 + China P10", [["1140","lando-norris",4],["1127","fernando-alonso",10]]],
+      ["Alonso in the points", [["1127","fernando-alonso",10],["1133","fernando-alonso",8]]],
+      ["Antonelli top six", [["1132","kimi-antonelli",6],["1134","kimi-antonelli",6]]],
+      ["Haas at the cutoff", [["1131","oliver-bearman",10],["1132","esteban-ocon",10]]]
+    ];
+    const available=[];
+    for(const [name,requests] of templates){
+      const edits=requests.map(([id,driver,position])=>({
+        race:options.find(r=>r.session==="race" && r.raceId===id && r.driver===driver),
+        position
+      }));
+      if(edits.every(e=>e.race?.outcomes[e.position-1])){
+        group(edits);
+        available.push({name,edits});
+      }
+    }
+    return available;
+  }
+
+  return {maxBytes,key,group,encode,decode,compare,presets};
 })();
 if (typeof module !== "undefined") module.exports = seasonLab;

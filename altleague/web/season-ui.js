@@ -181,3 +181,47 @@ for(const opt of $("weekend").options) {
 }
 $("weekend").value=seasonLab.key(cases[0]);
 chooseSession();
+
+const templates=seasonLab.presets(cases);
+function previewPreset(){
+  $("preview").replaceChildren();
+  $("presetAck").checked=false;
+  const template=templates[$("template").selectedIndex];
+  for(const [i,{race,position}] of template.edits.entries()){
+    const input=element("input","");
+    input.id="finish"+i;
+    input.type="number";
+    input.min=1;
+    input.max=race.outcomes.length;
+    input.required=true;
+    input.value=position;
+    input.oninput=()=>{$("presetAck").checked=false;};
+    const prompt=element("label",label(race.driver)+" · "+label(race.event));
+    prompt.htmlFor=input.id;
+    const evidence=element("a","View evidence ↗");
+    evidence.href=race.url;
+    evidence.target="_blank";
+    evidence.rel="noopener noreferrer";
+    $("preview").append(prompt,input,element("small","Actual "+place(race.position)+
+      " · Assume P1 to P"+input.max+". "+race.note),evidence);
+  }
+}
+$("templates").hidden=!templates.length;
+if(templates.length){
+  choices("template",templates.map((t,i)=>[i,t.name]));
+  $("template").onchange=previewPreset;
+  previewPreset();
+}
+$("presetForm").onsubmit=e=>{
+  e.preventDefault();
+  if(!$("presetAck").checked) return;
+  const template=templates[$("template").selectedIndex];
+  const next=template.edits.map(({race},i)=>({race,position:$("finish"+i).valueAsNumber}));
+  $("weekend").value=seasonLab.key(next[0].race);
+  applyEdits(next);
+  $("templates").open=false;
+  $("presetAck").checked=false;
+  seasonView="drivers";
+  drawSeason();
+  $("seasonSummary").scrollIntoView({block:"nearest"});
+};

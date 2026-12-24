@@ -2,7 +2,7 @@
 
 Open `data/normalized/altleague.html` in a browser. Once built, this single file works offline. Evidence links need internet access. The file includes precomputed results for ten confirmed mechanical retirements. It stays outside Git with other generated data.
 
-## One-minute walkthrough
+## Single race walkthrough
 
 1. Start on the 2025 Netherlands GP with Lando Norris. Point out his actual P18 after 64 laps. He retired but was still classified. He earned zero race points and ended the season on 423.
 2. Choose P4 and acknowledge the assumption. Run the scenario. Norris gains 12 points, reaching 435. McLaren moves from 833 to 845.
@@ -10,7 +10,19 @@ Open `data/normalized/altleague.html` in a browser. Once built, this single file
 4. Switch to Drivers and Constructors. Haas loses three points across both cars. Aston Martin loses four. Norris remains champion.
 5. Export the JSON, reset, then import it to restore the same comparison. To try another example, choose Fernando Alonso in China and enter P10. The three disqualifications stand.
 
-The user supplies the finishing place. All other classified drivers keep their relative order and later races stay fixed. The demo makes no estimates of likely pace, pit strategy, knock-on incidents or victory probabilities. Only one intervention can be active. The file stores an acknowledged assumption and version references, so it requires a compatible build.
+The user supplies the finishing place. All other classified drivers keep their relative order and unedited sessions stay fixed. The demo makes no estimates of likely pace, pit strategy, knock-on incidents or victory probabilities. Single race accepts one change. Its JSON file stores an acknowledged assumption and version references, so it requires a compatible build.
+
+## Full season walkthrough
+
+Select **Full season** and expand **Try a scenario preset**. Review the evidence and edit the assumed finishes before confirming. Applying a preset replaces the current season changes. The four starting examples cover Norris and Alonso, Alonso in two races, Antonelli in two races and two different Haas drivers at the points cutoff.
+
+Or choose any of the 30 sessions. Entries show the actual result, laps, points and eligibility. Editable races allow one confirmed mechanical retirement each. Remove an existing change before trying a different result in that race. Sprints remain historical. The independent Single race workspace keeps its own state.
+
+Use **Drivers** and **Constructors** to check ranks and points. **Progression** shows each session's contribution and both running totals. For example, in the first preset Alonso gains one point in China and loses two when Norris moves to P4 in the Netherlands. He ends on 55 instead of 56. Remove the Dutch edit to see 57, or reset the season to restore 56.
+
+**Export season** saves the confirmed assumptions in a versioned JSON file. **Import season** validates every entry before replacing current edits. Single-race files belong in the Single race workspace. The browser combines independent Python-scored fields and recomputes GP countback across the calendar. Run `node scripts/verify-season.mjs` after rebuilding to compare all single-edit standings with Python.
+
+**Points ceilings** treats each row as an independent best case. A full schedule gives 24 GP wins and six sprint wins for 648 driver points. A two-car team taking first and second in every session earns 1,122. Individual rows preserve the actual drivers and teams at each event. A starter who retired can win. Disqualified entrants, non-starters and withdrawals cannot score. With the Las Vegas disqualifications preserved, Norris can reach 623 and McLaren 1,079. These limits are independent of the selected edits.
 
 ## Rebuild and rehearse
 

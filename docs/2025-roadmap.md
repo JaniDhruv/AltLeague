@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Stages A through D are complete. Season browsing is next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
+Stages A through E are complete. Core validation and release preparation are next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
 
 ## What complete means
 
@@ -23,7 +23,8 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Normalize and validate the pinned 2025 results.
 - [x] Reproduce both championships from corrected classifications.
 - [x] Build and rehearse the single-race scenario interface.
-- [ ] Complete season-wide scenarios, browsing and modelling.
+- [x] Complete season-wide scenarios and browsing.
+- [ ] Validate and release Core, then begin modelling.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
 
@@ -92,7 +93,7 @@ Exit: an end-to-end test covers selection → scenario → all affected points �
 - [x] **E2 — Multiple interventions:** initially allow at most one replacement per session, across multiple sessions. Reject duplicate/conflicting edits rather than relying on insertion order. Define simultaneous same-session semantics before supporting them later.
 - [x] **E3 — Whole-season comparisons:** race-by-race points changes, running totals, final standings and constructor impact; reset individual edits or the full scenario.
 - [x] **E4 — Theoretical ceilings:** define driver participation and team-entry assumptions, then compute legal maximum points under verified 2025 rules. Distinct teammate positions prevent impossible double wins. Label these as theoretical, not performance predictions.
-- [ ] **E5 — Scenario presets:** offer transparent templates populated only from supported events; users inspect and change assumptions before applying. No preset claims to reconstruct a perfect real-world season.
+- [x] **E5 — Scenario presets:** offer transparent templates populated only from supported events; users inspect and change assumptions before applying. No preset claims to reconstruct a perfect real-world season.
 
 Exit: every 2025 session is browsable; all supported scenario types work beyond the Dutch fixture; conflicts and exclusions are explicit; season-wide results reproduce from export.
 

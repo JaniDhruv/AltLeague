@@ -68,8 +68,18 @@
 <section id="seasonPanel" hidden>
 <div class="kicker">2025 / Formula 1</div>
 <h1>Full season</h1>
+<p class="intro">Change one finish per Grand Prix. Compare the effect across the season, with all other results held fixed.</p>
 <div class="layout">
 <aside>
+<details id="templates">
+<summary>Try a scenario preset</summary>
+<form id="presetForm">
+<label for="template">Starting assumptions</label><select id="template"></select>
+<div id="preview"></div>
+<label class="check"><input id="presetAck" type="checkbox" required>I accept these assumed finishes and want to replace all current edits.</label>
+<button class="primary">Apply these finishes</button>
+</form>
+</details>
 <label for="weekend">Session</label><select id="weekend"></select>
 <p id="availability"></p>
 <form id="addEdit" hidden>

@@ -1,5 +1,9 @@
 # Task completion log
 
+## E5 — preview and apply editable multi-race presets
+
+Red on missing season.presets and later the missing Haas template. Passed 47 Python and 28 Node tests. Chrome checked the full season workflow including an edited preset and identical tables after JSON import. All four preset ranks and totals matched an independent run of Python reclassification and aggregation. All 182 single edits also matched.
+
 ## E4 — compute full-calendar and participation-adjusted points ceilings
 
 Red on missing altleague.ceilings. All 47 Python and 25 Node tests passed. Full calendar maxima are 648 and 1,122. Per-entry maxima preserve missed starts and DSQs, allow retirements to finish and award teammates distinct positions. The reviewed 2025 fields give Norris 623 and McLaren 1,079.
