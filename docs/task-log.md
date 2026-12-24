@@ -1,5 +1,9 @@
 # Task completion log
 
+## E4 — compute full-calendar and participation-adjusted points ceilings
+
+Red on missing altleague.ceilings. All 47 Python and 25 Node tests passed. Full calendar maxima are 648 and 1,122. Per-entry maxima preserve missed starts and DSQs, allow retirements to finish and award teammates distinct positions. The reviewed 2025 fields give Norris 623 and McLaren 1,079.
+
 ## E3 — compare season totals, countback and progression across edits
 
 Red on missing season.compare. All 44 Python and 25 Node tests passed. Chrome checked two races, both championships, the 30-session running total and individual and full reset. node scripts/verify-season.mjs confirmed the browser aggregation agrees with Python for every rank and score in all 182 single-edit outcomes.

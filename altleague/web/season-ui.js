@@ -49,6 +49,17 @@ function editRow(edit){
   return row;
 }
 function comparisonView(){
+  if(seasonView==="ceilings"){
+    const type=$("ceilingType").value;
+    const full=seasonCeilings.full;
+    $("seasonSummary").textContent="Full calendar · "+full.drivers+" driver points and "+
+      full.teams.toLocaleString("en-US")+" constructor points";
+    const rows=Object.entries(seasonCeilings[type]).sort((a,b)=>b[1].actual-a[1].actual);
+    seasonTable("Theoretical ceilings · no performance prediction",
+      [type==="drivers"?"Driver":"Constructor","Actual","GP max","Sprint max","Maximum","Gap"],
+      rows.map(([name,r])=>[label(name),r.actual,r.race,r.sprint,r.maximum,r.maximum-r.actual]));
+    return;
+  }
   const result=seasonLab.compare(raceCalendar,edits);
   const delta=n=>element("td",signed(n),deltaClass(n));
   const summary=edits.length+" changes · "+raceCalendar.length+" sessions";
@@ -84,6 +95,7 @@ function drawSeason(){
   for(const button of document.querySelectorAll("[data-season]"))
     button.setAttribute("aria-pressed",String(button.dataset.season===seasonView));
   $("trackControls").hidden=seasonView!=="timeline";
+  $("ceilingControls").hidden=seasonView!=="ceilings";
   if(seasonView!=="session") return comparisonView();
   $("seasonSummary").textContent=raceCalendar.length+" sessions · "+session.rows.length+" entries in this session";
   seasonTable(sessionName(session),["Driver","Actual","Laps","Points",...(edit?["Assumed","Change"]:[]),"Eligibility"],
@@ -134,6 +146,7 @@ const historical=seasonLab.compare(raceCalendar,[]);
 choices("track",["drivers","teams"].flatMap(type=>historical[type].map(r=>
   [type+"/"+r.id,(type==="drivers"?"Driver":"Team")+" · "+label(r.id)])));
 $("track").onchange=drawSeason;
+$("ceilingType").onchange=drawSeason;
 $("candidate").onchange=setCandidate;
 $("addEdit").onsubmit=e=>{
   e.preventDefault();

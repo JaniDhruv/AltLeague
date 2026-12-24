@@ -4,6 +4,7 @@ import csv
 import json
 from pathlib import Path
 
+from .ceilings import ceilings
 from .domain import ReviewDecision, Scenario, SessionKind
 from .impact import compare
 from .import_2025 import REVIEWS, load_2025
@@ -72,13 +73,16 @@ def calendar(history, decisions, events, cases):
     return list(sessions.values())
 
 
-def _case_script(cases, sessions):
-    payload = json.dumps(cases, separators=(",", ":")).replace("<", "\\u003c")
-    schedule = json.dumps(sessions, separators=(",", ":")).replace("<", "\\u003c")
-    return f"const demoCases = {payload};\nconst raceCalendar = {schedule};"
+def _case_script(cases, sessions, limits):
+    def assignment(name, value):
+        payload = json.dumps(value, separators=(",", ":")).replace("<", "\\u003c")
+        return f"const {name} = {payload};"
+
+    return "\n".join((assignment("demoCases", cases), assignment("raceCalendar", sessions),
+                      assignment("seasonCeilings", limits)))
 
 
-def render(cases, sessions=()):
+def render(cases, sessions=(), limits=None):
     template = (WEB / "index.html").read_text(encoding="utf-8")
     css = (WEB / "style.css").read_text(encoding="utf-8")
     template = template.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
@@ -86,7 +90,7 @@ def render(cases, sessions=()):
         script = (WEB / name).read_text(encoding="utf-8")
         template = template.replace(f'<script src="{name}"></script>', f"<script>{script}</script>")
     return template.replace('<script src="../../data/normalized/cases.js"></script>',
-                            f"<script>{_case_script(cases, sessions)}</script>")
+                            f"<script>{_case_script(cases, sessions, limits)}</script>")
 
 
 def build(root=Path(".")):
@@ -97,10 +101,11 @@ def build(root=Path(".")):
     history = load_2025(root)
     cases = build_cases(history, decisions, events)
     sessions = calendar(history, decisions, events, cases)
+    limits = ceilings(history)
     output = root / "data/normalized/altleague.html"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.with_name("cases.js").write_text(_case_script(cases, sessions), encoding="utf-8")
-    output.write_text(render(cases, sessions), encoding="utf-8")
+    output.with_name("cases.js").write_text(_case_script(cases, sessions, limits), encoding="utf-8")
+    output.write_text(render(cases, sessions, limits), encoding="utf-8")
     return output
 
 

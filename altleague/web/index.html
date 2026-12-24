@@ -96,7 +96,13 @@
 <button data-season="drivers">Drivers</button>
 <button data-season="teams">Constructors</button>
 <button data-season="timeline">Progression</button>
+<button data-season="ceilings">Points ceilings</button>
 </nav>
+<div id="ceilingControls" hidden>
+<label for="ceilingType">Theoretical maximum</label>
+<select id="ceilingType"><option value="drivers">Drivers</option><option value="teams">Constructors</option></select>
+<p>Each row is a separate best case, independent of your edits. A starter can win even if they retired. Non-starts, withdrawals and disqualifications earn zero. Teams keep their actual entries and take P1 and P2 when both cars qualify.</p>
+</div>
 <div id="trackControls" hidden>
 <label for="track">Follow a driver or team</label><select id="track"></select>
 </div>
