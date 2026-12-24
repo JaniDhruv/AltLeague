@@ -5,7 +5,13 @@ const scenarioFiles = (() => {
   const keys = [...identity, "position", "acknowledged"];
   const maxBytes = 4096;
 
+  function checkPosition(race, position) {
+    if (!Number.isInteger(position) || position < 1 || position > race.outcomes.length)
+      throw Error("The finishing position is outside the eligible field.");
+  }
+
   function encode(race, position) {
+    checkPosition(race, position);
     const fields = Object.fromEntries(identity.map(key => [key, race[key]]));
     return JSON.stringify({...fields, position, acknowledged:true}, null, 2);
   }
@@ -23,8 +29,7 @@ const scenarioFiles = (() => {
     const race = cases.find(c => identity.every(k => c[k] === input[k]));
     if (!race) throw Error("This scenario does not match an eligible event or this demo’s versions.");
     const position = input.position;
-    if (!Number.isInteger(position) || position < 1 || position > race.outcomes.length)
-      throw Error("The saved position is outside the eligible field.");
+    checkPosition(race, position);
     return {race, position};
   }
   return {encode, decode, maxBytes};

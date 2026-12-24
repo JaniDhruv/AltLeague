@@ -5,6 +5,15 @@ import codec from '../../altleague/web/scenario-files.js';
 const race = {schema:1, season:2025, session:'race', raceId:'1140', driver:'lando-norris',
   snapshot:'fixture', rules:'2025-issue-5', engine:'explicit-2025-v1', outcomes:[{}, {}, {}, {points:435}]};
 
+test('exports enforce the same bounds as imports, including both endpoints',()=>{
+  for(const position of [1,4]){
+    assert.equal(codec.decode(codec.encode(race,position),[race]).position,position);
+  }
+  for(const position of [0,-1,5,1.5,NaN,Infinity,false,"4",null,undefined]){
+    assert.throws(()=>codec.encode(race,position),/position/);
+  }
+});
+
 test('round trip includes the assumption and versions but no result data', () => {
   const text = codec.encode(race, 4);
   const value = JSON.parse(text);

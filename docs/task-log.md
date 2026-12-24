@@ -1,5 +1,9 @@
 # Task completion log
 
+## F1 — verify full-season edge cases and enforce export bounds
+
+Red on missing exception for invalid export positions. Both encode and decode now validate the same field limits. All 47 Python and 29 Node tests passed. The expanded season check verified 182 exports and scenarios, excluded entries, sprint points, the Doohan substitution, transfer contributions and exact championship order including ties.
+
 ## E5 — preview and apply editable multi-race presets
 
 Red on missing season.presets and later the missing Haas template. Passed 47 Python and 28 Node tests. Chrome checked the full season workflow including an edited preset and identical tables after JSON import. All four preset ranks and totals matched an independent run of Python reclassification and aggregation. All 182 single edits also matched.
