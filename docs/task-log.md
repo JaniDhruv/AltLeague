@@ -1,5 +1,9 @@
 # Task completion log
 
+## F3 — measure and enforce 2025 Core performance budgets
+
+Red on missing scripts.benchmark. All 49 Python and 29 Node tests passed. Recorded a baseline, set four p95 budgets and measured again with 20 samples each. All passed. See docs/performance-2025.md for hardware and measurement boundaries.
+
 ## F2 — keep tables scrollable and preserve keyboard focus
 
 Red in Chrome at 320 and 390 px on page overflow and horizontal keyboard scrolling. Ambiguous points headers and lost focus after applying a preset also failed. Fixed grid sizing, focus and labels. node scripts/check-layout.mjs passed at 320, 390, 768, 1024 and 1440 px including Tab, Space, Enter, arrow keys and captioned tables. All 76 unit tests passed. Browser checks use optional playwright-core 1.56.1 and installed Chrome.
