@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race Room · AltLeague 2025</title>
+<style>/* css */</style>
+</head>
+<body>
+<header><nav>
+  <div class="brand"><svg width="41" height="30" viewBox="0 0 41 30" aria-hidden="true"><path fill="currentColor" d="M0 28 19 2h10L10 28zm15 0L31 6l10 22H31l-2-6h-9Z"/></svg>AltLeague</div>
+  <b class="space">Race Room</b>
+  <div class="picker">
+    <button id="back" aria-label="Previous race">‹</button>
+    <label><svg viewBox="0 0 20 20"><path d="M2 5h16v13H2zM6 2v5m8-5v5M2 9h16"/></svg><select id="race" aria-label="Choose Grand Prix"></select></label>
+    <button id="forward" aria-label="Next race">›</button>
+  </div>
+  <button id="evidence"><svg viewBox="0 0 20 20"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Evidence</button>
+</nav></header>
+<main>
+  <section class="hero">
+    <svg class="speed" viewBox="0 0 1280 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="intro">
+      <div class="kicker"><i></i> FORMULA 1 <span>/</span> 2025 <span>/</span> <b id="round"></b></div>
+      <h1 id="title"></h1>
+      <div class="meta"><span id="circuit"></span><span id="date"></span></div>
+    </div>
+    <svg class="map" viewBox="0 0 300 140" role="img" aria-label="Circuit outline">
+      <path id="track"/>
+    </svg>
+  </section>
+  <div class="layout">
+    <div class="left">
+      <section class="panel replay">
+        <div class="controls">
+          <button id="previous" aria-label="Previous lap"><svg viewBox="0 0 20 20"><path d="M4 3v14m12-14L6 10l10 7z"/></svg></button>
+          <button id="play" aria-label="Play"><svg viewBox="0 0 20 20"><path d="M5 3v14l12-7Z"/></svg></button>
+          <button id="next" aria-label="Next lap"><svg viewBox="0 0 20 20"><path d="M16 3v14M4 3l10 7-10 7z"/></svg></button>
+          <div class="counter">Lap <b id="current"></b><span id="total"></span></div>
+          <input aria-label="Replay lap" min="1" type="range" id="lap">
+          <button id="speed" aria-label="Change playback speed">1×</button>
+        </div>
+        <div class="inset">
+          <div class="heading"><h2>Position history</h2><span class="legend">Pit visit</span>
+            <button id="field" aria-pressed="false">All drivers</button></div>
+          <div class="plot">
+            <svg id="chart" role="img" aria-label="Position by lap. Use the lap slider for values in the timing table."></svg>
+            <div id="preview" hidden></div>
+          </div>
+          <div id="compare">
+            <div class="driver"><label><select id="driverA" aria-label="First driver"></select></label><div id="statsA"></div></div>
+            <div class="driver"><label><select id="driverB" aria-label="Second driver"></select></label><div id="statsB"></div></div>
+          </div>
+          <div id="difference"></div>
+        </div>
+      </section>
+      <section class="panel moments">
+        <div class="heading"><h2>Race moments</h2><select id="filter" aria-label="Filter moments"><option>All moments</option><option>Lead changes</option><option>Pit visits</option></select></div>
+        <div id="moments"></div>
+      </section>
+    </div>
+    <section class="panel tower">
+      <div class="heading"><h2>Timing tower</h2><div class="tabs"><button id="timing">By lap</button><button id="result">Result</button></div></div>
+      <div id="lapStory"></div>
+      <table><thead id="columns"></thead><tbody id="rows"></tbody></table>
+      <p id="note"></p>
+    </section>
+  </div>
+  <footer>Historical replay · 2025 Grands Prix <span>Timing by Ergast / Jolpica via TracingInsights · CC BY-NC-SA 4.0</span></footer>
+</main>
+<dialog aria-labelledby="sourceTitle">
+  <form method="dialog"><button aria-label="Close evidence">×</button></form>
+  <h2 id="sourceTitle">Race evidence</h2>
+  <p id="selected"></p><div id="proof"></div>
+  <p>Each row describes a driver's own completed lap. Lapped cars may cross at different times. A missing lap alone cannot explain why a time is absent. A position change may reflect a stop or retirement.</p>
+  <h3>Timing &amp; pit visits</h3>
+  <p>Each PIT marker is a recorded pit-lane visit. The duration can include transit time. A visit does not establish a tyre change.</p>
+  <p><a href="https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c">TracingInsights RaceData · e3dc87c</a> from Ergast and <a href="https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md">Jolpica F1</a>. Filtered and joined by race, driver and lap. Adapted timing data under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Non-commercial use only.</p>
+  <h3>Final classification</h3>
+  <p><a id="official">Official Formula 1 race result ↗</a> · Core uses reconciled results from <a href="https://github.com/f1db/f1db/releases/tag/v2026.23.0">F1DB v2026.23.0</a> by Marcel Overdijk and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Penalties and disqualifications can change the final order.</p>
+  <details><summary>Circuit outline &amp; licence</summary><p>Projected from <a id="mapSource">F1 Circuits</a> for orientation only. No car locations are inferred.</p><pre id="license"></pre></details>
+</dialog>
+<script type="application/json" id="archive">/* evidence */</script>
+<script>/* js */</script>
+</body>
+</html>

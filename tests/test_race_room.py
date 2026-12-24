@@ -1,9 +1,15 @@
 import unittest
 
-from altleague.race_room import assemble, circuit_path, verified
+from altleague.race_room import assemble, circuit_path, verified, render
 
 
 class RaceTimingTests(unittest.TestCase):
+    def test_self_contained_page_escapes_script_delimiter(self):
+        html = render({"test": "</script>"})
+        self.assertIn(r"\u003c/script>", html)
+        self.assertNotIn("<script src=", html)
+        self.assertNotIn('rel="stylesheet"', html)
+
     def setUp(self):
         self.drivers = {"4": {"completed": 2}, "1": {"completed": None}, "6": {"completed": 0}}
         self.laps = [("4", 2, 1, 81001), ("1", 1, 1, 79001), ("4", 1, 2, 80001)]

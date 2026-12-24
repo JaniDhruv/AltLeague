@@ -2,6 +2,24 @@
 
 Local, non-commercial historical replay. The standalone file contains adapted timing data. Keep it separate from the Core release and out of Git.
 
+## Build and open
+
+Use the repository's pinned Python from the repository root. Have the [Core F1DB archive](2025-core-release.md#build-from-the-tag) in place. Use the current checkout for Race Room. Save these three files under `data/raw/jolpica/` without unpacking or changing line endings.
+
+| Download | Local filename |
+| --- | --- |
+| [RaceData ZIP](https://github.com/TracingInsights/RaceData/releases/download/data-e3dc87c/data.zip) | `laps.zip` |
+| [Circuit geometry](https://raw.githubusercontent.com/bacinger/f1-circuits/fda4a2f74728fa033c81ba8d3b628966a4a095d2/f1-circuits.geojson) | `f1-circuits.geojson` |
+| [Circuit licence](https://raw.githubusercontent.com/bacinger/f1-circuits/fda4a2f74728fa033c81ba8d3b628966a4a095d2/LICENSE.md) | `LICENSE.md` |
+
+Run `python -m altleague.race_room`. The builder checks the SHA-256 digests and writes `data/normalized/race-room.html` with the data, CSS and JavaScript embedded. Open that file directly. Only outbound evidence links require a network connection.
+
+The opening view is Australia on lap 46. Advance one lap to see the lead change. Hover over the chart to preview, click it to jump or focus the slider and use arrow keys, Home and End. Playback runs at one, two or four laps per second. Choose any two drivers or select a timing row for the first driver. The difference compares individual lap times and includes any pit-lane time. Pit visits do not confirm tyre changes.
+
+**Result** shows the final classification independently of the replay lap. **Evidence** identifies the two selected observations by raceId, driverId and lap in `lap_times.csv` and `pit_stops.csv`. Sprints are outside this replay.
+
+To exercise the built page in Chrome, follow the [optional test driver setup](performance-2025.md#reproduction) and run `node scripts/check-room.mjs`. It checks all 1,444 laps and 26,657 times, controls, DSQs, rendering at five widths and offline operation.
+
 ## Evidence
 
 - [TracingInsights RaceData e3dc87c](https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c), compiled from Ergast and [Jolpica F1](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md). The adapted timing data remains under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Filtered to 2025 Grands Prix, joined drivers to cars by race, converted lap milliseconds for display and attached pit durations by driver and lap. No training, hosting or commercial clearance is assumed.

@@ -134,3 +134,21 @@ def season():
     if [r["round"] for r in races] != list(range(1, 25)):
         raise ValueError("Expected all 24 Grands Prix")
     return dict(races=races, mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
+
+
+def render(data):
+    folder = Path(__file__).with_name("room")
+
+    def read(name):
+        return (folder / name).read_text(encoding="utf-8")
+
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return (read("template.html").replace("/* css */", read("style.css"))
+            .replace("/* js */", read("room.js")).replace("/* evidence */", payload))
+
+
+if __name__ == "__main__":
+    output = Path("data/normalized/race-room.html")
+    output.parent.mkdir(exist_ok=True, parents=True)
+    output.write_text(render(season()), encoding="utf-8", newline="\n")
+    print(output.resolve())

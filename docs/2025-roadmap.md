@@ -25,6 +25,7 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Build and rehearse the single-race scenario interface.
 - [x] Complete season-wide scenarios and browsing.
 - [x] Validate and release 2025 Core locally.
+- [x] Build the [2025 Race Room](race-room.md) for historical lap replay.
 - [ ] Begin modelling evidence work.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
@@ -111,7 +112,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 ## R. Race Room · fan checkpoint 1
 
 - [x] **R1 — Historical evidence.** Pin lap timing, stops and circuit outlines. Validate all 24 Grands Prix against Core and keep third-party files out of Git.
-- [ ] **R2 — Interactive replay.** Build a standalone race browser with lap playback, driver comparisons, positions, pit stops, final classifications and traceable sources. Verify desktop and mobile.
+- [x] **R2 — Interactive replay.** Build a standalone race browser with lap playback, driver comparisons, positions, pit stops, final classifications and traceable sources. Verify desktop and mobile.
 
 Keep this local and non-commercial. Revisit rights separately for modelling and publishing. Chat follows evaluated modelling, then an agent that cites the evidence for its answers.
 
@@ -155,7 +156,7 @@ Exit: Modelled release has an evaluation report, model card and coverage matrix.
 - [ ] Verify data attribution and permitted distribution in the deployed interface and exports.
 - [ ] Smoke-test fresh deployment, scenario sharing, failures and reproducibility; publish release notes and known limitations.
 
-Accounts, payments, AI assistants, 3D and other sports remain outside this completion roadmap unless a later product decision adds them.
+Accounts, payments, 3D and other sports remain outside this completion roadmap. Chat and the evidence-backed agent are future checkpoints after modelling.
 
 ## Next work queue
 

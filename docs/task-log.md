@@ -1,5 +1,9 @@
 # Task completion log
 
+## R2 — build and rehearse the standalone Race Room
+
+`node scripts/check-room.mjs` initially failed on the absent HTML and `python -m unittest tests.test_race_room` on the missing renderer. Built with `python -m altleague.race_room`. Added regression checks for the circuit overlay, race selector, hover preview and current moment. Chrome passed all 1,444 laps, 26,657 times, five viewport widths (320–1440 px), lap controls, comparison, DSQ and evidence checks with no network requests. Independently compared all millisecond conversions with the source time strings. `python -m unittest` passed 57 tests and `node --test scripts/tests/*.test.mjs` passed 29. Local non-commercial use only. [Setup and limitations](race-room.md).
+
 ## R1 — validate the 2025 historical timing archive
 
 `python -m unittest tests.test_race_room` failed on the missing importer, then passed all six cases. Ran `season()` on the pinned sources and counted 24 races, 480 entries, 1,444 laps, 26,657 driver times and 821 stops. Every known classified lap count matched. Spain's withdrawn Stroll has no timing result. See [Race Room](race-room.md) for the scope and data terms.

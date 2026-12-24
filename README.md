@@ -3,6 +3,10 @@ Explore the “what ifs” of Formula 1. Change a finish, follow the points thro
 
 [2025 Core v1.0.0 · Setup, release notes and limitations](docs/2025-core-release.md) · [Performance results](docs/performance-2025.md)
 
+## Replay a 2025 Grand Prix
+
+[Race Room](docs/race-room.md) covers all 24 Grands Prix. Play or scrub through a race, compare two drivers, jump to a lead change and check the underlying timing records. Follow the [local setup](docs/race-room.md#build-and-open), run `python -m altleague.race_room` and open `data/normalized/race-room.html`. The timing data is for non-commercial use.
+
 ## Try the 2025 what-if demo
 
 With the pinned archive available, run `python -m altleague.demo` and open `data/normalized/altleague.html` in a browser. Choose **Single race** for the Dutch GP walkthrough or **Full season** to browse all 30 sessions, combine assumed finishes, compare running totals and inspect theoretical points ceilings. The [demo guide](docs/demo.md) covers editable presets, file formats and setup.

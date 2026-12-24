@@ -1,0 +1,100 @@
+// Exercise the real offline build in Chrome. Run from the repository root.
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright-core";
+
+const browser = await chromium.launch(process.env.CHROME_PATH
+  ? {executablePath:process.env.CHROME_PATH} : {channel:"chrome"});
+try {
+  const page = await browser.newPage({viewport: {width: 1440, height: 980}});
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("request", r => { if (r.url().startsWith("http")) errors.push(r.url()); });
+  page.setDefaultTimeout(3000);
+  await page.goto(pathToFileURL("data/normalized/race-room.html").href);
+  const el = selector => page.locator(selector);
+  const value = selector => el(selector).inputValue();
+  const first = () => el("#rows tr").first().innerText();
+  assert.equal(await el("#race option").count(), 24);
+  assert.equal(await el("#track").evaluate(node => getComputedStyle(node).stroke), "rgb(193, 255, 67)");
+  assert.equal(await el(".map use").count(), 0, "second stroke obscures the circuit");
+  assert.match(await el("#race option").nth(20).innerText(), /São Paulo/);
+  assert.match(await el("#race option").first().innerText(), /Australian GP/);
+  assert.match(await el("#lapStory").innerText(), /HAM.*lead/i);
+  assert.match(await el("#moments .here").first().innerText(), /Hamilton/);
+  assert(await el("#moments").evaluate(node => node.scrollTop > 0));
+  await el("#chart").hover({position: {x: 30, y: 60}});
+  assert.match(await el("#preview").innerText(), /Lap 1.*NOR.*VER/s);
+  await page.mouse.move(0,0);
+  assert.equal(await value("#lap"), "46");
+  assert.match(await first(), /HAM.*1:36\.714/s);
+  assert.match(await el("#rows").innerText(), /VER.*PIT/s);
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewportSize({width, height: 980});
+    await page.screenshot({path: `data/normalized/room-${width}.png`, fullPage: true});
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "overflow " + width);
+  }
+  await el("#lap").press("ArrowRight");
+  assert.match(await first(), /NOR/);
+  await el("#previous").click();
+  assert.equal(await value("#lap"), "46");
+  await el("#play").click();
+  await page.waitForFunction(() => +document.querySelector("#lap").value > 46);
+  await el("#play").click();
+  await el("#moments button").first().click();
+  assert.equal(await value("#lap"), "1");
+  await el("#evidence").click();
+  assert.match(await el("dialog").innerText(), /1145/);
+  assert.match(await el("dialog").innerText(), /846/);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({width: 1280, height: 800});
+  let observed = 0;
+  for (let round = 1; round <= 24; round++) {
+    await el("#race").selectOption(String(round));
+    assert.equal(await el("#rows tr").count(), 20);
+    assert.match(await el("#track").getAttribute("d"), /^M/);
+    assert.match(await el("#official").getAttribute("href"), /formula1\.com.*race-result/);
+    observed += await page.evaluate(() => {
+      const slider = document.querySelector("#lap");
+      let count = 0;
+      for (let n=1; n<=Number(slider.max); n++) {
+        slider.value = n;
+        slider.dispatchEvent(new Event("input"));
+        const rows = [...document.querySelectorAll("#rows tr")];
+        if (rows.length !== 20 || rows[0].cells[0].textContent !== "1") throw Error("No leader on lap " + n);
+        for (const row of rows) {
+          const time = row.cells[2].textContent;
+          if (time === "—") continue;
+          if (!/^\d+:\d\d\.\d{3}$/.test(time)) throw Error("Bad time " + time);
+          count++;
+        }
+      }
+      return count;
+    });
+    for (const key of ["Home", "End"]) {
+      await el("#lap").press(key);
+      assert.equal(await value("#lap"), key === "Home" ? "1" : await el("#lap").getAttribute("max"));
+      assert.match(await first(), /^1\s/);
+      assert.doesNotMatch(await el("main").innerText(), /undefined|NaN/);
+    }
+    if (round === 2) {
+      await el("#result").click();
+      assert.equal(await el("#rows tr").filter({hasText: "DSQ"}).count(), 3);
+      await el("#timing").click();
+      await el("#rows button").filter({hasText:"HAM"}).click();
+      assert.equal(await value("#driverA"), "HAM");
+      await el("#driverB").selectOption("LEC");
+      assert.match(await el("#compare").innerText(), /Leclerc/);
+    }
+    if (round === 15) assert.match(await el("#rows").innerText(), /NOR.*—/s);
+    if (round === 22) {
+      await el("#result").click();
+      assert.equal(await el("#rows tr").filter({hasText:"DSQ"}).count(), 2);
+    }
+  }
+  assert.equal(observed, 26657);
+  assert.deepEqual(errors, []);
+  console.log("Race Room passed 24 races, five widths, controls, classifications and offline checks");
+} finally {
+  await browser.close();
+}
