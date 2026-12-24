@@ -72,6 +72,22 @@
 <aside>
 <label for="weekend">Session</label><select id="weekend"></select>
 <p id="availability"></p>
+<form id="addEdit" hidden>
+<label for="candidate">Mechanical retirement</label><select id="candidate"></select>
+<p id="editNote"></p><a id="editSource" target="_blank" rel="noopener noreferrer">View evidence ↗</a>
+<label for="assumed">Assumed finish</label>
+<input id="assumed" required type="number" min="1" step="1">
+<label class="check"><input id="confirmEdit" required type="checkbox">I’m assuming this finish, not predicting it.</label>
+<button class="primary">Add to season</button>
+</form>
+<div id="seasonError" role="alert"></div>
+<h2 id="changesTitle">Changes</h2>
+<div id="changes"></div>
+<div class="files">
+<button id="seasonSave">Export season</button>
+<button id="seasonOpen">Import season</button>
+<input id="seasonFile" type="file" accept=".json,application/json" hidden>
+</div>
 </aside>
 <section class="results" aria-label="Season results">
 <div id="seasonSummary" aria-live="polite"></div>
@@ -88,5 +104,6 @@
 <script src="../../data/normalized/cases.js"></script>
 <script src="scenario-files.js"></script>
 <script src="app.js"></script>
+<script src="season.js"></script>
 <script src="season-ui.js"></script>
 </body></html>

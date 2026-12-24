@@ -82,7 +82,7 @@ def render(cases, sessions=()):
     template = (WEB / "index.html").read_text(encoding="utf-8")
     css = (WEB / "style.css").read_text(encoding="utf-8")
     template = template.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
-    for name in ("scenario-files.js", "app.js", "season-ui.js"):
+    for name in ("scenario-files.js", "app.js", "season.js", "season-ui.js"):
         script = (WEB / name).read_text(encoding="utf-8")
         template = template.replace(f'<script src="{name}"></script>', f"<script>{script}</script>")
     return template.replace('<script src="../../data/normalized/cases.js"></script>',

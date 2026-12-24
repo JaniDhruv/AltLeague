@@ -39,6 +39,11 @@ button:disabled{opacity:.55;cursor:default}
 #availability,#seasonSummary{font-size:14px;margin:12px 0}
 #seasonPanel td.reason{text-align:left;white-space:normal;min-width:165px;max-width:265px;font-size:13px;color:var(--muted)}
 #seasonPanel td.eligible{color:var(--lime)}
+.primary{color:#10191e;background:var(--lime)}
+#changesTitle{margin:20px 0 8px;font-size:17px}
+#seasonError{color:var(--loss);margin-top:8px}
+#editNote,#editSource,#changes{font-size:14px}
+#changes p{margin:6px 0;color:inherit}
 .files{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
 .files button{padding:10px 4px}
 #metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}

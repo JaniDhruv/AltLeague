@@ -1,5 +1,9 @@
 # Task completion log
 
+## E2 — combine independent race edits and validate season files
+
+Season tests failed on missing season.js, then passed with versioned multi-race JSON and duplicate session checks. 44 Python and 23 Node tests passed. Chrome retained both the Dutch P4 and China P10 edits after rejecting a duplicate.
+
 ## E1 — browse all 2025 sessions and explain eligibility
 
 Initial Python test failed on missing calendar. Python and Node suites passed after adding calendar data and the full-season browser. Headless Chrome visited all 30 sessions, counted 600 entries and verified Spain WITHDRAWN and Australia DNS.
