@@ -1,5 +1,9 @@
 # Task completion log
 
+## E1 — browse all 2025 sessions and explain eligibility
+
+Initial Python test failed on missing calendar. Python and Node suites passed after adding calendar data and the full-season browser. Headless Chrome visited all 30 sessions, counted 600 entries and verified Spain WITHDRAWN and Australia DNS.
+
 ## D4.1 — Load source assets directly
 
 Reproduced an unstyled index.html in Chrome. The new regression test failed on the missing source links. The source page now references the CSS, scripts and generated case data. The standalone build still embeds everything. Rebuilt both outputs, checked both pages in Chrome and passed 43 Python tests, 21 Node tests and the browser rehearsal.

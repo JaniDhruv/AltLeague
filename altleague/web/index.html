@@ -9,6 +9,11 @@
 <body>
 <header><div class="wrap bar"><div class="brand"><i></i>AltLeague</div><span>FORMULA 1 &nbsp; / &nbsp; 2025</span></div></header>
 <main class="wrap">
+<nav class="modes" aria-label="Workspace">
+<button id="singleMode" aria-pressed="true">Single race</button>
+<button id="seasonMode" aria-pressed="false">Full season</button>
+</nav>
+<div id="singlePanel">
 <section class="hero">
 <svg aria-hidden="true" viewBox="0 0 500 200" fill="none">
 <defs><path id="bend" d="M15 230 190 44 Q218 14 260 28 L412 79 Q451 94 414 122 L210 260"/></defs>
@@ -59,6 +64,23 @@
 </div>
 <p id="tie"></p>
 </section></div>
+</div>
+<section id="seasonPanel" hidden>
+<div class="kicker">2025 / Formula 1</div>
+<h1>Full season</h1>
+<div class="layout">
+<aside>
+<label for="weekend">Session</label><select id="weekend"></select>
+<p id="availability"></p>
+</aside>
+<section class="results" aria-label="Season results">
+<div id="seasonSummary" aria-live="polite"></div>
+<div class="scroll" tabindex="0" aria-label="Season table">
+<table><caption id="seasonCaption"></caption><thead id="seasonHead"></thead><tbody id="seasonBody"></tbody></table>
+</div>
+</section>
+</div>
+</section>
 <footer>AltLeague · Independent fan project &nbsp; / &nbsp; Results adapted from
 <a href="https://github.com/f1db/f1db/releases/tag/v2026.23.0">F1DB v2026.23.0</a> by Marcel Overdijk and contributors,
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. AltLeague added review decisions and calculated alternate standings.</footer>
@@ -66,4 +88,5 @@
 <script src="../../data/normalized/cases.js"></script>
 <script src="scenario-files.js"></script>
 <script src="app.js"></script>
+<script src="season-ui.js"></script>
 </body></html>
