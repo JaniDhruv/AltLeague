@@ -64,6 +64,8 @@ function calendar() {
 }
 function view(home) {
   pause();
+  $("profiles").hidden = true;
+  $("drivers").setAttribute("aria-pressed",false);
   $("viewer").hidden = home;
   $("discover").hidden = !home;
   document.querySelector(".picker").hidden = home;
@@ -73,6 +75,7 @@ function view(home) {
   window.scrollTo(0,0);
 }
 function watch(round,n,code) {
+  following = false;
   view(false);
   changeRace(round,n);
   if (code) choose("A",code);
@@ -93,6 +96,98 @@ $("shuffle").onclick = () => {
 };
 $("home").onclick = () => view(true);
 $("resume").onclick = () => view(false);
+let following = false;
 calendar();
 changeRace(1,46);
 view(true);
+
+function teammate(r,d) {
+  return r.drivers.find(other => other.team === d.team && other !== d);
+}
+function movement(gain) {
+  return gain === 0 ? "No net change" : Math.abs(gain) + (Math.abs(gain) === 1 ? " place " : " places ") +
+    (gain > 0 ? "gained" : "lost");
+}
+
+function perspective() {
+  const d = selected("A");
+  $("follow").textContent = (following ? "Following " : "Follow ") + d.code;
+  $("follow").setAttribute("aria-pressed",following);
+  $("pov").hidden = !following;
+  if (!following) return;
+  const seen = d.laps.slice(0,lap);
+  const fastest = seen.reduce((best,row,i) => row[1] < seen[best][1] ? i : best,0);
+  const visits = seen.flatMap((row,i) => row[2] ? [i+1] : []);
+  const pos = sample(d)?.[0];
+  const mate = teammate(race,d);
+  $("pov").style.setProperty("--accent",colors[d.team]);
+  $("pov").innerHTML = `<strong>${d.code} · ${pos ? "P"+pos : "No time"}</strong>
+    <span>${pos ? movement(seen[0][0]-pos)+" since lap 1" : seen.length ? "Last time on lap "+seen.length : "No completed lap"}</span>
+    <span>${mate.code} · ${sample(mate) ? "P"+position(mate) : "—"}</span>
+    <div>Best so far ${seen.length ? '<button data-lap="'+(fastest+1)+'">'+clock(seen[fastest][1])+" · L"+(fastest+1)+"</button>" : "—"}</div>
+    <div>Pit visits ${visits.map(n => '<button data-lap="'+n+'">L'+n+"</button>").join(" ") || "—"}</div>`;
+}
+$("pov").onclick = e => {
+  if (e.target.dataset.lap) { pause(); go(+e.target.dataset.lap); }
+};
+$("follow").onclick = () => { following = !following; perspective(); };
+function theatre(active) {
+  $("viewer").classList.toggle("stage",active);
+  $("theatre").textContent = active ? "× Exit theatre" : "⛶  Theatre";
+  document.body.classList.toggle("immersive",active);
+}
+$("theatre").onclick = async () => {
+  const active = !$("viewer").classList.contains("stage");
+  theatre(active);
+  if (active && document.fullscreenEnabled) {
+    try { await $("viewer").requestFullscreen(); } catch { /* In-window theatre stays available. */ }
+  } else if (!active && document.fullscreenElement) await document.exitFullscreen();
+};
+document.addEventListener("fullscreenchange",() => theatre(Boolean(document.fullscreenElement)));
+document.addEventListener("keydown",e => {
+  if (e.key === "Escape" && !document.fullscreenElement) theatre(false);
+});
+
+const names = new Map(races.flatMap(r => r.drivers.map(d => [d.code,d.name])));
+for (const [code,name] of [...names].sort()) $("person").add(new Option(name,code));
+function driverSeason() {
+  const code = $("person").value;
+  const entries = races.map(r => ({r,d:r.drivers.find(d => d.code === code)})).filter(item => item.d);
+  const sum = f => entries.reduce((n,{d}) => n+f(d),0);
+  const gains = entries.filter(({d}) => d.laps.length && Number.isInteger(d.finish))
+    .map(({r,d}) => ({r,gain:d.laps[0][0]-d.finish})).sort((a,b) => b.gain-a.gain);
+  const duel = entries.filter(({r,d}) => Number.isInteger(d.finish) && Number.isInteger(teammate(r,d).finish));
+  const wins = duel.filter(({r,d}) => d.finish < teammate(r,d).finish).length;
+  const last = entries.at(-1).d;
+  $("recap").style.setProperty("--accent",colors[last.team]);
+  $("recap").innerHTML = `<div class="kicker">2025 / #${last.number} / ${code}</div>
+    <h1>${last.name}</h1>
+    <div class="totals">${[
+      [sum(d => d.points),"GP points"],[sum(d => +(d.finish === 1)),"Wins"],
+      [sum(d => +(d.finish <= 3)),"Podiums"],[sum(d => d.laps.filter(row => row[0] === 1).length),"Laps led"]
+    ].map(([num,label]) => `<div><b>${num}</b>${label}</div>`).join("")}</div>
+    <p>Ahead of teammate in ${wins} of ${duel.length} races where both had a finishing position.</p>
+    ${gains[0]?.gain > 0 ? `<button class="ghost" data-round="${gains[0].r.round}">Best recovery · ${short(gains[0].r)} · +${gains[0].gain} from lap 1 ↗</button>` : ""}`;
+  $("rounds").innerHTML = entries.map(({r,d}) =>
+    `<button data-round="${r.round}" style="--accent:${colors[d.team]}">
+      <small>R${pad(r.round)} · ${team(d)}</small><b>${short(r)}</b>
+      <strong>${finish(d)}</strong> ${d.points} pts
+      <span style="width:${d.points*4}%"></span></button>`).join("");
+}
+$("person").onchange = driverSeason;
+$("drivers").onclick = () => {
+  view(true);
+  $("home").setAttribute("aria-pressed",false);
+  $("drivers").setAttribute("aria-pressed",true);
+  $("discover").hidden = true;
+  $("profiles").hidden = false;
+  $("person").value = selected("A").code;
+  driverSeason();
+};
+$("rounds").onclick = $("recap").onclick = e => {
+  const round = +e.target.closest("button")?.dataset.round;
+  if (!round) return;
+  watch(round,1,$("person").value);
+  following = true;
+  choose("B",teammate(race,selected("A")).code);
+};

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R4 — follow drivers and replay in theatre mode
+
+`node scripts/check-room.mjs` failed on the missing Drivers control, then caught stale race evidence on a driver profile. Rebuilt with `python -m altleague.race_room`. Chrome passed all 21 choices, the Hülkenberg P11 to P3 example, teammate selection, follow across rounds, evidence, theatre and five viewport checks. GP summaries exclude sprints.
+
 ## R3 — discover stories and lap activity
 
 `node scripts/check-room.mjs` failed on zero calendar cards. After `python -m altleague.race_room` the Chrome rehearsal passed all laps, five widths, story navigation, peak jumps and the Canadian lead-change count. The activity score is an editorial measure, described in [Race Room](race-room.md).

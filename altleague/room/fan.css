@@ -78,3 +78,38 @@
   #calendar strong {margin-top:10px}
   #calendar svg {height:62%;top:18%}
 }
+
+.tools,#pov,.totals {display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tools {margin:0 0 15px}
+.tools button,.tools select,#person {background:#1e222a;border:1px solid #3a414c;font-size:14px;font-weight:600;border-radius:8px;padding:10px 14px}
+#follow[aria-pressed=true] {color:var(--lime);border-color:currentColor}
+#theatre {margin-left:auto}
+#pov {padding:14px 20px;margin-bottom:14px;font-size:14px;color:#c7cdda;border-left:4px solid var(--accent)}
+#pov strong,#pov button {color:var(--accent)}
+#pov button {padding:5px;text-decoration:underline}
+#pov span {margin-right:auto}
+body.immersive {overflow:hidden}
+.stage {position:fixed;inset:0;background:var(--ink);overflow:auto;z-index:10;padding:14px}
+.stage .hero,.stage .moments,.stage .pulse,.stage .tower #note {display:none}
+.stage #chart {height:clamp(220px,calc(100dvh - 500px),70dvh)}
+.stage td,.stage td button {height:clamp(24px,calc((100dvh - 280px)/20),44px)}
+#recap {background:linear-gradient(110deg,#171a21 28%,color-mix(in srgb,#151820 70%,var(--accent)));padding:4%;border-left:5px solid var(--accent)}
+#recap .kicker,#recap b,#rounds strong {color:var(--accent)}
+#profiles p {line-height:1.55;color:#b8c0cd;margin:0 0 18px}
+.totals {gap:6%;margin:20px 0 26px}
+.totals b {display:block;font:700 clamp(24px,4vw,48px) var(--mono)}
+#rounds {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+#rounds button {position:relative;text-align:left;background:var(--panel);border:1px solid var(--edge);padding:16px;border-radius:10px;overflow:hidden;font-size:13px}
+#rounds b {display:block;font-size:16px;margin:8px 0}
+#rounds small {color:var(--muted)}
+#rounds strong {margin-right:12px;font:bold 18px var(--mono)}
+#rounds span {position:absolute;bottom:0;left:0;height:3px;background:var(--accent)}
+@media(max-width:1140px){nav {height:auto;flex-wrap:wrap;padding:13px 0}.picker{order:4}}
+@media(max-width:680px){
+  #person {max-width:51%;font-size:12px}
+  .totals {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tools {gap:6px}
+  .tools button {font-size:12px;padding:9px}
+  #pov {padding:10px;gap:9px}
+  .stage {padding:7px}
+}

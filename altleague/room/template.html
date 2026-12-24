@@ -12,6 +12,7 @@
   <div class="sections">
     <button id="home">Discover</button>
     <button id="resume">Race Room</button>
+    <button id="drivers">Drivers</button>
   </div>
   <div class="picker">
     <button id="back" aria-label="Previous race">‹</button>
@@ -42,6 +43,13 @@
     </div>
     <div id="calendar"></div>
   </section>
+  <section id="profiles" hidden>
+    <div class="heading"><h2>Driver season</h2><select id="person" aria-label="Choose driver"></select></div>
+    <div id="recap" class="panel"></div>
+    <div class="heading"><h2>Grand Prix results</h2></div>
+    <p>Choose a race to follow this driver alongside their teammate. Points exclude sprints.</p>
+    <div id="rounds"></div>
+  </section>
   <section id="viewer" hidden>
   <section class="hero">
     <svg class="speed" viewBox="0 0 1280 220" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -54,6 +62,11 @@
       <path id="track"/>
     </svg>
   </section>
+  <div class="tools">
+    <button id="follow"></button>
+    <button id="theatre">⛶ &nbsp; Theatre</button>
+  </div>
+  <div id="pov" class="panel" hidden></div>
   <div class="layout">
     <div class="left">
       <section class="panel replay">

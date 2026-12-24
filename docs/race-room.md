@@ -18,6 +18,8 @@ Discover opens with three stories and the complete calendar. Watch Australia sta
 
 Hover over the chart to preview, click it to jump or focus the slider and use arrow keys, Home and End. Playback runs at one, two or four laps per second. Choose any two drivers or select a timing row for the first driver. The difference compares individual lap times and includes any pit-lane time. Pit visits do not confirm tyre changes.
 
+**Drivers** covers the 21 drivers in the GP archive. Best recovery compares the first timed lap to the official finish. Teammate comparisons require two numbered finishes. Choosing a race follows that driver and selects their teammate for the event. Following continues through adjacent races while the driver is entered. Click the fastest lap so far or a pit visit to jump. Theatre expands the lap chart and timing tower, using browser fullscreen where available. Playback animates position changes unless reduced motion is preferred.
+
 **Result** shows the final classification independently of the replay lap. **Evidence** identifies the two selected observations by raceId, driverId and lap in `lap_times.csv` and `pit_stops.csv`. Sprints are outside this replay.
 
 To exercise the built page in Chrome, follow the [optional test driver setup](performance-2025.md#reproduction) and run `node scripts/check-room.mjs`. It checks all 1,444 laps and 26,657 times, controls, DSQs, rendering at five widths and offline operation.

@@ -19,6 +19,7 @@ const team = d => d.team === "mclaren" ? "McLaren" : d.team.replaceAll("-", " ")
 
 function changeRace(round, start = 1) {
   pause();
+  const keep = race && following && selected("A").code;
   race = races[round-1];
   resultMode = false;
   $("race").value = round;
@@ -39,6 +40,10 @@ function changeRace(round, start = 1) {
     select.replaceChildren(...race.drivers.map(d => new Option(d.name, d.code)));
     select.value = starters[side === "A" ? 0 : 1].code;
   }
+  if (keep && race.drivers.some(d => d.code === keep)) {
+    $("driverA").value = keep;
+    $("driverB").value = teammate(race,selected("A")).code;
+  } else following = false;
   saveSelection();
   $("filter").selectedIndex = 0;
   momentList = moments();
@@ -84,6 +89,8 @@ function comparisons() {
 }
 
 function tower() {
+  const animate = timer && !resultMode && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const previous = animate && new Map(Array.from($("rows").rows, (tr,i) => [tr.querySelector("button").dataset.code,i]));
   const list = [...race.drivers];
   if (!resultMode) list.sort((a,b) => position(a) - position(b));
   const visits = list.filter(d => sample(d)?.[2]).length;
@@ -106,6 +113,11 @@ function tower() {
       <td>${resultMode ? d.completed ?? "—" : row ? clock(row[1]) : "—"}</td>
       <td class="${resultMode ? "" : delta > 0 ? "up" : delta < 0 ? "down" : "same"}">${resultMode ? d.points : sign(delta)}</td></tr>`;
   }).join("");
+  if (animate) Array.from($("rows").rows).forEach((tr,i) => {
+    const offset = previous.get(tr.querySelector("button").dataset.code) - i;
+    if (offset) tr.animate([{transform:"translateY(" + offset*100 + "%)"},{transform:"none"}],
+      {duration:Math.min(420,800/rate),easing:"ease-out"});
+  });
   if (focus) $("rows").querySelector('[data-code="' + focus + '"]').focus({preventScroll:true});
   $("note").textContent = resultMode ?
     "Final classification after rulings. NC = unclassified, WD = withdrawn, DNS = did not start, DSQ = disqualified." :
@@ -166,6 +178,7 @@ function go(n) {
   if (current) log.scrollTop += current.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   else if (lap === 1) log.scrollTop = 0;
   comparisons();
+  perspective();
   chart();
   tower();
 }
@@ -192,6 +205,20 @@ function saveSelection() {
 }
 function evidence() {
   pause();
+  $("official").hidden = $("viewer").hidden;
+  if ($("viewer").hidden) {
+    const driver = $("profiles").hidden ? null : $("person").value;
+    $("selected").textContent = driver ? names.get(driver) + " · Grand Prix results" : "2025 · All 24 Grands Prix";
+    $("proof").innerHTML = "<details><summary>Official results by round</summary>" +
+      races.map(r => {
+        const d = r.drivers.find(entry => entry.code === driver);
+        if (driver && !d) return "";
+        return `<p><a target="_blank" rel="noopener noreferrer" href="${r.official}">${short(r)}</a>
+          ${d ? finish(d) + " · " + d.points + " pts" : ""}</p>`;
+      }).join("") + "</details>";
+    document.querySelector("dialog").showModal();
+    return;
+  }
   $("selected").textContent = race.title + " · Lap " + lap + " · raceId " + race.raceId;
   $("proof").innerHTML = [selected("A"), selected("B")].map(d => {
     const row = sample(d);
