@@ -1,5 +1,9 @@
 # Task completion log
 
+## E3 — compare season totals, countback and progression across edits
+
+Red on missing season.compare. All 44 Python and 25 Node tests passed. Chrome checked two races, both championships, the 30-session running total and individual and full reset. node scripts/verify-season.mjs confirmed the browser aggregation agrees with Python for every rank and score in all 182 single-edit outcomes.
+
 ## E2 — combine independent race edits and validate season files
 
 Season tests failed on missing season.js, then passed with versioned multi-race JSON and duplicate session checks. 44 Python and 23 Node tests passed. Chrome retained both the Dutch P4 and China P10 edits after rejecting a duplicate.

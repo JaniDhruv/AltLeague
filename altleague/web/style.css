@@ -44,6 +44,13 @@ button:disabled{opacity:.55;cursor:default}
 #seasonError{color:var(--loss);margin-top:8px}
 #editNote,#editSource,#changes{font-size:14px}
 #changes p{margin:6px 0;color:inherit}
+#changes .editRow{padding:10px 0;border-top:1px solid var(--line)}
+.editRow button{width:auto;padding:5px 10px;font-size:13px;margin-right:6px}
+#seasonReset{margin-top:12px}
+#seasonViews{flex-wrap:wrap;margin:0}
+#seasonViews button{padding:9px 11px}
+#track{max-width:380px}
+#seasonBody tr.changed{background:#22342e}
 .files{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
 .files button{padding:10px 4px}
 #metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}

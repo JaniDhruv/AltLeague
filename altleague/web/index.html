@@ -83,6 +83,7 @@
 <div id="seasonError" role="alert"></div>
 <h2 id="changesTitle">Changes</h2>
 <div id="changes"></div>
+<button id="seasonReset">Reset whole season</button>
 <div class="files">
 <button id="seasonSave">Export season</button>
 <button id="seasonOpen">Import season</button>
@@ -90,6 +91,15 @@
 </div>
 </aside>
 <section class="results" aria-label="Season results">
+<nav id="seasonViews" aria-label="Season comparison">
+<button data-season="session">Session</button>
+<button data-season="drivers">Drivers</button>
+<button data-season="teams">Constructors</button>
+<button data-season="timeline">Progression</button>
+</nav>
+<div id="trackControls" hidden>
+<label for="track">Follow a driver or team</label><select id="track"></select>
+</div>
 <div id="seasonSummary" aria-live="polite"></div>
 <div class="scroll" tabindex="0" aria-label="Season table">
 <table><caption id="seasonCaption"></caption><thead id="seasonHead"></thead><tbody id="seasonBody"></tbody></table>

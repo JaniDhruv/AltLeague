@@ -90,7 +90,7 @@ Exit: an end-to-end test covers selection → scenario → all affected points �
 
 - [x] **E1 — Season browsing:** cover all sessions and entrants, not only the showcase race; show unsupported interventions and reasons.
 - [x] **E2 — Multiple interventions:** initially allow at most one replacement per session, across multiple sessions. Reject duplicate/conflicting edits rather than relying on insertion order. Define simultaneous same-session semantics before supporting them later.
-- [ ] **E3 — Whole-season comparisons:** race-by-race points changes, running totals, final standings and constructor impact; reset individual edits or the full scenario.
+- [x] **E3 — Whole-season comparisons:** race-by-race points changes, running totals, final standings and constructor impact; reset individual edits or the full scenario.
 - [ ] **E4 — Theoretical ceilings:** define driver participation and team-entry assumptions, then compute legal maximum points under verified 2025 rules. Distinct teammate positions prevent impossible double wins. Label these as theoretical, not performance predictions.
 - [ ] **E5 — Scenario presets:** offer transparent templates populated only from supported events; users inspect and change assumptions before applying. No preset claims to reconstruct a perfect real-world season.
 

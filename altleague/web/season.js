@@ -32,6 +32,73 @@ const seasonLab = (() => {
     group(edits);
     return edits;
   }
-  return {maxBytes,key,group,encode,decode};
+  // Compare points first, then counts of GP P1s, P2s, ... including non-scoring places.
+  function rank(records, side) {
+    const compareRecords=(a,b)=>{
+      const difference=b[side+"Points"]-a[side+"Points"];
+      if(difference) return difference;
+      const x=a[side+"Places"], y=b[side+"Places"];
+      for(let p=1;p<Math.max(x.length,y.length);p++) {
+        const diff=(y[p]||0)-(x[p]||0);
+        if(diff) return diff;
+      }
+      return 0;
+    };
+    records.sort(compareRecords);
+    records.forEach((record,i)=>{
+      const previous=records[i-1];
+      const tied=i>0 && compareRecords(previous,record)===0;
+      record[side+"Rank"]=tied ? previous[side+"Rank"] : i+1;
+      record[side+"Tied"]=tied;
+      if(tied) previous[side+"Tied"]=true;
+    });
+  }
+
+  function table(weekends, field) {
+    const participants=new Set(weekends.flatMap(s=>s.rows.map(r=>r[field])));
+    const records=Array.from(participants,id=>{
+      const record={id,beforePoints:0,afterPoints:0,beforePlaces:[],afterPlaces:[],timeline:[]};
+      for(const session of weekends) {
+        let before=0,after=0;
+        const entries=session.rows.filter(r=>r[field]===id);
+        for(const row of entries) {
+          before+=row.points;
+          after+=row.afterPoints;
+          if(session.session!=="race") continue;
+          for(const [counts,place] of [[record.beforePlaces,row.position],[record.afterPlaces,row.after]]) {
+            if(Number.isInteger(place)) counts[place]=(counts[place]||0)+1;
+          }
+        }
+        record.beforePoints+=before;
+        record.afterPoints+=after;
+        record.timeline.push({key:session.key,entered:entries.length>0,before,after,delta:after-before,
+          actual:record.beforePoints,scenario:record.afterPoints});
+      }
+      record.delta=record.afterPoints-record.beforePoints;
+      return record;
+    });
+    rank(records,"before");
+    rank(records,"after");
+    return records;
+  }
+
+  function compare(calendar,edits) {
+    const pending=group(edits);
+    const weekends=calendar.map(session=>{
+      const edit=pending.get(session.key);
+      pending.delete(session.key);
+      const changes=edit?.race.outcomes[edit.position-1].race;
+      const rows=session.rows.map(r=>{
+        const change=changes?.find(c=>c.id===r.id);
+        if(changes && !change) throw Error("Incomplete scenario field.");
+        return {...r,after:change?.after??r.position,afterPoints:change?.afterPoints??r.points};
+      });
+      return {...session,rows};
+    });
+    if(pending.size) throw Error("Unknown session.");
+    return {drivers:table(weekends,"id"),teams:table(weekends,"team")};
+  }
+
+  return {maxBytes,key,group,encode,decode,compare};
 })();
 if (typeof module !== "undefined") module.exports = seasonLab;

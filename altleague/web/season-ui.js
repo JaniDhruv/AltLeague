@@ -28,7 +28,47 @@ function showSeason(editSession) {
   $("singleMode").setAttribute("aria-pressed",String(!editSession));
   $("seasonMode").setAttribute("aria-pressed",String(editSession));
 }
-let edits=[];
+let edits=[],seasonView="session";
+function editRow(edit){
+  const {race,position}=edit;
+  const row=element("div","","editRow");
+  const select=element("button","View session");
+  select.onclick=()=>{
+    $("weekend").value=seasonLab.key(race);
+    chooseSession();
+  };
+  const remove=element("button","Remove");
+  remove.setAttribute("aria-label","Remove "+label(race.event)+" change");
+  remove.onclick=()=>{
+    edits=edits.filter(e=>e!==edit);
+    $("seasonError").textContent="";
+    drawSeason();
+    $("weekend").focus();
+  };
+  row.append(element("p","R"+race.round+" · "+label(race.event)+" · "+label(race.driver)+" → P"+position),select,remove);
+  return row;
+}
+function comparisonView(){
+  const result=seasonLab.compare(raceCalendar,edits);
+  const delta=n=>element("td",signed(n),deltaClass(n));
+  const summary=edits.length+" changes · "+raceCalendar.length+" sessions";
+  if(seasonView==="timeline"){
+    const [type,id]=$("track").value.split("/");
+    const item=result[type].find(r=>r.id===id);
+    $("seasonSummary").textContent=summary+" · "+label(id)+" · "+signed(item.delta)+" points";
+    seasonTable("Running totals",["Session","Actual","Scenario","Change","Actual total","Scenario total"],
+      item.timeline.map((r,i)=>[sessionName(raceCalendar[i]),r.entered?r.before:"—",r.entered?r.after:"—",
+        delta(r.delta),r.actual,r.scenario]));
+    item.timeline.forEach((r,i)=>$("seasonBody").rows[i].classList.toggle("changed",r.delta!==0));
+    return;
+  }
+  const records=result[seasonView];
+  const tied=records.some(r=>r.beforeTied||r.afterTied);
+  $("seasonSummary").textContent=summary+(tied?" · * Unresolved tie, FIA decision required":"");
+  seasonTable(tabs[seasonView],[seasonView==="drivers"?"Driver":"Constructor","Actual","Points","Scenario","Points","Change"],
+    records.map(r=>[label(r.id),place(r.beforeRank)+(r.beforeTied?" *":""),r.beforePoints,
+      place(r.afterRank)+(r.afterTied?" *":""),r.afterPoints,delta(r.delta)]));
+}
 function drawSeason(){
   const session=raceCalendar[$("weekend").selectedIndex];
   const index=seasonLab.group(edits);
@@ -36,11 +76,15 @@ function drawSeason(){
   const changes=edit?.race.outcomes[edit.position-1].race;
   $("seasonSave").disabled=!edits.length;
   $("changesTitle").textContent="Changes · "+edits.length;
-  $("changes").replaceChildren(...edits.map(({race,position})=>
-    element("p","R"+race.round+" · "+label(race.driver)+" → P"+position)));
+  $("changes").replaceChildren(...edits.map(editRow));
+  $("seasonReset").disabled=!edits.length;
   if(!edits.length) $("changes").textContent="Choose a session with a confirmed mechanical retirement.";
   const count=session.rows.filter(r=>r.eligible).length;
   $("availability").textContent=count ? count+" eligible for a finish change." : "No eligible mechanical retirements in this session.";
+  for(const button of document.querySelectorAll("[data-season]"))
+    button.setAttribute("aria-pressed",String(button.dataset.season===seasonView));
+  $("trackControls").hidden=seasonView!=="timeline";
+  if(seasonView!=="session") return comparisonView();
   $("seasonSummary").textContent=raceCalendar.length+" sessions · "+session.rows.length+" entries in this session";
   seasonTable(sessionName(session),["Driver","Actual","Laps","Points",...(edit?["Assumed","Change"]:[]),"Eligibility"],
     session.rows.map(r=>{
@@ -68,6 +112,7 @@ function setCandidate(){
   $("editSource").href=race.url;
 }
 function chooseSession(){
+  seasonView="session";
   const options=cases.filter(c=>seasonLab.key(c)===$("weekend").value);
   $("seasonError").textContent="";
   $("addEdit").hidden=!options.length;
@@ -81,6 +126,14 @@ function applyEdits(next){
   chooseSession();
 }
 $("weekend").onchange=chooseSession;
+$("seasonReset").onclick=()=>applyEdits([]);
+for(const button of document.querySelectorAll("[data-season]")){
+  button.onclick=()=>{seasonView=button.dataset.season;drawSeason();};
+}
+const historical=seasonLab.compare(raceCalendar,[]);
+choices("track",["drivers","teams"].flatMap(type=>historical[type].map(r=>
+  [type+"/"+r.id,(type==="drivers"?"Driver":"Team")+" · "+label(r.id)])));
+$("track").onchange=drawSeason;
 $("candidate").onchange=setCandidate;
 $("addEdit").onsubmit=e=>{
   e.preventDefault();
