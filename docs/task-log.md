@@ -1,5 +1,9 @@
 # Task completion log
 
+## R5 — branch from historical replay into Core
+
+Red on absent acknowledgement and lap prompt with `python -m unittest tests.test_race_room` and `node scripts/check-room.mjs`. Built via `python -m altleague.race_room`. A Node deep comparison matched all 182 embedded outcomes with Core cases.js. Chrome verified pause at Norris lap 64, the P4 impact on both championships and Ocon, evidence links, case reset and return to China lap 4. A failing height check caught a mobile dialog style leak before the final pass.
+
 ## R4 — follow drivers and replay in theatre mode
 
 `node scripts/check-room.mjs` failed on the missing Drivers control, then caught stale race evidence on a driver profile. Rebuilt with `python -m altleague.race_room`. Chrome passed all 21 choices, the Hülkenberg P11 to P3 example, teammate selection, follow across rounds, evidence, theatre and five viewport checks. GP summaries exclude sprints.

@@ -4,6 +4,12 @@ from altleague.race_room import assemble, circuit_path, verified, render
 
 
 class RaceTimingTests(unittest.TestCase):
+    def test_branch_is_explicit_and_keeps_outcomes_embedded(self):
+        html = render({"cases": [{"outcomes": [{"drivers": []}]}]})
+        self.assertIn('id="accept"', html)
+        self.assertIn('"cases":[{"outcomes":[{"drivers":[]}]}]', html)
+        self.assertIn('id="rewrite" disabled', html)
+
     def test_self_contained_page_escapes_script_delimiter(self):
         html = render({"test": "</script>"})
         self.assertIn(r"\u003c/script>", html)

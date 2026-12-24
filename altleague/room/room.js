@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const {races, mapLicense, mapRef} = JSON.parse($("archive").textContent);
+const {races, cases, mapLicense, mapRef} = JSON.parse($("archive").textContent);
 const colors = {
   mclaren: "#ff912d", "red-bull": "#639aff", mercedes: "#40dfbf",
   ferrari: "#ff475d", williams: "#53baff", "aston-martin": "#25bb94",
@@ -179,6 +179,7 @@ function go(n) {
   else if (lap === 1) log.scrollTop = 0;
   comparisons();
   perspective();
+  turningPoint();
   chart();
   tower();
 }
@@ -216,7 +217,7 @@ function evidence() {
         return `<p><a target="_blank" rel="noopener noreferrer" href="${r.official}">${short(r)}</a>
           ${d ? finish(d) + " · " + d.points + " pts" : ""}</p>`;
       }).join("") + "</details>";
-    document.querySelector("dialog").showModal();
+    $("sources").showModal();
     return;
   }
   $("selected").textContent = race.title + " · Lap " + lap + " · raceId " + race.raceId;
@@ -227,7 +228,7 @@ function evidence() {
       lap_times.csv · ${row ? "P" + row[0] + " · " + row[1] + " ms" : "No observation"}
       ${row?.[2] ? "<br>pit_stops.csv · " + row[2] + "s" : ""}</article>`;
   }).join("");
-  document.querySelector("dialog").showModal();
+  $("sources").showModal();
 }
 
 $("license").textContent = mapLicense;

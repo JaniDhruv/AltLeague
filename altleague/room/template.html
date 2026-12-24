@@ -13,6 +13,7 @@
     <button id="home">Discover</button>
     <button id="resume">Race Room</button>
     <button id="drivers">Drivers</button>
+    <button id="alternate">What if?</button>
   </div>
   <div class="picker">
     <button id="back" aria-label="Previous race">‹</button>
@@ -64,6 +65,7 @@
   </section>
   <div class="tools">
     <button id="follow"></button>
+    <button id="turn" hidden></button>
     <button id="theatre">⛶ &nbsp; Theatre</button>
   </div>
   <div id="pov" class="panel" hidden></div>
@@ -112,7 +114,7 @@
   </section>
   <footer>Historical replay · 2025 Grands Prix <span>Timing by Ergast / Jolpica via TracingInsights · CC BY-NC-SA 4.0</span></footer>
 </main>
-<dialog aria-labelledby="sourceTitle">
+<dialog id="sources" aria-labelledby="sourceTitle">
   <form method="dialog"><button aria-label="Close evidence">×</button></form>
   <h2 id="sourceTitle">Race evidence</h2>
   <p id="selected"></p><div id="proof"></div>
@@ -123,6 +125,25 @@
   <h3>Final classification</h3>
   <p><a id="official">Official Formula 1 race result ↗</a> · Core uses reconciled results from <a href="https://github.com/f1db/f1db/releases/tag/v2026.23.0">F1DB v2026.23.0</a> by Marcel Overdijk and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Penalties and disqualifications can change the final order.</p>
   <details><summary>Circuit outline &amp; licence</summary><p>Projected from <a id="mapSource">F1 Circuits</a> for orientation only. No car locations are inferred.</p><pre id="license"></pre></details>
+</dialog>
+<dialog id="branch" aria-labelledby="branchTitle">
+  <form method="dialog"><button aria-label="Close what-if">×</button></form>
+  <div class="kicker">ALTLEAGUE / WHAT IF?</div>
+  <h2 id="branchTitle">The butterfly effect</h2>
+  <label>Confirmed mechanical retirement<select id="case"></select></label>
+  <p id="actual"></p>
+  <div class="links"><button id="atLap"></button><a id="report" target="_blank" rel="noopener noreferrer">Race evidence ↗</a></div>
+  <label>Assumed finish<select id="place"></select></label>
+  <label class="check"><input type="checkbox" id="accept">I chose this finish. Keep other classified drivers in order and all other sessions unchanged.</label>
+  <button class="primary" id="rewrite" disabled>Show the impact →</button>
+  <section id="impact" hidden>
+    <div class="tabs">
+      <button data-impact="drivers">Drivers</button>
+      <button data-impact="teams">Teams</button>
+      <button data-impact="race">Race</button>
+    </div>
+    <div id="consequence" aria-live="polite"></div>
+  </section>
 </dialog>
 <script type="application/json" id="archive">/* evidence */</script>
 <script>/* js */</script>

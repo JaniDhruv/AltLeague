@@ -9,7 +9,8 @@ from io import BytesIO, TextIOWrapper
 from pathlib import Path
 from zipfile import ZipFile
 
-from .import_2025 import load_2025
+from .demo import build_cases
+from .import_2025 import REVIEWS, load_2025
 
 RAW = Path("data/raw/jolpica")
 MAP_REF = "fda4a2f74728fa033c81ba8d3b628966a4a095d2"
@@ -88,7 +89,8 @@ def season():
     audit = json.loads(Path("docs/data-audit/2025-session-oracles.json").read_bytes())
     links = {r["raceId"]: r["url"] for r in audit["sessions"] if r["session"] == "race"}
     entries = defaultdict(list)
-    for row in load_2025():
+    history = load_2025()
+    for row in history:
         if row.entry.session.kind == "race":
             entries[int(dict(row.raw)["round"])].append(row)
 
@@ -118,7 +120,7 @@ def season():
                 person = next(p for p in people.values() if p["driverRef"] == "stroll")
             if not person or person["driverRef"].replace("_", "-") not in entry.driver.id:
                 raise ValueError(f"Identity mismatch round {rnd} #{number}")
-            drivers[number] = dict(code=person["code"], name=person["forename"] + " " + person["surname"],
+            drivers[number] = dict(id=entry.driver.id, code=person["code"], name=person["forename"] + " " + person["surname"],
                                    team=entry.constructor.id, number=number, sourceId=person["driverId"],
                                    finish=result.position or result.status.value,
                                    completed=result.laps, points=row.source_points)
@@ -133,7 +135,16 @@ def season():
                           official=links[entries[rnd][0].entry.session.event_id]))
     if [r["round"] for r in races] != list(range(1, 25)):
         raise ValueError("Expected all 24 Grands Prix")
-    return dict(races=races, mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
+    decisions = json.loads((Path("docs/data-audit") / REVIEWS).read_bytes())["decisions"]
+    calendar = {entries[r["round"]][0].entry.session.event_id: (r["round"], r["title"]) for r in races}
+    cases = build_cases(history, decisions, calendar)
+    for case in cases:
+        event = races[case["round"] - 1]
+        driver = next(d for d in event["drivers"] if d["id"] == case["driver"])
+        if len(driver["laps"]) != case["laps"]:
+            raise ValueError("Retirement case and timing archive disagree")
+        case.update(code=driver["code"], name=driver["name"])
+    return dict(races=races, cases=cases, mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
 
 
 def render(data):
@@ -145,7 +156,8 @@ def render(data):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return (read("template.html").replace("/* css */", read("style.css") + read("fan.css"))
             .replace("<!-- artwork -->", read("car.svg"))
-            .replace("/* js */", read("room.js") + read("fan.js")).replace("/* evidence */", payload))
+            .replace("/* js */", read("room.js") + read("fan.js") + read("branch.js"))
+            .replace("/* evidence */", payload))
 
 
 if __name__ == "__main__":

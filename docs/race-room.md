@@ -24,6 +24,12 @@ Hover over the chart to preview, click it to jump or focus the slider and use ar
 
 To exercise the built page in Chrome, follow the [optional test driver setup](performance-2025.md#reproduction) and run `node scripts/check-room.mjs`. It checks all 1,444 laps and 26,657 times, controls, DSQs, rendering at five widths and offline operation.
 
+## The butterfly effect
+
+Open **What if?** or play through a confirmed mechanical retirement. Playback pauses at the last completed lap. The race-specific shortcut opens the matching case. For example, select the Dutch GP, assume Norris finishes P4 and acknowledge the assumption. Compare the season drivers, teams and race order, then return to the historical lap. Every change resets the acknowledgement.
+
+All 182 choices across ten retirements use the [Core single-race rules](demo.md). Other classified drivers retain their relative order. Disqualifications stand. The finish is a user assumption and no replacement timing is generated.
+
 ## Evidence
 
 - [TracingInsights RaceData e3dc87c](https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c), compiled from Ergast and [Jolpica F1](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md). The adapted timing data remains under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Filtered to 2025 Grands Prix, joined drivers to cars by race, converted lap milliseconds for display and attached pit durations by driver and lap. No training, hosting or commercial clearance is assumed.

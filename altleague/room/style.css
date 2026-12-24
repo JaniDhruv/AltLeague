@@ -104,7 +104,7 @@ td small {background:#c39bff;color:#15111f;font-size:11px;font-weight:bold;paddi
 footer {justify-content:space-between;gap:10px;color:#909aaa;font-size:12px;padding:22px 0 30px}
 dialog {width:min(540px,94%);max-height:90dvh;color:white;padding:26px;line-height:1.55}
 dialog::backdrop {background:#03060aca;backdrop-filter:blur(6px)}
-dialog button {float:right;font-size:26px;width:36px}
+dialog form[method="dialog"] button {float:right;font-size:26px;width:36px}
 dialog p,pre {margin:12px 0 16px;color:#c6cdd9;font-size:14px;white-space:pre-wrap}
 dialog article {background:var(--ink);padding:12px 16px;margin-bottom:8px;border-radius:7px;font:14px/1.6 var(--mono)}
 dialog a,summary {cursor:pointer;color:var(--lime)}
@@ -149,7 +149,7 @@ dialog a,summary {cursor:pointer;color:var(--lime)}
   .controls {flex-wrap:wrap;justify-content:space-between;gap:6px 2px;padding:11px}
   .counter {font-size:14px}
   .counter span {font-size:12px}
-  input {order:2;flex-basis:100%}
+  input[type=range] {order:2;flex-basis:100%}
   .heading {gap:8px;padding:15px 0}
   .legend {font-size:11px}
   .inset,.moments {padding-inline:11px}

@@ -113,3 +113,31 @@ body.immersive {overflow:hidden}
   #pov {padding:10px;gap:9px}
   .stage {padding:7px}
 }
+
+#turn {color:var(--lime)}
+#turn.ready {color:var(--ink);background:var(--lime)}
+#branch {width:min(630px,95vw)}
+#branch h2 {margin:7px 0 18px;font-size:26px}
+#branch label {display:block;color:#c2cad5;margin-top:15px;font-size:14px}
+#branch select {display:block;width:100%;padding:9px;border-radius:8px;background:#242a33;color:white;margin-top:4px}
+#branch .check,.links,.impactRow {display:flex;align-items:center;gap:12px}
+.links {justify-content:space-between;font-size:14px}
+#branch input {appearance:auto;accent-color:var(--lime);min-width:18px;flex:none;width:18px;margin:0}
+#rewrite {margin:16px 0;width:100%}
+#impact .tabs button {flex:1}
+.impactRow {padding:10px;border-top:1px solid var(--edge);font-size:14px;flex-wrap:wrap;gap:5px}
+.impactRow strong {margin-right:auto}
+.impactRow span,.impactRow b {font-family:var(--mono)}
+.impactRow b {width:39px;text-align:right}
+.picked {background:#c1ff4310}
+@media(prefers-reduced-motion:no-preference){
+  .picked {animation:arrive .35s ease-out}
+  @keyframes arrive {from {transform:translateY(8px);opacity:0}}
+}
+@media(max-width:550px){
+  .impactRow strong {width:100%}
+  .impactRow span {margin-right:auto}
+  .impactRow {font-size:12px}
+  .links {font-size:12px;flex-wrap:wrap}
+  #branch .tabs button {padding-inline:5px}
+}

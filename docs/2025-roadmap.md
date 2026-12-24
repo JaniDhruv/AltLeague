@@ -115,7 +115,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R2 — Interactive replay.** Build a standalone race browser with lap playback, driver comparisons, positions, pit stops, final classifications and traceable sources. Verify desktop and mobile.
 - [x] **R3 — Discover.** Race stories, all 24 circuits and a transparent lap activity heatmap.
 - [x] **R4 — Follow.** Driver perspective, season recap and fullscreen lap theatre with animated timing.
-- [ ] **R5 — Butterfly Effect.** Branch from confirmed retirements to explicit Core outcomes with source links.
+- [x] **R5 — Butterfly Effect.** Branch from confirmed retirements to explicit Core outcomes with source links.
 - [ ] **R6 — Predict the Past.** Spoiler-free challenges, reveals, score and streaks.
 
 Keep this local and non-commercial. Revisit rights separately for modelling and publishing. Chat follows evaluated modelling, then an agent that cites the evidence for its answers.
