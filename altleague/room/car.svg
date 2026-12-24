@@ -1,0 +1,58 @@
+<svg class="poster" viewBox="0 0 760 410" aria-hidden="true">
+  <defs>
+    <linearGradient id="carbon" x2="0" y2="1">
+      <stop stop-color="#59616a"/><stop offset=".15" stop-color="#181d23"/><stop offset=".43" stop-color="#090c0f"/>
+      <stop offset=".72" stop-color="#30373b"/><stop offset="1" stop-color="#07090b"/>
+    </linearGradient>
+    <linearGradient id="acid" x2="0" y2="1">
+      <stop stop-color="#71952d"/><stop offset=".14" stop-color="#ebffb2"/><stop offset=".45" stop-color="#beff37"/>
+      <stop offset=".78" stop-color="#a3de1c"/><stop offset="1" stop-color="#435f0a"/>
+    </linearGradient>
+    <radialGradient id="visor"><stop stop-color="white"/><stop offset=".24" stop-color="#bcfbff"/><stop offset=".74" stop-color="#508698"/><stop offset="1" stop-color="#15222b"/></radialGradient>
+    <pattern id="flags" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path fill="#cfd8db" d="M0 0h15v15H0zM15 15h15v15H15z"/>
+    </pattern>
+    <pattern id="kerb" width="105" height="40" patternUnits="userSpaceOnUse">
+      <rect width="105" height="40" fill="#11171a"/><path d="M0 0h64L48 40H-16ZM89 40l16-40v40" fill="#bafa36"/>
+    </pattern>
+    <g id="tyre">
+      <rect x="-44" y="-23" width="88" height="46" fill="url(#carbon)" stroke="#080a0b" stroke-width="3" rx="10"/>
+      <path d="M-39-20H39M-39 20H39" stroke="#fcd457" stroke-width="2"/>
+      <path d="M-41-14H41M-41 14H41" stroke="#ffffff" opacity=".12"/>
+    </g>
+    <g id="half">
+      <path d="M93 0l36-78h7L115 0m68 0-43-77h7l62 77M470 0l40-78h6l-20 78m65 0-44-78h8l58 78" fill="#080a0e" stroke="#424950" stroke-width="2"/>
+      <path d="M166-10l96-37 3-26 196 6 57 41 61-17v43H160Z" fill="#10151b" stroke="#495057" stroke-width="2"/>
+      <path d="M275-66l148 6-96 7-52 11zM284-62l-20 44h-4l9-44Z" fill="#caff47"/>
+      <path d="M254-45q13-23 81-9l161 42H266Z" fill="url(#acid)"/>
+      <path d="M258-35q22-19 58-10l114 30-107-9-53 3z" fill="#171b1c"/>
+      <path d="M349-39l50 12m-35-12 53 13m-31-12 46 12" stroke="#22282c" stroke-width="3"/>
+      <path d="M4 0L19-95l56-5L61-26 43 0" fill="url(#carbon)" stroke="#080a0d" stroke-width="2"/>
+      <path d="M10 0l13-91m0 91 16-91m1 90 14-90" stroke="#bbff32" stroke-width="4"/>
+      <path d="M18-96h58" stroke="#c6ff49" stroke-width="7"/>
+      <path d="M239-10l-7-41h6l17 40" fill="#222b30"/>
+      <rect x="218" y="-57" width="20" height="9" fill="#d7ff6f" rx="3"/>
+      <use href="#tyre" transform="translate(136 -76)"/>
+      <use href="#tyre" transform="translate(520 -74) scale(1 1.14)"/>
+    </g>
+  </defs>
+  <g transform="translate(395 206) rotate(-18)">
+    <path d="M-700-152H600M-700 152H600" stroke="#babcad" stroke-width="4" opacity=".5"/>
+    <path d="M-700-185H600v25H-700ZM-700 160H600v25H-700Z" fill="url(#kerb)"/>
+    <path d="M-222-148h60v296h-60Z" opacity=".29" fill="url(#flags)"/>
+    <path d="M-800-117H600M-800 122H600M-800 119H600M-800-126H600" stroke="#090b0e" stroke-width="3" opacity=".35"/>
+    <path d="M-120-139H60m110 0h300M-70 137h300m50 0h80M300 72h300m-298-151h240" stroke="#ceff67" opacity=".55"/>
+    <g transform="translate(-302 0)" style="filter:drop-shadow(4px 12px 6px #0009)">
+      <use href="#half"/><use href="#half" transform="scale(1 -1)"/>
+      <path d="M10-7L221-22Q248-34 321-29L547-7V7L321 29Q248 34 221 22L10 7Z" fill="url(#acid)"/>
+      <path d="M395-20l141 13V7L395 20l-64-19Z" fill="#12181b"/>
+      <path d="M5-2l239-6v16L5 2Z" fill="#161b1e"/>
+      <path d="M238 0q21-23 71-20l27 20-27 20Q259 23 238 0" fill="#070b0f" stroke="#454949" stroke-width="4"/>
+      <circle cx="292" r="16" fill="url(#visor)"/><path d="M284-14q-9 14 0 28" stroke="black" stroke-width="6" fill="none"/>
+      <path d="M221 0h34l35-22m-35 22 35 22" stroke="#323b3b" stroke-width="5" fill="none"/>
+      <path d="M323-8l102 8-102 8Z" fill="#060a0a"/>
+      <rect x="544" y="-54" width="52" height="108" fill="url(#carbon)" rx="4" stroke="#c5ff46" stroke-width="3"/>
+      <text transform="translate(578 0) rotate(90)" text-anchor="middle" fill="#cbff53" font-family="Arial" font-size="14" font-weight="900" font-style="italic">ALTLEAGUE</text>
+    </g>
+  </g>
+</svg>

@@ -9,7 +9,10 @@
 <body>
 <header><nav>
   <div class="brand"><svg width="41" height="30" viewBox="0 0 41 30" aria-hidden="true"><path fill="currentColor" d="M0 28 19 2h10L10 28zm15 0L31 6l10 22H31l-2-6h-9Z"/></svg>AltLeague</div>
-  <b class="space">Race Room</b>
+  <div class="sections">
+    <button id="home">Discover</button>
+    <button id="resume">Race Room</button>
+  </div>
   <div class="picker">
     <button id="back" aria-label="Previous race">‹</button>
     <label><svg viewBox="0 0 20 20"><path d="M2 5h16v13H2zM6 2v5m8-5v5M2 9h16"/></svg><select id="race" aria-label="Choose Grand Prix"></select></label>
@@ -18,6 +21,28 @@
   <button id="evidence"><svg viewBox="0 0 20 20"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Evidence</button>
 </nav></header>
 <main>
+  <section id="discover">
+    <div class="cover">
+      <!-- artwork -->
+      <div class="lead">
+        <div class="kicker"><i></i> FORMULA 1 <span>/</span> 2025 SEASON</div>
+        <h1>Every race has<br><em>another ending.</em></h1>
+        <p>Relive 24 Grands Prix, one lap at a time.</p>
+        <div class="actions"><button id="watch" class="primary">▶ &nbsp; Watch Australia</button>
+          <button id="shuffle" class="ghost">Surprise me &nbsp;↗</button></div>
+      </div>
+    </div>
+    <div class="heading"><h2>Race stories</h2><span>Jump to a turning point</span></div>
+    <div id="stories"></div>
+    <div class="heading"><h2>Explore the season</h2>
+      <select id="order" aria-label="Sort races">
+        <option value="round">Calendar order</option><option value="leads">Most lead changes</option>
+        <option value="activity">Busiest laps</option><option value="gains">Biggest gains</option>
+      </select>
+    </div>
+    <div id="calendar"></div>
+  </section>
+  <section id="viewer" hidden>
   <section class="hero">
     <svg class="speed" viewBox="0 0 1280 220" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="intro">
@@ -41,6 +66,11 @@
           <button id="speed" aria-label="Change playback speed">1×</button>
         </div>
         <div class="inset">
+          <div class="pulse">
+            <div><b>Lap activity</b><button id="peak"></button></div>
+            <div id="heat"></div>
+            <details><summary id="reading"></summary>Score = drivers whose position changed since the previous lap + pit visits + 5 for a change of leader. Only consecutive observations count. Position changes can include pit cycles and retirements.</details>
+          </div>
           <div class="heading"><h2>Position history</h2><span class="legend">Pit visit</span>
             <button id="field" aria-pressed="false">All drivers</button></div>
           <div class="plot">
@@ -66,6 +96,7 @@
       <p id="note"></p>
     </section>
   </div>
+  </section>
   <footer>Historical replay · 2025 Grands Prix <span>Timing by Ergast / Jolpica via TracingInsights · CC BY-NC-SA 4.0</span></footer>
 </main>
 <dialog aria-labelledby="sourceTitle">

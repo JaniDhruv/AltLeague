@@ -15,6 +15,30 @@ try {
   const el = selector => page.locator(selector);
   const value = selector => el(selector).inputValue();
   const first = () => el("#rows tr").first().innerText();
+  const click = selector => el(selector).click();
+  const fit = async prefix => {
+    for (const width of [1440, 1024, 768, 390, 320]) {
+      await page.setViewportSize({width,height:950});
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), prefix + width);
+      if ([390,1440].includes(width)) await page.screenshot({path:"data/normalized/"+prefix+width+".png"});
+    }
+    await page.setViewportSize({width:1440,height:980});
+  };
+  assert.equal(await el("#calendar button").count(),24);
+  await fit("discover");
+  await el("#order").selectOption("leads");
+  assert.match(await el("#calendar button").first().innerText(), /Canadian.*8 lead changes/is);
+  await click('[data-story="12"]');
+  assert.equal(await value("#lap"),"34");
+  assert.equal(await value("#driverA"),"HUL");
+  assert.equal(await el("#heat button").count(),52);
+  await click("#peak");
+  assert.equal(await value("#lap"),await el("#peak").getAttribute("data-lap"));
+  await click("#home");
+  await click("#shuffle");
+  assert(await el("#chart").isVisible());
+  await click("#home");
+  await click("#watch");
   assert.equal(await el("#race option").count(), 24);
   assert.equal(await el("#track").evaluate(node => getComputedStyle(node).stroke), "rgb(193, 255, 67)");
   assert.equal(await el(".map use").count(), 0, "second stroke obscures the circuit");

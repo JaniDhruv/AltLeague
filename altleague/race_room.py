@@ -143,8 +143,9 @@ def render(data):
         return (folder / name).read_text(encoding="utf-8")
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    return (read("template.html").replace("/* css */", read("style.css"))
-            .replace("/* js */", read("room.js")).replace("/* evidence */", payload))
+    return (read("template.html").replace("/* css */", read("style.css") + read("fan.css"))
+            .replace("<!-- artwork -->", read("car.svg"))
+            .replace("/* js */", read("room.js") + read("fan.js")).replace("/* evidence */", payload))
 
 
 if __name__ == "__main__":

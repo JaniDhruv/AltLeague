@@ -14,7 +14,9 @@ Use the repository's pinned Python from the repository root. Have the [Core F1DB
 
 Run `python -m altleague.race_room`. The builder checks the SHA-256 digests and writes `data/normalized/race-room.html` with the data, CSS and JavaScript embedded. Open that file directly. Only outbound evidence links require a network connection.
 
-The opening view is Australia on lap 46. Advance one lap to see the lead change. Hover over the chart to preview, click it to jump or focus the slider and use arrow keys, Home and End. Playback runs at one, two or four laps per second. Choose any two drivers or select a timing row for the first driver. The difference compares individual lap times and includes any pit-lane time. Pit visits do not confirm tyre changes.
+Discover opens with three stories and the complete calendar. Watch Australia starts on lap 46. Advance one lap to see the lead change. Surprise me opens a random race at its highest activity score. A lap scores one per driver changing position across consecutive laps, one per pit visit and five for a lead change. Bars scale to each race's peak. Ties use the earliest lap. Biggest gains compares lap one with the official result.
+
+Hover over the chart to preview, click it to jump or focus the slider and use arrow keys, Home and End. Playback runs at one, two or four laps per second. Choose any two drivers or select a timing row for the first driver. The difference compares individual lap times and includes any pit-lane time. Pit visits do not confirm tyre changes.
 
 **Result** shows the final classification independently of the replay lap. **Evidence** identifies the two selected observations by raceId, driverId and lap in `lap_times.csv` and `pit_stops.csv`. Sprints are outside this replay.
 

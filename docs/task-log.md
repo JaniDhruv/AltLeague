@@ -1,5 +1,9 @@
 # Task completion log
 
+## R3 — discover stories and lap activity
+
+`node scripts/check-room.mjs` failed on zero calendar cards. After `python -m altleague.race_room` the Chrome rehearsal passed all laps, five widths, story navigation, peak jumps and the Canadian lead-change count. The activity score is an editorial measure, described in [Race Room](race-room.md).
+
 ## R2 — build and rehearse the standalone Race Room
 
 `node scripts/check-room.mjs` initially failed on the absent HTML and `python -m unittest tests.test_race_room` on the missing renderer. Built with `python -m altleague.race_room`. Added regression checks for the circuit overlay, race selector, hover preview and current moment. Chrome passed all 1,444 laps, 26,657 times, five viewport widths (320–1440 px), lap controls, comparison, DSQ and evidence checks with no network requests. Independently compared all millisecond conversions with the source time strings. `python -m unittest` passed 57 tests and `node --test scripts/tests/*.test.mjs` passed 29. Local non-commercial use only. [Setup and limitations](race-room.md).

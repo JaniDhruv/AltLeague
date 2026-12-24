@@ -43,6 +43,7 @@ function changeRace(round, start = 1) {
   $("filter").selectedIndex = 0;
   momentList = moments();
   showMoments();
+  drawHeat();
   go(start);
 }
 
@@ -152,6 +153,7 @@ function chart() {
 
 function go(n) {
   lap = Math.max(1, Math.min(race.total, n));
+  readHeat();
   if (lap === race.total) pause();
   $("previous").disabled = lap === 1;
   $("next").disabled = lap === race.total;
@@ -261,4 +263,3 @@ $("chart").onpointermove = e => {
 };
 $("evidence").onclick = evidence;
 new ResizeObserver(chart).observe($("chart"));
-changeRace(1,46);
