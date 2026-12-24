@@ -1,5 +1,7 @@
 # AltLeague
-Explore the “what ifs” of sport, starting with Formula 1. Simulate alternate seasons, uncover maximum points potential, and imagine a driver’s perfect campaign by changing assumptions about performance, machinery, and luck.
+Explore the “what ifs” of Formula 1. Change a finish, follow the points through the season and see how both championships would change.
+
+[2025 Core v1.0.0 · Setup, release notes and limitations](docs/2025-core-release.md) · [Performance results](docs/performance-2025.md)
 
 ## Try the 2025 what-if demo
 

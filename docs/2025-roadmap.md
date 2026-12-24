@@ -102,7 +102,7 @@ Exit: every 2025 session is browsable; all supported scenario types work beyond 
 - [x] **F1 — Regression coverage** for DSQ, classified retirements, transfers, substitutions, sprints, ties, import failures and input bounds.
 - [x] **F2 — Verify responsive layout**, keyboard navigation, readable explanations and tabular chart alternatives.
 - [x] **F3 — Measure dataset load** and scenario latency on a documented reference machine; set and meet a performance budget based on the measurement.
-- [ ] **F4 — Write setup**, attribution, limitations, supported scenario contract and release notes.
+- [x] **F4 — Write setup**, attribution, limitations, supported scenario contract and release notes.
 - [ ] **F5 — Choose local-only** or hosted release; apply J if hosting. Tag a reproducible Core release after checks pass.
 
 Exit: the complete deterministic 2025 product works without a trained model. Model research must not block this release.

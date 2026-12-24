@@ -1,6 +1,6 @@
 # Milestone 0 evidence record
 
-Audit date: 2026-12-21. Working season: 2025. Status: core results compared on 2026-12-22. Rules and cause review remain open.
+The 2025 audit started on 2026-12-21. Results, rules and retirement interventions were reviewed on 2026-12-22. Uncertain causes remain excluded from the [Core release](../2025-core-release.md).
 
 ## Source and provenance
 

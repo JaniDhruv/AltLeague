@@ -4,7 +4,7 @@ Use CPython 3.14.7 for the engine, pinned in [.python-version](../.python-versio
 
 Use native HTML, CSS and JavaScript modules for the initial browser UI. Exchange JSON with Python and keep sporting calculations in one place. Use Node 22.18.0 from [.node-version](../.node-version) for the existing evidence checks and browser-independent JavaScript tests.
 
-There are no third-party runtime or test packages to install. Pin any later additions with a lockfile when introduced. The local F1DB comparison additionally uses Windows PowerShell and ignored downloads. The ordinary test suite must run without them.
+The application and ordinary test suites need no third-party packages. The release-only keyboard, viewport and timing checks use installed Chrome and [Playwright Core 1.56.1](performance-2025.md#reproduction). The local F1DB source audit additionally uses Windows PowerShell and ignored downloads.
 
 ## Local verification
 

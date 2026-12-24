@@ -1,5 +1,9 @@
 # Task completion log
 
+## F4 — document 2025 Core setup, scenario rules and limitations
+
+Checked local documentation links and verified 10 confirmed options in seven sessions with 182 positions against the generated file. The release guide covers attribution, dependencies, edit scope, import limits and excluded cases.
+
 ## F3 — measure and enforce 2025 Core performance budgets
 
 Red on missing scripts.benchmark. All 49 Python and 29 Node tests passed. Recorded a baseline, set four p95 budgets and measured again with 20 samples each. All passed. See docs/performance-2025.md for hardware and measurement boundaries.
