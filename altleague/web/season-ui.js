@@ -76,7 +76,7 @@ function comparisonView(){
   const records=result[seasonView];
   const tied=records.some(r=>r.beforeTied||r.afterTied);
   $("seasonSummary").textContent=summary+(tied?" · * Unresolved tie, FIA decision required":"");
-  seasonTable(tabs[seasonView],[seasonView==="drivers"?"Driver":"Constructor","Actual","Points","Scenario","Points","Change"],
+  seasonTable(tabs[seasonView],[seasonView==="drivers"?"Driver":"Constructor","Actual","Actual pts","Scenario","New pts","Change"],
     records.map(r=>[label(r.id),place(r.beforeRank)+(r.beforeTied?" *":""),r.beforePoints,
       place(r.afterRank)+(r.afterTied?" *":""),r.afterPoints,delta(r.delta)]));
 }
@@ -223,5 +223,6 @@ $("presetForm").onsubmit=e=>{
   $("presetAck").checked=false;
   seasonView="drivers";
   drawSeason();
+  $("seasonSummary").focus({preventScroll:true});
   $("seasonSummary").scrollIntoView({block:"nearest"});
 };

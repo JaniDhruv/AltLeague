@@ -1,5 +1,9 @@
 # Task completion log
 
+## F2 — keep tables scrollable and preserve keyboard focus
+
+Red in Chrome at 320 and 390 px on page overflow and horizontal keyboard scrolling. Ambiguous points headers and lost focus after applying a preset also failed. Fixed grid sizing, focus and labels. node scripts/check-layout.mjs passed at 320, 390, 768, 1024 and 1440 px including Tab, Space, Enter, arrow keys and captioned tables. All 76 unit tests passed. Browser checks use optional playwright-core 1.56.1 and installed Chrome.
+
 ## F1 — verify full-season edge cases and enforce export bounds
 
 Red on missing exception for invalid export positions. Both encode and decode now validate the same field limits. All 47 Python and 29 Node tests passed. The expanded season check verified 182 exports and scenarios, excluded entries, sprint points, the Doohan substitution, transfer contributions and exact championship order including ties.

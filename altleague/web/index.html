@@ -59,7 +59,8 @@
 <button data-view="drivers" aria-pressed="false">Drivers</button>
 <button data-view="teams" aria-pressed="false">Constructors</button>
 </nav>
-<div class="scroll" tabindex="0" aria-label="Scrollable results">
+<p class="scrollTip">Swipe across the table or focus it and use the arrow keys to see more columns.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable results">
 <table><caption id="caption"></caption><thead id="head"></thead><tbody id="body"></tbody></table>
 </div>
 <p id="tie"></p>
@@ -116,13 +117,15 @@
 <div id="trackControls" hidden>
 <label for="track">Follow a driver or team</label><select id="track"></select>
 </div>
-<div id="seasonSummary" aria-live="polite"></div>
-<div class="scroll" tabindex="0" aria-label="Season table">
+<div id="seasonSummary" aria-live="polite" tabindex="-1"></div>
+<p class="scrollTip">Swipe across the table or focus it and use the arrow keys to see more columns.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Season table">
 <table><caption id="seasonCaption"></caption><thead id="seasonHead"></thead><tbody id="seasonBody"></tbody></table>
 </div>
 </section>
 </div>
 </section>
+<p class="legend">P = finishing place · NC = unclassified · DNS = did not start · DSQ = disqualified · — = no recorded value</p>
 <footer>AltLeague · Independent fan project &nbsp; / &nbsp; Results adapted from
 <a href="https://github.com/f1db/f1db/releases/tag/v2026.23.0">F1DB v2026.23.0</a> by Marcel Overdijk and contributors,
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. AltLeague added review decisions and calculated alternate standings.</footer>

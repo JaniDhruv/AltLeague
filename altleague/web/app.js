@@ -44,8 +44,8 @@ function render() {
   if(!active) field.sort((a,b)=>(Number(a[before])||999)-(Number(b[before])||999));
   $("caption").textContent=tabs[view];
   const header=document.createElement("tr");
-  const headings=[view==="teams"?"Constructor":"Driver","Actual","Points"];
-  if(active) headings.push("Scenario","Points","Change");
+  const headings=[view==="teams"?"Constructor":"Driver","Actual","Actual pts"];
+  if(active) headings.push("Scenario","New pts","Change");
   for(const text of headings){
     const th=element("th",text); th.scope="col"; header.append(th);
   }

@@ -100,7 +100,7 @@ Exit: every 2025 session is browsable; all supported scenario types work beyond 
 ## F. Validate and release 2025 Core
 
 - [x] **F1 — Regression coverage** for DSQ, classified retirements, transfers, substitutions, sprints, ties, import failures and input bounds.
-- [ ] **F2 — Verify responsive layout**, keyboard navigation, readable explanations and tabular chart alternatives.
+- [x] **F2 — Verify responsive layout**, keyboard navigation, readable explanations and tabular chart alternatives.
 - [ ] **F3 — Measure dataset load** and scenario latency on a documented reference machine; set and meet a performance budget based on the measurement.
 - [ ] **F4 — Write setup**, attribution, limitations, supported scenario contract and release notes.
 - [ ] **F5 — Choose local-only** or hosted release; apply J if hosting. Tag a reproducible Core release after checks pass.
