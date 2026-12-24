@@ -104,8 +104,9 @@ def build(root=Path(".")):
     limits = ceilings(history)
     output = root / "data/normalized/altleague.html"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.with_name("cases.js").write_text(_case_script(cases, sessions, limits), encoding="utf-8")
-    output.write_text(render(cases, sessions, limits), encoding="utf-8")
+    output.with_name("cases.js").write_text(_case_script(cases, sessions, limits),
+                                           encoding="utf-8", newline="\n")
+    output.write_text(render(cases, sessions, limits), encoding="utf-8", newline="\n")
     return output
 
 

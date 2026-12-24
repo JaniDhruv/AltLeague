@@ -1,5 +1,9 @@
 # Task completion log
 
+## F5 — release AltLeague 2025 Core v1.0.0 locally
+
+Red on the missing HTML release identifier. Standardized UTF-8 LF output and verified the release digest in a clean index export. All 79 tests, historical replay, 182 outcomes, Chrome rehearsal, five viewport checks and four performance budgets passed. Local-only release, no hosting or remote publication. Reproduction and digest in docs/2025-core-release.md.
+
 ## F4 — document 2025 Core setup, scenario rules and limitations
 
 Checked local documentation links and verified 10 confirmed options in seven sessions with 182 positions against the generated file. The release guide covers attribution, dependencies, edit scope, import limits and excluded cases.

@@ -28,6 +28,18 @@ node scripts/rehearse.mjs
 
 The ZIP, generated HTML and supporting `cases.js` stay outside Git. The standalone HTML embeds all required data and styles. A source preview through `altleague/web/index.html` needs the generated `cases.js` and local web assets.
 
+### Verify the standalone file
+
+The release uses UTF-8 with LF line endings. This check prints the SHA-256 digest and exits with an error if the file differs from the release build.
+
+```sh
+python -c "import hashlib,pathlib,sys; p=pathlib.Path('data/normalized/altleague.html'); h=hashlib.sha256(p.read_bytes()).hexdigest().upper(); print(h); sys.exit(h != 'C23BDDFB0E230CC0B2938DCA90639CB206C396B9162DB9A4A07ED3DC945ACF05')"
+```
+
+### Release verification
+
+On 2026-12-24 a clean source export passed 50 Python and 29 Node tests without the archive. After adding the pinned archive, the standalone HTML matched the digest above. Historical replay matched the saved report, and all 182 individual outcomes agreed with the Python standings. Headless Chrome passed the scenario rehearsal, both JSON round trips, keyboard checks and five viewport widths. The final p95 timings were 237.5 ms for archive import, 53.2 ms for opening the HTML, 3.3 ms for the single change and 5.7 ms for the two-race preset. All four met the [recorded budgets](performance-2025.md).
+
 ## Scenario contract
 
 - **Eligibility.** Only confirmed mechanical GP retirements can change. The [decision records](data-audit/2025-retirement-decisions.json) preserve evidence separately from assumptions. Ambiguous cases, disqualifications, non-starts, withdrawals, non-mechanical cases, unsupported cases and sprints stay fixed.

@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Stages A through E are complete. Core validation and release preparation are next. This is the task-level companion to [PLAN.md](../PLAN.md). Check a task off only when its evidence and acceptance checks exist.
+Stages A through F are complete. [2025 Core v1.0.0](2025-core-release.md) is a local release. Stage G starts with the modelling target and data rights. This is the task-level companion to [PLAN.md](../PLAN.md).
 
 ## What complete means
 
@@ -24,7 +24,8 @@ Complete season coverage does not mean complete telemetry or certainty about eve
 - [x] Reproduce both championships from corrected classifications.
 - [x] Build and rehearse the single-race scenario interface.
 - [x] Complete season-wide scenarios and browsing.
-- [ ] Validate and release Core, then begin modelling.
+- [x] Validate and release 2025 Core locally.
+- [ ] Begin modelling evidence work.
 
 Initial evidence: [data audit](data-audit/README.md). A source audit is not an independent scoring replay.
 
@@ -103,7 +104,7 @@ Exit: every 2025 session is browsable; all supported scenario types work beyond 
 - [x] **F2 — Verify responsive layout**, keyboard navigation, readable explanations and tabular chart alternatives.
 - [x] **F3 — Measure dataset load** and scenario latency on a documented reference machine; set and meet a performance budget based on the measurement.
 - [x] **F4 — Write setup**, attribution, limitations, supported scenario contract and release notes.
-- [ ] **F5 — Choose local-only** or hosted release; apply J if hosting. Tag a reproducible Core release after checks pass.
+- [x] **F5 — Local release** with a reproducible standalone HTML build and an annotated v1.0.0 Git tag. Stage J applies only if hosting is chosen later.
 
 Exit: the complete deterministic 2025 product works without a trained model. Model research must not block this release.
 
