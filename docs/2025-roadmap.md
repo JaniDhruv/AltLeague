@@ -1,6 +1,6 @@
 # Complete the 2025 season: execution roadmap
 
-Stages A through F are complete. [2025 Core v1.0.0](2025-core-release.md) is a local release. Stage G starts with the modelling target and data rights. This is the task-level companion to [PLAN.md](../PLAN.md).
+Stages A through F are complete. [2025 Core v1.0.0](2025-core-release.md) is a local release. Race Room is the fan checkpoint before Stage G. This is the task-level companion to [PLAN.md](../PLAN.md).
 
 ## What complete means
 
@@ -39,7 +39,7 @@ For production behavior, run and record the expected failing test before impleme
 
 For evidence, data and documentation tasks, record source/consistency checks instead of artificial unit tests. Inspect the staged diff, exclude raw downloads/secrets/unrelated changes, and record any remaining limitations before committing. User authorization to make these task commits persists; no per-task confirmation is needed unless environment permissions require it.
 
-Work in dependency order: A → B → C → D → E → F. The January demo can ship after D. Modelling follows F → G → H → I. Release preparation J applies to both Core and Modelled.
+Work in dependency order A → B → C → D → E → F → R → G → H → I. Release preparation J applies to both Core and Modelled.
 
 Every production behavior follows red → green → refactor: write its acceptance example, run a failing test and confirm the reason, implement minimally, then refactor and run relevant checks. Research spikes may explore data without production tests, but any promoted logic must pass through TDD. Record commands and outcomes in each task's completion note.
 
@@ -107,6 +107,13 @@ Exit: every 2025 session is browsable; all supported scenario types work beyond 
 - [x] **F5 — Local release** with a reproducible standalone HTML build and an annotated v1.0.0 Git tag. Stage J applies only if hosting is chosen later.
 
 Exit: the complete deterministic 2025 product works without a trained model. Model research must not block this release.
+
+## R. Race Room · fan checkpoint 1
+
+- [x] **R1 — Historical evidence.** Pin lap timing, stops and circuit outlines. Validate all 24 Grands Prix against Core and keep third-party files out of Git.
+- [ ] **R2 — Interactive replay.** Build a standalone race browser with lap playback, driver comparisons, positions, pit stops, final classifications and traceable sources. Verify desktop and mobile.
+
+Keep this local and non-commercial. Revisit rights separately for modelling and publishing. Chat follows evaluated modelling, then an agent that cites the evidence for its answers.
 
 ## G. Acquire modelling evidence
 

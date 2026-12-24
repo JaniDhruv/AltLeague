@@ -1,5 +1,9 @@
 # Task completion log
 
+## R1 — validate the 2025 historical timing archive
+
+`python -m unittest tests.test_race_room` failed on the missing importer, then passed all six cases. Ran `season()` on the pinned sources and counted 24 races, 480 entries, 1,444 laps, 26,657 driver times and 821 stops. Every known classified lap count matched. Spain's withdrawn Stroll has no timing result. See [Race Room](race-room.md) for the scope and data terms.
+
 ## F5 — release AltLeague 2025 Core v1.0.0 locally
 
 Red on the missing HTML release identifier. Standardized UTF-8 LF output and verified the release digest in a clean index export. All 79 tests, historical replay, 182 outcomes, Chrome rehearsal, five viewport checks and four performance budgets passed. Local-only release, no hosting or remote publication. Reproduction and digest in docs/2025-core-release.md.
