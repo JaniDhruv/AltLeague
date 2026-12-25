@@ -127,7 +127,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R14 — Race atmosphere.** Add responsive engine and crowd sound, start lights and finish celebrations.
 - [x] **R15 — Paddock catalogue.** Join verified 2025 entries to chassis, engine and driver metadata.
 - [x] **R16 — Virtual garages.** Tour ten team spaces and inspect the cars in 3D.
-- [ ] **R17 — Driver passes.** Browse illustrated driver cards, switch race lineups and link to profiles and race action.
+- [x] **R17 — Driver passes.** Browse illustrated driver cards, switch race lineups and link to profiles and race action.
 
 Additional work requiring separate evidence or infrastructure
 

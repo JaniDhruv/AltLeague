@@ -163,7 +163,7 @@ def render(data):
     scripts = ["../web/scenario-files.js", "../web/season.js", "room.js", "fan.js",
                "branch.js", "quiz.js", "studio.js", "tree.js", "atlas.js", "rivals.js", "daily.js", "motion.js",
                "dash.js", "circuit.js", "trackside.js", "drive.js",
-               "showcar.js", "garage.js"]
+               "showcar.js", "passes.js", "garage.js"]
     styles = ["style.css", "fan.css", "studio.css", "drive.css", "garage.css"]
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))
             .replace("/* js */", "\n".join(map(read, scripts)))

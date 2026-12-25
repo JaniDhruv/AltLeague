@@ -189,10 +189,12 @@ $("drivers").onclick = () => {
   peopleTab("solo");
   driverSeason();
 };
-$("rounds").onclick = $("recap").onclick = e => {
-  const round = +e.target.closest("button")?.dataset.round;
-  if (!round) return;
-  watch(round,1,$("person").value);
+function followEntry(round,code) {
+  watch(round,1,code);
   following = true;
   choose("B",teammate(race,selected("A")).code);
+}
+$("rounds").onclick = $("recap").onclick = e => {
+  const round = +e.target.closest("button")?.dataset.round;
+  if (round) followEntry(round,$("person").value);
 };

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R17 — Driver passes
+
+Red on missing Ferrari driver cards. Verified 21 drivers, the Red Bull, Racing Bulls and Alpine swaps, team versus season points, race and profile navigation, and dialog fit from 320 to 1440 px. The check-room, check-fans and check-drive browser regressions passed. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-paddock.mjs.
+
 ## R16 — Virtual garages
 
 Red on missing Paddock navigation. Exercised all ten garages, drag, camera presets, turntable and return navigation in offline Chrome at widths from 320 to 1440 px. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-paddock.mjs.

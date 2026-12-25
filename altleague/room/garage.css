@@ -63,3 +63,41 @@
   #placard div:nth-child(2) {order:2;width:100%}
   #placard span {order:3;font-size:12px}
 }
+
+#meetCrew {margin-right:auto;font-weight:700;color:white}
+#meetCrew:hover {color:var(--bay)}
+#pitCrew {margin:12px 0}
+#pitCrew h2 {color:white;font:italic 1000 25px Arial;letter-spacing:-.045em;text-transform:uppercase}
+#pitCrew>small {display:block;color:var(--muted);margin-top:12px}
+#crew {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:14px}
+#crew button,#passFront {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;isolation:isolate;
+  position:relative;text-align:left;overflow:hidden;border-radius:14px;padding:22px 42% 22px 5%;min-height:202px;
+  background:linear-gradient(117deg,#11151c 42%,transparent 74%),repeating-linear-gradient(117deg,#ffffff0b 0 2px,transparent 2px 6px),
+  linear-gradient(117deg,#191b23 50%,var(--bay) 130%);border:1px solid #ffffff25}
+#crew button:hover {border-color:var(--bay);color:white}
+#crew button:hover b {text-decoration:underline}
+#crew button small,#passFront small {color:var(--bay);font:bold 14px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+#crew strong,#passName {margin:12px 0 7px;font:italic 1000 clamp(23px,2vw,32px)/1 "Arial Black",Arial;
+  text-transform:uppercase;letter-spacing:-.05em;overflow-wrap:anywhere}
+#crew button span:not(.watermark),#passFront span {color:#d5dce7;font-size:14px}
+#crew button b {font-size:13px;color:var(--bay);margin-top:20px}
+.suit,button svg.suit {position:absolute;bottom:0;right:0;width:45%;height:auto;max-height:100%;stroke:none;z-index:-1}
+.watermark {position:absolute;right:21%;font:italic 1000 170px/1 Arial;color:#ffffff0d;z-index:-1}
+#driverPass {border-top:4px solid var(--bay);padding:0 0 22px}
+#driverPass form button {position:absolute;right:6px;top:3px;z-index:1;background:#13141acf;border-radius:50%;line-height:1}
+#passFront {border:none;border-radius:0}
+#passStats {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 5%;color:#c1cad4;font-size:14px}
+#passStats strong {display:block;color:white;font:bold 28px Arial;margin:4px 0}
+#passStats small {grid-column:1/-1}
+#driverPass label {display:grid;gap:6px;margin:0 5%;font-weight:600;font-size:14px}
+#passRound {background:#232831;padding:10px;border-radius:6px;width:100%}
+#driverPass .actions {margin:18px 5% 0}
+#driverPass .actions button {flex:auto}
+@media(max-width:650px) {
+  #meetCrew {order:3;width:100%;text-align:left}
+  #pitCrew h2 {font-size:19px}
+  #pitCrew select {width:145px}
+  #crew button,#passFront {min-height:176px}
+  #passFront .suit {max-height:82%;width:48%;right:-3%}
+  #passStats {margin-block:12px;gap:8px}
+}

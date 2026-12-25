@@ -72,6 +72,7 @@
     $("motor").textContent=car.engine;
     $("seasonRank").textContent="P"+beforeRank+" · "+beforePoints+" pts";
     mesh=showModel(...liveries[id]);
+    showLineup(id);
     schedule();
     saveLocal("garage",id);
   }

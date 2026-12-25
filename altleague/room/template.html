@@ -92,6 +92,7 @@
   <section id="garage" hidden aria-label="Paddock studio">
     <div class="bayTitle">
       <div class="kicker"><i></i> PADDOCK STUDIO <span>/</span> 2025</div>
+      <button id="meetCrew">Meet the drivers ↓</button>
       <label>Jump to team <select class="control" id="baySelect"></select></label>
     </div>
     <div id="garages" aria-label="Team garages"></div>
@@ -118,7 +119,14 @@
       <div><small>Constructors</small><b id="seasonRank"></b></div>
       <span>Drag to rotate · Arrow keys<br>Original model and concept livery</span>
     </div>
-    <div id="crew"></div>
+    <div id="pitCrew">
+      <div class="bayTitle">
+        <h2>Driver passes</h2>
+        <label>Lineup <select id="lineup"><option value="0">Full season</option></select></label>
+      </div>
+      <div id="crew"></div>
+      <small>Original helmet and suit designs · Select a pass to follow a driver.</small>
+    </div>
   </section>
   <section id="multiverse" hidden>
     <div class="heading"><h2>Multiverse</h2><div class="tabs" id="worldTabs"><button id="hunt">Heist</button><button id="tree">Timeline tree</button></div></div>
@@ -334,6 +342,16 @@
   <div id="answers"></div>
   <p id="explain" aria-live="polite"></p>
   <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>
+</dialog>
+<dialog id="driverPass" aria-labelledby="passName">
+  <form method="dialog"><button aria-label="Close driver pass">×</button></form>
+  <div id="passFront"></div>
+  <div id="passStats"></div>
+  <label>Race with this team<select id="passRound" class="control"></select></label>
+  <div class="actions">
+    <button id="followPass" class="primary">Follow from lap 1 ↗</button>
+    <button id="passProfile" class="ghost">Full season profile ↗</button>
+  </div>
 </dialog>
 <dialog id="motion" aria-labelledby="ghostTitle">
   <form method="dialog"><button aria-label="Close lap ghosts">×</button></form>

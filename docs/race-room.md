@@ -89,3 +89,9 @@ The catalogue joins 2025 season entrant records to chassis, engines, drivers and
 Choose **Paddock** from the main navigation. Switch team with the garage tabs, menu or side arrows. Drag the car, focus it and use the arrow keys, or pick a camera angle. Spin toggles the turntable. The last garage is remembered locally. Each team has a concept livery on one shared original 3D model. Garage numbers follow the final constructor standings. The geometry, paint and interiors are illustrative.
 
 Run `node scripts/check-paddock.mjs` after rebuilding for the offline garage checks.
+
+### Driver passes
+
+Use **Meet the drivers** in any garage. Full season shows every driver entered by the team during 2025. Choose a Grand Prix to see the pairing for that weekend. Passes show team-specific GP entry counts and points alongside each driver's full-season standings. Both point totals include sprints. Helmet colours and suits are original illustrations.
+
+Open a pass and choose a race to follow the driver and their teammate from lap one. The race menu only lists entries with that constructor. **Full season profile** includes all the driver's teams and shows GP-only performance.
