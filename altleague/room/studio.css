@@ -46,3 +46,29 @@
 #weekend input {background:#373e4c;height:5px;order:0;flex-basis:130px}
 #points {appearance:auto;flex:auto;margin:0}
 #treePage .heading {flex-wrap:wrap}
+
+#tour {width:min(940px,96vw);background:radial-gradient(ellipse at top left,#162b32,#11151c 78%)}
+#planet:not([hidden]) {display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:center;clear:both}
+#planet small {display:block;color:var(--muted);text-align:center;font-size:12px}
+#earth {display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:none}
+#earth:active {cursor:grabbing}
+#destination h1 {font-size:clamp(24px,3.4vw,44px)}
+#destination svg,#scene svg {width:100%;height:125px;fill:none;stroke:var(--lime);stroke-width:4;stroke-linejoin:round}
+#scene {position:relative;isolation:isolate;padding:40px 4%;border-radius:14px;background:linear-gradient(110deg,#0c1017 30%,color-mix(in srgb,var(--accent) 25%,#090c11));overflow:hidden;clear:both}
+#scene svg {position:absolute;right:-10%;top:10%;height:80%;width:70%;z-index:-1;stroke:var(--accent);opacity:.55}
+#scene p,#scene h1 {max-width:65%;color:white;text-shadow:1px 2px 5px black}
+#scene p {font-size:18px}
+#scene .kicker {margin-top:72px;color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  #scene path {stroke-dasharray:1700;animation:drawLine 3s ease-out}
+  @keyframes drawLine {from {stroke-dashoffset:1700} to {stroke-dashoffset:0}}
+}
+@media(max-width:720px){
+  #planet:not([hidden]) {display:block;text-align:center}
+  #earth {max-width:270px;margin:auto}
+  #planet small {margin-bottom:12px}
+  #destination svg {height:70px}
+  #planet .actions {justify-content:center}
+  #scene p,#scene h1 {max-width:none}
+  #scene svg {opacity:.24}
+}

@@ -131,6 +131,7 @@ def season():
         total = assemble(drivers, laps, stops)
         races.append(dict(round=rnd, raceId=rid, title=event["name"], date=event["date"],
                           circuit=circuit["name"], location=circuit["location"],
+                          lat=float(circuit["lat"]), lon=float(circuit["lng"]),
                           track=tracks[CIRCUITS[rnd - 1]], total=total, drivers=list(drivers.values()),
                           official=links[entries[rnd][0].entry.session.event_id]))
     if [r["round"] for r in races] != list(range(1, 25)):
@@ -145,7 +146,8 @@ def season():
             raise ValueError("Retirement case and timing archive disagree")
         case.update(code=driver["code"], name=driver["name"])
     sessions = core_calendar(history, decisions, calendar, cases)
-    return dict(races=races, cases=cases, sessions=sessions,
+    mask = Path(__file__).with_name("room").joinpath("land.b64").read_text(encoding="ascii")
+    return dict(races=races, cases=cases, sessions=sessions, land=mask.strip(),
                 mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
 
 
@@ -157,7 +159,7 @@ def render(data):
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     scripts = ["../web/scenario-files.js", "../web/season.js", "room.js", "fan.js",
-               "branch.js", "quiz.js", "studio.js", "tree.js"]
+               "branch.js", "quiz.js", "studio.js", "tree.js", "atlas.js"]
     return (read("template.html").replace("/* css */", read("style.css") + read("fan.css") + read("studio.css"))
             .replace("<!-- artwork -->", read("car.svg"))
             .replace("/* js */", "\n".join(map(read, scripts)))

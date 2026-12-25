@@ -119,7 +119,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R6 — Predict the Past.** Spoiler-free challenges, reveals, score and streaks.
 - [x] **R7 — Championship Heist and Split Reality.** Find every title flip and explain countback.
 - [x] **R8 — Timeline Tree and scoring sandbox.** Save branches, combine independent edits and rescore the calendar.
-- [ ] **R9 — Race films and season globe.** Explore every venue and play illustrated race chapters.
+- [x] **R9 — Race films and season globe.** Explore every venue and play illustrated race chapters.
 - [ ] **R10 — Rivalries, teams and season cards.** Compare drivers across 30 sessions and save recaps.
 - [ ] **R11 — Daily arcade.** Play circuit, podium and driver puzzles with local streaks.
 - [ ] **R12 — Circuit replay.** Visualize lap crossings and optional estimates with timing limitations visible.

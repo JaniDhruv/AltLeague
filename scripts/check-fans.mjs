@@ -84,6 +84,19 @@ try {
   await click("#tree");
   assert.equal(await el("#branches button").count(),4);
   await click("#home");
+  await click("#atlas");
+  assert.equal(await el("#venue option").count(),24);
+  await select("#venue",12);
+  assert.match(await content("#destination"),/Silverstone/);
+  assert(await el("#earth").evaluate(c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x=>x>0)));
+  await fit("atlas");
+  await click("#film");
+  assert.match(await content("#scene"),/British/);
+  await click("#nextScene");
+  assert.match(await content("#scene"),/Hülkenberg/);
+  await click("#jumpScene");
+  assert.equal(await el("#lap").inputValue(),"34");
+  await click("#home");
   assert.deepEqual(errors,[]);
   console.log("Fan acceptance checks passed.");
 } finally {

@@ -37,7 +37,7 @@
           <button id="shuffle" class="ghost">Surprise me &nbsp;↗</button></div>
       </div>
     </div>
-    <div class="heading"><h2>Race stories</h2><span>Jump to a turning point</span></div>
+    <div class="heading"><h2>Race stories</h2><button id="atlas" class="ghost">◎ &nbsp; Season globe</button></div>
     <div id="stories"></div>
     <button id="challenge"><span>Predict the past</span> Five races. Three drivers. Who’s ahead five laps later?<b>Play ↗</b></button>
     <div class="heading"><h2>Explore the season</h2>
@@ -206,6 +206,29 @@
   <div class="actions">
     <button class="primary" id="another" hidden>Next race →</button>
     <button class="ghost" id="replayAnswer" hidden>See the lap ↗</button>
+  </div>
+</dialog>
+<dialog id="tour" aria-label="World tour">
+  <form method="dialog"><button aria-label="Close globe">×</button></form>
+  <div class="kicker">F1 / 2025 WORLD TOUR</div>
+  <div id="planet">
+    <div><canvas id="earth" width="760" height="760" aria-label="Drag to rotate, or choose the race from the menu"></canvas>
+      <small>Drag to rotate · Select a marker · Made with Natural Earth</small></div>
+    <div>
+      <select id="venue" class="control" aria-label="Venue"></select>
+      <div id="destination"></div>
+      <div class="actions"><button id="film" class="primary">▶ Play race story</button>
+      <button class="ghost" id="tourNext">Next round →</button></div>
+    </div>
+  </div>
+  <div id="cinema" hidden>
+    <div id="scene" aria-live="polite"></div>
+    <div class="actions">
+      <button class="ghost" id="mapBack">Globe</button>
+      <button class="ghost" id="pauseScene">Pause</button>
+      <button class="ghost" id="nextScene">Next chapter</button>
+      <button class="primary" id="jumpScene">Replay this lap ↗</button>
+    </div>
   </div>
 </dialog>
 <script type="application/json" id="archive">/* evidence */</script>

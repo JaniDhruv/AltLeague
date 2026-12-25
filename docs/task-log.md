@@ -1,5 +1,9 @@
 # Task completion log
 
+## R9 — Race films and season globe · Explore every venue and play illustrated race chapters.
+
+Red on missing #atlas. Chrome verified 24 choices, globe rendering at five widths and Silverstone chapter to lap 34. The 1° land mask is derived from the public-domain Natural Earth 110m land polygons (v5.1.2). Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.
+
 ## R8 — Timeline Tree and scoring sandbox · Save branches, combine independent edits and rescore the calendar.
 
 Red on missing #tree. Verified two cumulative edits, same-round rejection, McLaren 845, persisted sibling branches and custom scale validation. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.

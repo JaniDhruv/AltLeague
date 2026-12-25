@@ -51,3 +51,7 @@ Discover opens the title challenge. Try any single explicit finish, see the top 
 ## Timeline tree
 
 Multiverse → Timeline tree starts at history. Each fork inherits the selected branch. Choose a retirement and an assumed finish, or change the GP points scale. Selecting a parent creates siblings. The 20-to-1 scale awards P1 twenty points and P20 one. Double finale doubles Abu Dhabi GP points. All scales retain the six sprints, constructor assignments and Grand Prix countback. Use the round slider to inspect cumulative standings. Faster laps, incidents and future strategy are unchanged.
+
+## World tour
+
+Choose Season globe, drag to rotate and tap a venue, or select one by name. Each race story has three timed chapters with manual controls and direct replay. Reduced motion defaults to manual advance. Coordinates come from circuits.csv. The [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) backdrop uses a 1° cell-centre raster of [110m land, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson) for orientation. Only this derived public-domain mask is bundled in Git.
