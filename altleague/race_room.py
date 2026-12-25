@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from .demo import build_cases, calendar as core_calendar
 from .import_2025 import REVIEWS, load_2025
+from .paddock import load_catalogue
 
 RAW = Path("data/raw/jolpica")
 MAP_REF = "fda4a2f74728fa033c81ba8d3b628966a4a095d2"
@@ -147,7 +148,8 @@ def season():
         case.update(code=driver["code"], name=driver["name"])
     sessions = core_calendar(history, decisions, calendar, cases)
     mask = Path(__file__).with_name("room").joinpath("land.b64").read_text(encoding="ascii")
-    return dict(races=races, cases=cases, sessions=sessions, land=mask.strip(),
+    cars, people = load_catalogue(history)
+    return dict(races=races, cases=cases, sessions=sessions, land=mask.strip(), cars=cars, people=people,
                 mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
 
 

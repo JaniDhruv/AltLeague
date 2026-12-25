@@ -79,3 +79,7 @@ Run `node scripts/check-drive.mjs` after rebuilding for a complete browser playt
 ### Sound and motion
 
 Final Straight synthesizes engine, wind and crowd effects as you drive. Use **Sound on/off** to toggle. It starts muted. The opening preview can be paused and honours reduced motion. The game runs only after a deliberate start and pauses when the window loses focus. Its handling is fictional, including the advantage given to the leading car once a pass is complete.
+
+## Paddock studio
+
+The catalogue joins 2025 season entrant records to chassis, engines, drivers and countries in the same pinned F1DB archive as Core. The driver number and constructor for each round come from the race entry. No additional download is required.

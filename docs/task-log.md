@@ -1,5 +1,9 @@
 # Task completion log
 
+## R15 — Paddock catalogue
+
+Red on missing altleague.paddock. Verified one 2025 chassis and engine per team and nationality and birth date for all 21 drivers. Synthetic tests cover ambiguous entries and unknown drivers. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and load_catalogue(load_2025()).
+
 ## R14 — Race atmosphere
 
 Red on missing sound control. A Chrome win attempt exposed a lost lead after a clean pass, reproduced by a failing Node regression. Rechecked holding the lead, off-track losses, start lights, audio control, win celebration and Core handoff. Original check-room and check-fans rehearsals passed. Audio playback quality was not assessed in headless Chrome. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-drive.mjs.
