@@ -1,5 +1,9 @@
 # Task completion log
 
+## R13 — Final Straight
+
+Red on missing dash.js and opening canvas. Chrome caught a lost results screen on closing the scenario dialog. Added a narrow-screen camera regression after reviewing screenshots. Verified steering, draft, boost, contact, pause, finish, restart, exit and reduced motion. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-drive.mjs.
+
 ## R12 — Circuit replay · Visualize lap crossings and optional estimates with timing limitations visible.
 
 Red on absent #ghosts. Chrome checked playback, two finishes, one missing time and neither time available. The existing node scripts/check-room.mjs replay suite passed as well. All 182 single-edit standings matched Core fields in an independent Node comparison. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.

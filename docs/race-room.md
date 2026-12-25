@@ -69,3 +69,9 @@ Discover → Daily grid rotates at midnight UTC. The three puzzles use the circu
 ## Lap ghosts
 
 Choose two drivers in Race Room and open Lap ghosts. Both markers start at the same schematic origin. Each covers the same projected path in its recorded lap time. Use the slider or play at 1×, 10×, 25× or 50×. The comparison includes pit time and does not model actual corner speeds, direction, track positions, overtakes or pit-lane movement. Missing times have no ghost.
+
+## Final Straight
+
+Choose Zandvoort, Imola or Monaco on Discover and press Take the wheel. In this fictional sprint, stay behind the other car until charged, then steer to one side, release steering and hold boost to pass. Use A/D or left/right and Space, or hold the on-screen controls. Escape pauses. Win or lose, the finish screen applies one assumed position to a reviewed retirement. See the impact opens the corresponding Core choice. The track, opponents and handling are original arcade scenery and mechanics. Historical results and timing remain unchanged.
+
+Run `node scripts/check-drive.mjs` after rebuilding for a complete browser playthrough.

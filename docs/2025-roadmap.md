@@ -123,6 +123,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R10 — Rivalries, teams and season cards.** Compare drivers across 30 sessions and save recaps.
 - [x] **R11 — Daily arcade.** Play circuit, podium and driver puzzles with local streaks.
 - [x] **R12 — Circuit replay.** Visualize lap crossings and optional estimates with timing limitations visible.
+- [x] **R13 — Final Straight.** Lead with a playable chase, then connect its result to the reviewed finish scenarios.
+- [ ] **R14 — Race atmosphere.** Add responsive engine and crowd sound, start lights and finish celebrations.
 
 Additional work requiring separate evidence or infrastructure
 

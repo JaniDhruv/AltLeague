@@ -1,0 +1,62 @@
+#sprint {position:relative;isolation:isolate;overflow:hidden;margin-top:20px;height:clamp(440px,43vw,620px);border-radius:18px;background:#161522;color:white}
+#circuitView {position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#sprint:before {content:"";inset:0;position:absolute;z-index:-1;background:linear-gradient(90deg,#090914f5 1%,#0c0d1ada 23%,#11102166 44%,transparent 62%),linear-gradient(0deg,#0b081a66,transparent 22%)}
+#buildUp {position:absolute;left:4.2%;top:44%;transform:translateY(-50%);width:48%}
+#hook {font-size:clamp(42px,5.4vw,83px);line-height:.96;margin:23px 0;font-weight:1000;letter-spacing:-.055em}
+#hook em,.pit em {color:var(--lime)}
+#context {font-weight:500;font-size:clamp(16px,1.3vw,20px);max-width:min(94%,400px);line-height:1.48;text-shadow:0 1px 4px #10111d}
+#startDash {padding:16px 24px;font-size:16px;margin:24px 0 12px}
+#buildUp small,.pit small {display:block;color:#c7c6d1;line-height:1.5}
+#driveTools,#episode {position:absolute;display:flex;align-items:center;gap:10px}
+#driveTools {top:18px;right:18px;z-index:4}
+#episode {bottom:4%;left:4.2%;font:600 14px var(--mono);text-transform:uppercase;letter-spacing:1.2px}
+#episode button,#driveTools button,#pad button {background:#151824ac;border:1px solid #ffffff54;width:42px;height:42px;border-radius:50%;font-size:18px;color:#fff}
+#episode button {width:34px;height:34px;font:25px/1 Arial}
+#episode button:hover,#driveTools button:hover {background:#323448}
+#shortcuts {display:flex;align-items:center;gap:24px;padding:15px 4px 4px;font-weight:600;font-size:14px;flex-wrap:wrap}
+#shortcuts button:first-child {color:var(--lime);margin-right:auto}
+.racing {overflow:hidden}
+.racing #sprint {position:fixed;inset:0;z-index:100;border-radius:0;margin:0;width:100%;height:100dvh}
+.racing #sprint:before {background:linear-gradient(180deg,#0e0c22cc,transparent 19%,transparent 83%,#0e0c2280);pointer-events:none}
+#meters,#power,#message {position:absolute;font:italic 900 24px Arial;text-shadow:0 2px 5px #111}
+#meters {top:26px;left:4%;white-space:pre}
+#finishLine {position:absolute;top:0;left:0;width:100%;height:6px;background:#09071185}
+#finishLine i,#power i {display:block;height:100%;background:var(--lime)}
+#message {top:14%;width:max-content;max-width:92%;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:#0b0d1acf;font-size:clamp(16px,1.7vw,26px);text-align:center}
+#power {bottom:16%;left:4%;width:159px;font-size:23px}
+#power small {display:block;font:600 13px var(--mono);margin:9px 0 5px}
+#power>div {height:8px;background:#08091388}
+#pad {position:absolute;left:4%;right:4%;bottom:max(4%,env(safe-area-inset-bottom));display:flex;gap:10px;user-select:none;touch-action:none}
+#pad button {width:68px;height:68px;touch-action:none}
+#pad button:last-child {margin-left:auto;background:var(--lime);color:#10111a;border-radius:38px;width:138px;font-size:15px;font-weight:bold}
+#pad button:active {background:#ffffff;color:black;transform:scale(.94)}
+.pit {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:clamp(20px,4vw,48px);background:#10131bf7;box-shadow:0 0 0 100vmax #05061aa8;width:min(500px,94vw);border-radius:16px;border-top:3px solid var(--lime);max-height:92dvh;overflow:auto}
+.pit h2 {font:italic 1000 clamp(26px,4vw,40px)/1 Arial;letter-spacing:-1.1px;margin:18px 0}
+.pit p {line-height:1.55;margin:13px 0;font-size:17px}
+.pit a {color:var(--lime)}
+@media(max-width:810px){
+  #sprint[data-phase="intro"] {height:clamp(552px,108vw,710px);margin-top:12px}
+  #sprint[data-phase="intro"] #circuitView {top:auto;bottom:0;height:61%}
+  #sprint[data-phase="intro"]:before {background:linear-gradient(#151327 37%,#151327ec 46%,#151327aa 51%,transparent 60%,transparent 88%,#080a13)}
+  #driveTools {right:12px;top:12px}
+  #driveTools button {width:36px;height:36px}
+  #buildUp {left:5%;top:4%;transform:none;width:91%}
+  #hook {font-size:clamp(34px,10.4vw,58px);margin:14px 0}
+  #context {font-size:15px;line-height:1.35;max-width:92%}
+  #startDash {margin:14px 0 7px;padding:12px 16px;font-size:14px}
+  #episode {bottom:2%;font-size:12px}
+  #buildUp small {font-size:11px}
+  #buildUp .kicker {letter-spacing:.6px;font-size:11px}
+  #shortcuts {gap:14px;font-size:12px}
+  #power {bottom:auto;top:8%;font-size:18px}
+  #meters {top:22px;font-size:20px}
+  #message {top:22%;padding:10px}
+  #pad button {width:56px;height:56px}
+  #pad button:last-child {width:118px}
+}
+@media(max-height:530px){
+  #power {bottom:auto;top:25%;width:104px;font-size:17px}
+  #message {top:18%;font-size:14px}
+  #pad button {height:48px;width:48px}
+}
+@media(max-width:360px){.sections button {font-size:11px}.sections {gap:4px}#shortcuts {gap:7px;font-size:11px}}

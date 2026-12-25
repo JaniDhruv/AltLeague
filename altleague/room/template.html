@@ -26,16 +26,49 @@
 </nav></header>
 <main>
   <section id="discover">
-    <div class="cover">
-      <!-- artwork -->
-      <div class="lead">
-        <div class="kicker"><i></i> FORMULA 1 <span>/</span> 2025 SEASON</div>
-        <h1>Every race has<br><em>another ending.</em></h1>
-        <p>182 possible finishes. Five change the champion.</p>
-        <div class="actions"><button id="heist" class="primary">Play Championship Heist ↗</button>
-          <button id="watch" class="ghost">▶ &nbsp; Australia</button>
-          <button id="shuffle" class="ghost">Surprise me &nbsp;↗</button></div>
+    <section id="sprint" data-phase="intro" aria-label="Final straight arcade race">
+      <canvas id="circuitView" aria-hidden="true"></canvas>
+      <div id="driveTools">
+        <button id="animateDash" aria-label="Animate preview" aria-pressed="true">Ⅱ</button>
+        <button id="holdDash" aria-label="Pause race" hidden>Ⅱ</button>
       </div>
+      <div id="buildUp">
+        <div class="kicker"><i></i> FINAL STRAIGHT &nbsp; / &nbsp; ARCADE</div>
+        <h1 id="hook"></h1>
+        <p id="context"></p>
+        <button class="primary" id="startDash">Take the wheel &nbsp; ▶</button>
+        <small>Fictional sprint · Real championship points rules</small>
+      </div>
+      <div id="episode">
+        <button id="prevEpisode" aria-label="Previous episode">‹</button>
+        <b id="placeName"></b>
+        <button id="nextEpisode" aria-label="Next episode">›</button>
+      </div>
+      <div id="hud" hidden>
+        <div id="meters"></div><div id="finishLine"><i></i></div>
+        <div id="message" role="status"></div>
+        <div id="power"><b id="velocity"></b><small>BOOST</small><div><i></i></div></div>
+        <div id="pad"><button data-action="left" aria-label="Steer left">◀</button><button data-action="right" aria-label="Steer right">▶</button>
+          <button data-action="boost">⚡ BOOST</button></div>
+      </div>
+      <div id="brief" class="pit" hidden>
+        <div class="kicker">PIT WALL / ARCADE</div>
+        <h2 id="briefTitle"></h2>
+        <p>Stay behind your rival to charge up. Steer clear, then hold boost to pass. First across the line wins.</p>
+        <small>← → or A D to steer &nbsp;·&nbsp; Space to boost &nbsp;·&nbsp; Esc to pause<br>Touch the controls on mobile. Throttle is automatic.</small>
+        <div class="actions"><button id="continueDash" class="primary">Resume</button><button id="quitDash" class="ghost">Exit race</button></div>
+      </div>
+      <div id="afterDash" class="pit" role="status" hidden>
+        <div id="outcome"></div>
+        <div class="actions"><button id="retry" class="primary">Race again</button>
+          <button id="impactDash" class="ghost">See the impact</button>
+          <button id="leaveDash">Exit</button></div>
+      </div>
+    </section>
+    <div id="shortcuts">
+      <button id="heist">Championship Heist ↗</button>
+      <button id="watch">▶ &nbsp; Watch Australia</button>
+      <button id="shuffle">Surprise me ↗</button>
     </div>
     <div class="heading"><h2>Race stories</h2><button id="atlas" class="ghost">◎ &nbsp; Season globe</button></div>
     <div id="stories"></div>
