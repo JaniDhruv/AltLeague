@@ -141,3 +141,30 @@ body.immersive {overflow:hidden}
   .links {font-size:12px;flex-wrap:wrap}
   #branch .tabs button {padding-inline:5px}
 }
+#challenge {display:flex;gap:20px;align-items:center;text-align:left;width:100%;padding:19px 22px;margin-top:15px;border:1px solid #3b4447;border-radius:12px;background:linear-gradient(110deg,#1a2526,#171923);color:#c1c8d0}
+#challenge span {font-size:19px;font-weight:700;color:white}
+#challenge b {margin-left:auto;color:var(--lime);white-space:nowrap}
+#challenge:hover {border-color:var(--lime)}
+#quiz::backdrop {background:#090c11}
+#quiz h2 {font-size:26px;margin:8px 0}
+#score {font:600 16px var(--mono);color:var(--lime);border-bottom:1px solid var(--edge);padding-bottom:16px;margin-bottom:16px}
+#picks button {width:100%;text-align:left;padding:13px 14px;border-radius:10px;background:#1d2129;border:1px solid #353d4a;border-left:4px solid var(--accent);margin-bottom:9px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px}
+#picks button:is(:hover,:focus-visible,.correct) {border-color:var(--lime)}
+#picks .correct {opacity:1;background:#263222}
+#picks .wrong {border-color:#fc7373;opacity:.85}
+#picks button span {margin-left:auto;font-family:var(--mono)}
+#picks button strong {color:var(--accent)}
+#picks button small {width:100%;color:#c6ced8}
+#quiz .actions {margin-top:10px}
+#quiz .actions:has(#another[hidden]) {display:none}
+#reveal {font-weight:600}
+@media(max-width:1240px){
+  nav {flex-wrap:wrap;height:auto;padding:12px 0}
+  .picker {order:4}
+}
+@media(max-width:680px){
+  #challenge {display:grid;grid-template-columns:1fr auto;gap:6px;padding:14px;font-size:13px}
+  #challenge b {grid-column:2;grid-row:1}
+  #picks button span {margin-left:0}
+  .sections button {font-size:clamp(11px,3.35vw,14px)}
+}

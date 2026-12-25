@@ -14,6 +14,7 @@
     <button id="resume">Race Room</button>
     <button id="drivers">Drivers</button>
     <button id="alternate">What if?</button>
+    <button id="playQuiz">Play</button>
   </div>
   <div class="picker">
     <button id="back" aria-label="Previous race">‹</button>
@@ -36,6 +37,7 @@
     </div>
     <div class="heading"><h2>Race stories</h2><span>Jump to a turning point</span></div>
     <div id="stories"></div>
+    <button id="challenge"><span>Predict the past</span> Five races. Three drivers. Who’s ahead five laps later?<b>Play ↗</b></button>
     <div class="heading"><h2>Explore the season</h2>
       <select id="order" aria-label="Sort races">
         <option value="round">Calendar order</option><option value="leads">Most lead changes</option>
@@ -144,6 +146,20 @@
     </div>
     <div id="consequence" aria-live="polite"></div>
   </section>
+</dialog>
+<dialog id="quiz" aria-labelledby="quizTitle">
+  <form method="dialog"><button aria-label="Leave challenge">×</button></form>
+  <div class="kicker" id="question"></div>
+  <h2 id="quizTitle">Predict the past</h2>
+  <div id="score"></div>
+  <h3 id="atRace"></h3>
+  <p id="prompt"></p>
+  <div id="picks"></div>
+  <p id="reveal" aria-live="polite"></p>
+  <div class="actions">
+    <button class="primary" id="another" hidden>Next race →</button>
+    <button class="ghost" id="replayAnswer" hidden>See the lap ↗</button>
+  </div>
 </dialog>
 <script type="application/json" id="archive">/* evidence */</script>
 <script>/* js */</script>

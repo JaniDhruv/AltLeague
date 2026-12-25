@@ -20,6 +20,8 @@ try {
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({width,height:950});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), prefix + width);
+      assert(await page.evaluate(() => [...document.querySelectorAll("dialog[open]")]
+        .every(d => d.scrollWidth <= d.clientWidth)), "dialog overflow " + prefix + width);
       if ([390,1440].includes(width)) await page.screenshot({path:"data/normalized/"+prefix+width+".png"});
     }
     await page.setViewportSize({width:1440,height:980});
@@ -88,6 +90,33 @@ try {
   assert.equal(await value("#race"),"2");
   assert.equal(await value("#lap"),"4");
   assert.equal(await value("#driverA"),"ALO");
+  await click("#home");
+  await click("#playQuiz");
+  let seen = new Set();
+  for (let i=1; i<=5; i++) {
+    const round = +await el("#quiz").getAttribute("data-round");
+    const start = +await el("#quiz").getAttribute("data-start");
+    seen.add(round);
+    assert.equal(await el("#picks button").count(),3);
+    assert.equal(await el("#reveal").innerText(),"");
+    assert(await el("#replayAnswer").isHidden());
+    const winner = await page.evaluate(({round,start}) => {
+      const race = JSON.parse(document.getElementById("archive").textContent).races[round-1];
+      const ids = Array.from(document.querySelectorAll("#picks button"),b => b.dataset.pick);
+      const drivers = race.drivers.filter(d => ids.includes(d.code));
+      return drivers.sort((a,b) => a.laps[start+4][0]-b.laps[start+4][0])[0].code;
+    },{round,start});
+    if (i===1) await fit("challenge");
+    await click('#picks [data-pick="'+winner+'"]');
+    assert.equal(await el("#picks button:disabled").count(),3);
+    assert.match(await el("#reveal").innerText(),new RegExp(winner));
+    assert.match(await el("#score").innerText(),new RegExp("Streak "+i,"i"));
+    if(i<5) await click("#another");
+  }
+  assert.equal(seen.size,5);
+  assert.match(await el("#score").innerText(),/5 \/ 5/);
+  await click("#replayAnswer");
+  assert(await el("#viewer").isVisible());
   await click("#home");
   await click("#watch");
   assert.equal(await el("#race option").count(), 24);

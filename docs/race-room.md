@@ -30,6 +30,12 @@ Open **What if?** or play through a confirmed mechanical retirement. Playback pa
 
 All 182 choices across ten retirements use the [Core single-race rules](demo.md). Other classified drivers retain their relative order. Disqualifications stand. The finish is a user assumption and no replacement timing is generated.
 
+## Predict the past
+
+Select **Play** to try five different races. Compare three adjacent drivers using their previous five positions through the displayed lap and their current lap times. Guess which of the three ranks highest five laps later. All three must have recorded times on both laps. Questions deliberately mix changes of order with holds, so the selection does not represent real-world probabilities.
+
+The answer reveals the recorded positions, score and current streak. **See the lap** opens the replay directly. Reopen Play to resume. Reloading clears the game.
+
 ## Evidence
 
 - [TracingInsights RaceData e3dc87c](https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c), compiled from Ergast and [Jolpica F1](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md). The adapted timing data remains under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Filtered to 2025 Grands Prix, joined drivers to cars by race, converted lap milliseconds for display and attached pit durations by driver and lap. No training, hosting or commercial clearance is assumed.

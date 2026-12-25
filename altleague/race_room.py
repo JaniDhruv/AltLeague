@@ -156,7 +156,7 @@ def render(data):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return (read("template.html").replace("/* css */", read("style.css") + read("fan.css"))
             .replace("<!-- artwork -->", read("car.svg"))
-            .replace("/* js */", read("room.js") + read("fan.js") + read("branch.js"))
+            .replace("/* js */", read("room.js") + read("fan.js") + read("branch.js") + read("quiz.js"))
             .replace("/* evidence */", payload))
 
 

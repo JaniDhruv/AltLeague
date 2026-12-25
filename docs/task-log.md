@@ -1,5 +1,9 @@
 # Task completion log
 
+## R6 — predict the past
+
+`node scripts/check-room.mjs` first failed on the absent Play control. Rebuilt with `python -m altleague.race_room`. Chrome verified five distinct races, concealed answers, scoring against the archived positions, streaks, answer locking and replay navigation. The complete replay and five-width layout checks passed. `python -m unittest` passed 58 tests and `node --test scripts/tests/*.test.mjs` passed 29. Scores last for the current page session.
+
 ## R5 — branch from historical replay into Core
 
 Red on absent acknowledgement and lap prompt with `python -m unittest tests.test_race_room` and `node scripts/check-room.mjs`. Built via `python -m altleague.race_room`. A Node deep comparison matched all 182 embedded outcomes with Core cases.js. Chrome verified pause at Norris lap 64, the P4 impact on both championships and Ocon, evidence links, case reset and return to China lap 4. A failing height check caught a mobile dialog style leak before the final pass.
