@@ -36,6 +36,8 @@ Select **Play** to try five different races. Compare three adjacent drivers usin
 
 The answer reveals the recorded positions, score and current streak. **See the lap** opens the replay directly. Reopen Play to resume. Reloading clears the game.
 
+For the additional fan checks, run `node scripts/check-fans.mjs` with the same Chrome setup. It runs in an isolated browser context. Local progress and saved timelines depend on browser storage and may be lost when moving the HTML file or clearing browser data.
+
 ## Evidence
 
 - [TracingInsights RaceData e3dc87c](https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c), compiled from Ergast and [Jolpica F1](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md). The adapted timing data remains under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Filtered to 2025 Grands Prix, joined drivers to cars by race, converted lap milliseconds for display and attached pit durations by driver and lap. No training, hosting or commercial clearance is assumed.
@@ -63,3 +65,7 @@ Drivers → Rivalries compares all 30 sessions. Solid orange is driver A, dashed
 ## Daily grid
 
 Discover → Daily grid rotates at midnight UTC. The three puzzles use the circuit outline, official podium and full-season driver points. Finishing all three counts toward the daily streak. Scores are local to the browser and file origin when storage is available.
+
+## Lap ghosts
+
+Choose two drivers in Race Room and open Lap ghosts. Both markers start at the same schematic origin. Each covers the same projected path in its recorded lap time. Use the slider or play at 1×, 10×, 25× or 50×. The comparison includes pit time and does not model actual corner speeds, direction, track positions, overtakes or pit-lane movement. Missing times have no ghost.

@@ -5,6 +5,8 @@ Explore the “what ifs” of Formula 1. Change a finish, follow the points thro
 
 ## Replay a 2025 Grand Prix
 
+Start with **Championship Heist** to hunt for the five title-changing finishes, or use **Multiverse → Timeline tree** to combine edits and experiment with GP scoring. **Season globe** opens race stories. **Drivers** includes rivalry cards and constructor breakdowns. **Daily grid** offers three puzzles per day. Inside a race, **Lap ghosts** illustrates two recorded durations at constant speed without GPS tracking.
+
 [Race Room](docs/race-room.md) covers all 24 Grands Prix. Play or scrub through a race, compare two drivers, jump to a lead change and check the underlying timing records. Follow the [local setup](docs/race-room.md#build-and-open), run `python -m altleague.race_room` and open `data/normalized/race-room.html`. The timing data is for non-commercial use.
 
 ## Try the 2025 what-if demo

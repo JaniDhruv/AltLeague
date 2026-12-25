@@ -131,6 +131,27 @@ try {
   await click("#daily");
   assert.equal(await content("#tally"),tally);
   await page.keyboard.press("Escape");
+  await click("#watch");
+  await click("#ghosts");
+  assert.match(await content("#lapTimes"),/NOR.*1:31.567.*VER.*1:52.606/s);
+  assert.match(await content("#motion"),/constant speed/i);
+  await click("#runLap");
+  await page.waitForFunction(()=>+document.querySelector("#second").value>0);
+  await click("#runLap");
+  await el("#second").press("End");
+  assert.equal(await el("#dots g").count(),2);
+  assert.match(await content("#lapTimes"),/Finished/);
+  await fit("motion");
+  await page.keyboard.press("Escape");
+  await select("#driverA","ALO");
+  await click("#ghosts");
+  assert.equal(await el("#dots g").count(),1);
+  assert.match(await content("#lapTimes"),/No recorded time/);
+  await page.keyboard.press("Escape");
+  await select("#driverB","HAD");
+  await click("#ghosts");
+  assert(await el("#runLap").isDisabled());
+  await page.keyboard.press("Escape");
   assert.deepEqual(errors,[]);
   console.log("Fan acceptance checks passed.");
 } finally {

@@ -122,7 +122,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R9 — Race films and season globe.** Explore every venue and play illustrated race chapters.
 - [x] **R10 — Rivalries, teams and season cards.** Compare drivers across 30 sessions and save recaps.
 - [x] **R11 — Daily arcade.** Play circuit, podium and driver puzzles with local streaks.
-- [ ] **R12 — Circuit replay.** Visualize lap crossings and optional estimates with timing limitations visible.
+- [x] **R12 — Circuit replay.** Visualize lap crossings and optional estimates with timing limitations visible.
 
 Additional work requiring separate evidence or infrastructure
 

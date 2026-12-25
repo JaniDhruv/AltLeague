@@ -1,5 +1,9 @@
 # Task completion log
 
+## R12 — Circuit replay · Visualize lap crossings and optional estimates with timing limitations visible.
+
+Red on absent #ghosts. Chrome checked playback, two finishes, one missing time and neither time available. The existing node scripts/check-room.mjs replay suite passed as well. All 182 single-edit standings matched Core fields in an independent Node comparison. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.
+
 ## R11 — Daily arcade · Play circuit, podium and driver puzzles with local streaks.
 
 Red on missing #daily. Chrome exercised three distinct puzzles, answer locking, reload persistence and layout. Storage is browser-local. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.

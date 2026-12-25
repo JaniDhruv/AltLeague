@@ -137,6 +137,7 @@
   </section>
   <div class="tools">
     <button id="follow"></button>
+    <button id="ghosts">Lap ghosts ↗</button>
     <button id="turn" hidden></button>
     <button id="theatre">⛶ &nbsp; Theatre</button>
   </div>
@@ -196,7 +197,7 @@
   <p><a href="https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c">TracingInsights RaceData · e3dc87c</a> from Ergast and <a href="https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md">Jolpica F1</a>. Filtered and joined by race, driver and lap. Adapted timing data under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Non-commercial use only.</p>
   <h3>Final classification</h3>
   <p><a id="official">Official Formula 1 race result ↗</a> · Core uses reconciled results from <a href="https://github.com/f1db/f1db/releases/tag/v2026.23.0">F1DB v2026.23.0</a> by Marcel Overdijk and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Penalties and disqualifications can change the final order.</p>
-  <details><summary>Circuit outline &amp; licence</summary><p>Projected from <a id="mapSource">F1 Circuits</a> for orientation only. No car locations are inferred.</p><pre id="license"></pre></details>
+  <details><summary>Circuit outline &amp; licence</summary><p>Projected from <a id="mapSource">F1 Circuits</a> for orientation only. Lap ghosts illustrate durations at constant speed. No GPS data is available.</p><pre id="license"></pre></details>
 </dialog>
 <dialog id="branch" aria-labelledby="branchTitle">
   <form method="dialog"><button aria-label="Close what-if">×</button></form>
@@ -263,6 +264,22 @@
   <div id="answers"></div>
   <p id="explain" aria-live="polite"></p>
   <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>
+</dialog>
+<dialog id="motion" aria-labelledby="ghostTitle">
+  <form method="dialog"><button aria-label="Close lap ghosts">×</button></form>
+  <div class="kicker">LAP GHOSTS / ILLUSTRATION</div>
+  <h2 id="ghostTitle"></h2>
+  <p>Both markers start together and travel at constant speed around the outline. Only lap times are measured. Marker locations, direction and start point are illustrative.</p>
+  <svg viewBox="-20 -12 340 164" aria-label="Illustrated comparison of recorded lap durations">
+    <path id="route"/><g id="dots"></g>
+  </svg>
+  <div id="lapTimes"></div>
+  <div id="transport">
+    <button id="runLap" class="primary">Play</button>
+    <output id="elapsed"></output>
+    <input type="range" id="second" min="0" step="1" aria-label="Elapsed milliseconds">
+    <select id="factor" class="control" aria-label="Lap speed"><option value="1">1×</option><option selected value="10">10×</option><option value="25">25×</option><option value="50">50×</option></select>
+  </div>
 </dialog>
 <script type="application/json" id="archive">/* evidence */</script>
 <script>/* js */</script>
