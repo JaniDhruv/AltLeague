@@ -184,6 +184,7 @@ $("drivers").onclick = () => {
   $("discover").hidden = true;
   $("profiles").hidden = false;
   $("person").value = selected("A").code;
+  peopleTab("solo");
   driverSeason();
 };
 $("rounds").onclick = $("recap").onclick = e => {

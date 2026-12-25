@@ -97,6 +97,25 @@ try {
   await click("#jumpScene");
   assert.equal(await el("#lap").inputValue(),"34");
   await click("#home");
+  await click("#drivers");
+  await click("#rivals");
+  await select("#rivalA","lando-norris");
+  await select("#rivalB","max-verstappen");
+  assert.match(await content("#versus"),/423.*421/s);
+  assert.equal(await el("#duelRows tr").count(),30);
+  await fit("rivals");
+  const download = page.waitForEvent("download");
+  await click("#card");
+  const file = await download;
+  assert.match(file.suggestedFilename(),/NOR-VER.*png/);
+  assert.equal(await file.failure(),null);
+  await click("#teams");
+  await select("#constructor","mclaren");
+  assert.match(await content("#contributors"),/833.*423.*410/s);
+  await select("#constructor","red-bull");
+  assert.match(await content("#contributors"),/Lawson/);
+  assert.match(await content("#contributors"),/Tsunoda/);
+  await click("#home");
   assert.deepEqual(errors,[]);
   console.log("Fan acceptance checks passed.");
 } finally {

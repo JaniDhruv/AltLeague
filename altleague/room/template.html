@@ -94,11 +94,31 @@
     </section>
   </section>
   <section id="profiles" hidden>
+    <div class="heading"><div class="tabs" id="peopleTabs">
+      <button id="solo">Drivers</button><button id="rivals">Rivalries</button><button id="teams">Teams</button>
+    </div></div>
+    <section id="versusPage" hidden>
+      <div class="choices">
+        <label>Driver A<select id="rivalA"></select></label>
+        <label>Driver B<select id="rivalB"></select></label>
+        <button class="primary" id="card">Save recap ↓</button>
+      </div>
+      <div id="versus"></div>
+      <canvas width="1200" height="630" id="posterCard" aria-label="Championship points after each scoring session"></canvas>
+      <p>Grand Prix and sprint points through each session. Choose a Grand Prix to replay the pair.</p>
+      <div class="panel duel"><table><thead id="duelHead"></thead><tbody id="duelRows"></tbody></table></div>
+    </section>
+    <section id="teamPage" hidden>
+      <div class="heading"><h2>Constructor</h2><select id="constructor" class="control" aria-label="Constructor"></select></div>
+      <div id="contributors" class="panel mission"></div>
+    </section>
+    <section id="soloPage">
     <div class="heading"><h2>Driver season</h2><select id="person" aria-label="Choose driver"></select></div>
     <div id="recap" class="panel"></div>
     <div class="heading"><h2>Grand Prix results</h2></div>
     <p>Choose a race to follow this driver alongside their teammate. Points exclude sprints.</p>
     <div id="rounds"></div>
+    </section>
   </section>
   <section id="viewer" hidden>
   <section class="hero">

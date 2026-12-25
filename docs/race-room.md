@@ -55,3 +55,7 @@ Multiverse → Timeline tree starts at history. Each fork inherits the selected 
 ## World tour
 
 Choose Season globe, drag to rotate and tap a venue, or select one by name. Each race story has three timed chapters with manual controls and direct replay. Reduced motion defaults to manual advance. Coordinates come from circuits.csv. The [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) backdrop uses a 1° cell-centre raster of [110m land, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson) for orientation. Only this derived public-domain mask is bundled in Git.
+
+## Rivalries and teams
+
+Drivers → Rivalries compares all 30 sessions. Solid orange is driver A, dashed blue is B. The gap is signed A minus B. Save recap downloads a PNG with adapted F1DB results and attribution. Teams counts points under the constructor on each entry, including mid-season moves. Select a contributor to inspect their profile.

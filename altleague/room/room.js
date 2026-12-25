@@ -208,7 +208,7 @@ function evidence() {
   pause();
   $("official").hidden = $("viewer").hidden;
   if ($("viewer").hidden) {
-    const driver = $("profiles").hidden ? null : $("person").value;
+    const driver = $("profiles").hidden || $("soloPage").hidden ? null : $("person").value;
     $("selected").textContent = driver ? names.get(driver) + " · Grand Prix results" : "2025 · All 24 Grands Prix";
     $("proof").innerHTML = "<details><summary>Official results by round</summary>" +
       races.map(r => {

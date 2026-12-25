@@ -72,3 +72,16 @@
   #scene p,#scene h1 {max-width:none}
   #scene svg {opacity:.24}
 }
+
+#versusPage,#teamPage {max-width:980px;margin:auto}
+#posterCard {width:100%;border-radius:13px;display:block;margin:18px 0}
+#versus p {margin-top:9px}
+.duel {overflow:auto}
+.duel td:nth-child(2) {width:42%;white-space:normal}
+.duel td button {color:var(--lime);text-align:left}
+.duel td button:before {display:none}
+.duel th:first-child,.duel td:first-child {width:10%}
+.duel th:last-child,.duel td:last-child {width:15%}
+.share {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 0;width:100%;background:linear-gradient(to right,var(--accent) var(--value),#ffffff16 var(--value)) bottom/100% 6px no-repeat}
+#constructor {max-width:53%}
+@media(max-width:540px){.duel td,.duel th,.duel td button {font-size:11px}.duel th,.duel td {padding-right:4px}}
