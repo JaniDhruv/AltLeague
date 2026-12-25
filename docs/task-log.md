@@ -1,5 +1,9 @@
 # Task completion log
 
+## R14 — Race atmosphere
+
+Red on missing sound control. A Chrome win attempt exposed a lost lead after a clean pass, reproduced by a failing Node regression. Rechecked holding the lead, off-track losses, start lights, audio control, win celebration and Core handoff. Original check-room and check-fans rehearsals passed. Audio playback quality was not assessed in headless Chrome. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-drive.mjs.
+
 ## R13 — Final Straight
 
 Red on missing dash.js and opening canvas. Chrome caught a lost results screen on closing the scenario dialog. Added a narrow-screen camera regression after reviewing screenshots. Verified steering, draft, boost, contact, pause, finish, restart, exit and reduced motion. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-drive.mjs.

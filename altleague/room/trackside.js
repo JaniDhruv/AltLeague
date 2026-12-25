@@ -1,0 +1,73 @@
+"use strict";
+
+// Procedural engine harmonics, passing air and a filtered stand roar. No samples.
+function trackside() {
+  let ctx, motor, wind, crowd, harmonics, gate, enabled=false, cheer;
+  function channel(level) {
+    const gain=ctx.createGain();
+    gain.gain.value=level;
+    gain.connect(gate);
+    return gain;
+  }
+  function noise(buffer,hz,q) {
+    const source=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), volume=channel(0);
+    source.buffer=buffer;source.loop=true;
+    filter.type="bandpass";filter.frequency.value=hz;filter.Q.value=q;
+    source.connect(filter).connect(volume);
+    source.start();
+    return volume.gain;
+  }
+  function init() {
+    ctx=new AudioContext();
+    gate=ctx.createGain();
+    gate.gain.value=0;
+    gate.connect(ctx.destination);
+    motor=channel(0);
+    harmonics=[1,2,3,6].map((ratio,i)=>{
+      const tone=ctx.createOscillator(), mix=ctx.createGain();
+      tone.type=i===0?"triangle":"sine";
+      mix.gain.value=[.54,.27,.14,.05][i];
+      tone.connect(mix).connect(motor);
+      tone.frequency.value=104*ratio;
+      tone.start();
+      return {tone,ratio};
+    });
+    const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);
+    const samples=buffer.getChannelData(0);
+    for(let j=0;j<samples.length;j++) samples[j]=Math.random()*2-1;
+    wind=noise(buffer,330,1.4);
+    crowd=noise(buffer,990,2.1);
+  }
+  function update(phase,s) {
+    if(!enabled) return;
+    const now=ctx.currentTime;
+    const driving=phase==="drive", playing=driving||phase==="lights";
+    const pitch=driving ? 2.65*s.speed+(s.deployed?27:0)+Math.sin(s.elapsed*18)*1.2 : 99;
+    for(const {tone,ratio} of harmonics) tone.frequency.setTargetAtTime(pitch*ratio,now,.055);
+    motor.gain.setTargetAtTime(playing ? driving?.14:.066 : 0,now,.07);
+    wind.setTargetAtTime(driving ? s.off?.43:s.deployed?.26:.11 : 0,now,.09);
+    if(phase==="flag") {
+      crowd.setTargetAtTime(s.passed?.62:.25,now,.11);
+      clearTimeout(cheer);
+      cheer=setTimeout(()=>crowd.setTargetAtTime(0,ctx.currentTime,.55),1600);
+    } else {
+      clearTimeout(cheer);
+      crowd.setTargetAtTime(playing ? s.passed?.24:.085 : 0,now,.18);
+    }
+  }
+  async function toggle(phase,s) {
+    try {
+      if(!ctx) init();
+      await ctx.resume();
+      enabled=!enabled;
+      gate.gain.setTargetAtTime(enabled?.75:0,ctx.currentTime,.04);
+      $("soundDash").textContent=enabled?"Sound on":"Sound off";
+      $("soundDash").setAttribute("aria-pressed",enabled);
+      update(phase,s);
+    } catch {
+      $("soundDash").textContent="Unavailable";
+      $("soundDash").disabled=true;
+    }
+  }
+  return {update,toggle};
+}

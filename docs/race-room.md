@@ -75,3 +75,7 @@ Choose two drivers in Race Room and open Lap ghosts. Both markers start at the s
 Choose Zandvoort, Imola or Monaco on Discover and press Take the wheel. In this fictional sprint, stay behind the other car until charged, then steer to one side, release steering and hold boost to pass. Use A/D or left/right and Space, or hold the on-screen controls. Escape pauses. Win or lose, the finish screen applies one assumed position to a reviewed retirement. See the impact opens the corresponding Core choice. The track, opponents and handling are original arcade scenery and mechanics. Historical results and timing remain unchanged.
 
 Run `node scripts/check-drive.mjs` after rebuilding for a complete browser playthrough.
+
+### Sound and motion
+
+Final Straight synthesizes engine, wind and crowd effects as you drive. Use **Sound on/off** to toggle. It starts muted. The opening preview can be paused and honours reduced motion. The game runs only after a deliberate start and pauses when the window loses focus. Its handling is fictional, including the advantage given to the leading car once a pass is complete.

@@ -160,7 +160,7 @@ def render(data):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     scripts = ["../web/scenario-files.js", "../web/season.js", "room.js", "fan.js",
                "branch.js", "quiz.js", "studio.js", "tree.js", "atlas.js", "rivals.js", "daily.js", "motion.js",
-               "dash.js", "circuit.js", "drive.js"]
+               "dash.js", "circuit.js", "trackside.js", "drive.js"]
     styles = ["style.css", "fan.css", "studio.css", "drive.css"]
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))
             .replace("/* js */", "\n".join(map(read, scripts)))

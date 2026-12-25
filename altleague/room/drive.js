@@ -9,6 +9,7 @@
       text:"Alonso’s race ended after 36 laps. Give him one last shot at the top step."}
   ];
   const stage=$("sprint"), renderer=makeCircuit($("circuitView"));
+  const sound=trackside();
   const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
   let index=0, phase, state, animating=!motionQuery.matches, onscreen=false, handle, last=0, count, lastCall;
   let ride=0;
@@ -30,6 +31,9 @@
     show("animateDash",next==="intro");
     show("holdDash",active());
     show("hud",active());
+    show("lamps",next==="lights");
+    show("celebration",next==="flag" && state.passed && !motionQuery.matches);
+    sound.update(next,state);
     show("brief",next==="pause");
     show("afterDash",next==="flag");
     show("buildUp",next==="intro");
@@ -55,15 +59,19 @@
     if(lastCall!==text) $("message").textContent=lastCall=text;
   }
   function telemetry() {
+    sound.update(phase,state);
+    if(phase==="lights") Array.from($("lamps").children).forEach((lamp,i)=>{
+      lamp.classList.toggle("lit",i<1+Math.floor((3-count)/.55));
+    });
     const pos=episodes[index].goal+Number(!state.passed);
     $("meters").textContent="P"+pos+"    /    "+Math.max(0,Math.ceil(dash.length-state.travel))+" m";
     $("velocity").textContent=Math.round(state.speed*3.6)+" km/h";
     $("finishLine").firstElementChild.style.width=100*state.travel/dash.length+"%";
     $("power").lastElementChild.firstElementChild.style.width=state.charge*100+"%";
-    if(phase==="lights") call("Lights out in "+Math.ceil(count)+" · Stay behind to charge");
+    if(phase==="lights") call("Stay behind to charge · Pass on either side");
     else if(state.hit) call("Contact! Move out to pass.");
     else if(state.off) call("Wide! Steer back to the centre.");
-    else if(state.passed) call("You’re ahead. Keep it on track!");
+    else if(state.passed) call(dash.length-state.travel<250?"Bring it home!":"You’re ahead. Keep it on track!");
     else if(state.deployed) call("Boost on · "+Math.round(state.gap)+" m to go past");
     else if(state.drafting) call(state.charge>.68?"Pull alongside now · Hold boost!":"In the slipstream · Charging");
     else call(state.charge>.18?"Hold boost to close the gap":"Tuck in behind to recharge");
@@ -92,7 +100,7 @@
       <p>In reality, ${c.name} retired after ${c.laps} laps and was recorded as ${actual}.</p>
       <p>With your assumed P${assumed}, ${c.code} gains <b>${row.delta} points</b>.
       ${driverName(champ.id)} ${champ.id===titleHolder?"keeps":"takes"} the title by ${lead} points.</p>
-      <small>Only this finish changes. <a href="${c.url}" target="_blank" rel="noopener noreferrer">Race evidence ↗</a></small>`;
+      <small>Other drivers keep their relative order. <a href="${c.url}" target="_blank" rel="noopener noreferrer">Race evidence ↗</a></small>`;
     $("impactDash").onclick=()=>{
       openBranch(caseIndex);
       $("place").value=assumed;
@@ -100,6 +108,14 @@
         if(!$("viewer").hidden) intro(index);
       },{once:true});
     };
+    if(state.passed && !motionQuery.matches) {
+      $("celebration").replaceChildren(...Array.from({length:100},(_,i)=>{
+        const strip=document.createElement("i");
+        strip.style.cssText="left:"+Math.random()*100+"%;background:"+["#ffe06e","#bfff50","#ff6937","#86e0ff"][i%4]+
+          ";animation-duration:"+(2+Math.random()*3)+"s;animation-delay:"+Math.random()*1.3+"s";
+        return strip;
+      }));
+    }
     setPhase("flag");
     $("retry").focus({preventScroll:true});
   }
@@ -145,6 +161,7 @@
     button.oncontextmenu=e=>e.preventDefault();
   }
   $("animateDash").onclick=()=>{animating=!animating;intro(index);};
+  $("soundDash").onclick=()=>sound.toggle(phase,state);
   $("startDash").onclick=$("retry").onclick=start;
   $("nextEpisode").onclick=()=>intro(index+1);
   $("prevEpisode").onclick=()=>intro(index-1);

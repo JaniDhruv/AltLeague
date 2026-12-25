@@ -23,13 +23,18 @@ try {
     await page.screenshot({path:"data/normalized/"+name+width+".png"});
   }
   for(const w of [1440,390,320,768,1440]) await shot("opening",w);
+  assert.equal(await get("soundDash").getAttribute("aria-pressed"),"false");
+  await click("soundDash");
+  assert.equal(await get("soundDash").getAttribute("aria-pressed"),"true");
   await click("startDash");
+  assert.equal(await page.locator("#lamps i").count(),5);
   await page.waitForFunction(()=>document.getElementById("sprint").dataset.phase==="drive",null,{timeout:7000});
+  await page.waitForFunction(()=>document.getElementById("message").textContent.includes("Pull alongside"),null,{timeout:8500});
   await page.keyboard.down("ArrowRight");
   await page.waitForTimeout(420);
   await page.keyboard.up("ArrowRight");
   await page.keyboard.down("Space");
-  await page.waitForTimeout(600);
+  await page.waitForFunction(()=>document.getElementById("meters").textContent.startsWith("P1"),null,{timeout:6500});
   await page.keyboard.up("Space");
   await shot("inrace",1440);
   await click("holdDash");
@@ -38,6 +43,10 @@ try {
   await shot("inrace",390);
   await page.waitForFunction(()=>document.getElementById("sprint").dataset.phase==="flag",null,{timeout:47000});
   assert.match(await get("afterDash").innerText(),/P18/);
+  assert.match(await get("afterDash").innerText(),/made the pass/);
+  assert(await get("celebration").isVisible());
+  await click("soundDash");
+  assert.equal(await get("soundDash").getAttribute("aria-pressed"),"false");
   await shot("after",390);
   await click("impactDash");
   assert(await get("branch").isVisible());

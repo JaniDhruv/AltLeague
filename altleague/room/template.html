@@ -28,7 +28,9 @@
   <section id="discover">
     <section id="sprint" data-phase="intro" aria-label="Final straight arcade race">
       <canvas id="circuitView" aria-hidden="true"></canvas>
+      <div id="celebration" aria-hidden="true" hidden></div>
       <div id="driveTools">
+        <button id="soundDash" aria-pressed="false">Sound off</button>
         <button id="animateDash" aria-label="Animate preview" aria-pressed="true">Ⅱ</button>
         <button id="holdDash" aria-label="Pause race" hidden>Ⅱ</button>
       </div>
@@ -47,9 +49,10 @@
       <div id="hud" hidden>
         <div id="meters"></div><div id="finishLine"><i></i></div>
         <div id="message" role="status"></div>
+        <div id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div id="power"><b id="velocity"></b><small>BOOST</small><div><i></i></div></div>
-        <div id="pad"><button data-action="left" aria-label="Steer left">◀</button><button data-action="right" aria-label="Steer right">▶</button>
-          <button data-action="boost">⚡ BOOST</button></div>
+        <div id="pad"><button data-action="left" aria-label="Steer left">◀ <kbd>A</kbd></button><button data-action="right" aria-label="Steer right"><kbd>D</kbd> ▶</button>
+          <button data-action="boost">BOOST <kbd>Space</kbd></button></div>
       </div>
       <div id="brief" class="pit" hidden>
         <div class="kicker">PIT WALL / ARCADE</div>

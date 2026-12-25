@@ -48,3 +48,16 @@ test("both rear wheels fit at full lock on narrow displays",()=>{
   const offset=.47*4.65*.35/eye;
   assert(halfWidth+offset<aspect/2);
 });
+
+test("a clean pass holds on track after releasing boost, but running wide gives the place back",()=>{
+  const s=dash.grid();
+  advance(s,{},200);
+  advance(s,{steer:1},27);
+  for(let i=0;i<240 && !s.passed;i++) dash.step(s,{boost:true},1/60);
+  assert(s.passed);
+  const wide={...s};
+  advance(wide,{steer:1},1600);
+  assert(!wide.passed);
+  advance(s,{},1600);
+  assert(s.finished && s.passed);
+});

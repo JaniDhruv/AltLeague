@@ -22,7 +22,7 @@ const dash = (() => {
     s.deployed=!!input.boost && s.charge>0 && !s.off && !s.hit;
     s.drafting=s.gap>5 && s.gap<50 && offset<.32 && !s.hit && !s.deployed;
     s.charge=clamp(s.charge+dt*(s.deployed?-.22:s.drafting?.145:0),0,1);
-    const cruise=s.off?48:s.hit?55:s.deployed?91:s.drafting?74.5:71;
+    const cruise=s.off?48:s.hit?55:s.deployed?91:s.drafting?74.5:s.passed?73:71;
     s.speed+=(cruise-s.speed)*dt*1.75;
     const rivalSpeed=72+s.level*.35;
     const old=s.gap;

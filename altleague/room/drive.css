@@ -60,3 +60,21 @@
   #pad button {height:48px;width:48px}
 }
 @media(max-width:360px){.sections button {font-size:11px}.sections {gap:4px}#shortcuts {gap:7px;font-size:11px}}
+
+#driveTools #soundDash {width:auto;min-width:84px;border-radius:24px;padding:0 14px;font-size:13px;font-weight:700;background:#0a0c1acd}
+#soundDash[aria-pressed=true] {color:var(--lime)}
+#lamps {position:absolute;top:25%;left:50%;transform:translateX(-50%);background:#090913;border-radius:14px;padding:9px;display:flex;gap:8px}
+#lamps i {width:clamp(24px,4vw,54px);aspect-ratio:1;border-radius:50%;background:#32121d;border:2px solid #452536}
+#lamps .lit {background:#ff2b2b;box-shadow:0 0 26px #ff2829, inset 0 -5px 6px #880e14}
+#celebration {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#celebration i {position:absolute;top:-24px;width:8px;height:16px;animation:rainDown 3s linear forwards}
+@keyframes rainDown {to {transform:translate3d(32px,110vh,0) rotate(630deg) rotateY(730deg)}}
+#afterDash {z-index:3}
+#pad kbd {font:600 13px var(--mono)}
+@media(max-width:810px){
+  #lamps {top:32%}
+  #driveTools #soundDash {min-width:0;font-size:11px;padding:0 9px}
+  #sprint[data-phase="intro"] #soundDash {display:none}
+  #pad kbd {display:none}
+}
+@media(max-height:530px){#lamps {top:34%}}
