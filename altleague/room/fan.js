@@ -64,6 +64,8 @@ function calendar() {
 }
 function view(home) {
   pause();
+  $("garage").hidden = true;
+  $("paddock").setAttribute("aria-pressed",false);
   $("multiverse").hidden = true;
   $("studio").setAttribute("aria-pressed",false);
   $("profiles").hidden = true;

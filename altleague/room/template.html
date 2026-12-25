@@ -11,6 +11,7 @@
   <div class="brand"><svg width="41" height="30" viewBox="0 0 41 30" aria-hidden="true"><path fill="currentColor" d="M0 28 19 2h10L10 28zm15 0L31 6l10 22H31l-2-6h-9Z"/></svg>AltLeague</div>
   <div class="sections">
     <button id="home">Discover</button>
+    <button id="paddock">Paddock</button>
     <button id="resume">Race Room</button>
     <button id="drivers">Drivers</button>
     <button id="studio">Multiverse</button>
@@ -70,6 +71,7 @@
     </section>
     <div id="shortcuts">
       <button id="heist">Championship Heist ↗</button>
+      <button id="enterGarage">Visit the paddock ↗</button>
       <button id="watch">▶ &nbsp; Watch Australia</button>
       <button id="shuffle">Surprise me ↗</button>
     </div>
@@ -86,6 +88,37 @@
       </select>
     </div>
     <div id="calendar"></div>
+  </section>
+  <section id="garage" hidden aria-label="Paddock studio">
+    <div class="bayTitle">
+      <div class="kicker"><i></i> PADDOCK STUDIO <span>/</span> 2025</div>
+      <label>Jump to team <select class="control" id="baySelect"></select></label>
+    </div>
+    <div id="garages" aria-label="Team garages"></div>
+    <div id="showroom">
+      <div class="ceiling"></div>
+      <div class="workshop leftBay"></div>
+      <div class="workshop rightBay"></div>
+      <div class="wall"><div id="bayNo"></div><h1 id="constructorName"></h1><div id="designation"></div></div>
+      <div class="floor"></div>
+      <div class="platform"></div>
+      <canvas id="showCar" tabindex="0" aria-label="Rotate car by dragging or using arrow keys"></canvas>
+      <button id="bayPrev" aria-label="Previous garage">‹</button>
+      <button id="bayNext" aria-label="Next garage">›</button>
+      <div class="camera">
+        <button data-angle="hero">3/4</button><button data-angle="front">Front</button>
+        <button data-angle="side">Side</button><button data-angle="rear">Rear</button>
+        <button data-angle="overhead">Top</button>
+        <button id="turntable" aria-pressed="false">↻ Spin</button>
+      </div>
+    </div>
+    <div id="placard">
+      <div><small>Chassis</small><b id="frameName"></b></div>
+      <div><small>Power unit</small><b id="motor"></b></div>
+      <div><small>Constructors</small><b id="seasonRank"></b></div>
+      <span>Drag to rotate · Arrow keys<br>Original model and concept livery</span>
+    </div>
+    <div id="crew"></div>
   </section>
   <section id="multiverse" hidden>
     <div class="heading"><h2>Multiverse</h2><div class="tabs" id="worldTabs"><button id="hunt">Heist</button><button id="tree">Timeline tree</button></div></div>
@@ -226,6 +259,7 @@
 <dialog id="sources" aria-labelledby="sourceTitle">
   <form method="dialog"><button aria-label="Close evidence">×</button></form>
   <h2 id="sourceTitle">Race evidence</h2>
+  <p>Paddock chassis, engines, nationalities and birth dates come from the F1DB release credited below. Garage scenes, car geometry and liveries are original illustrations.</p>
   <p id="selected"></p><div id="proof"></div>
   <p>Each row describes a driver's own completed lap. Lapped cars may cross at different times. A missing lap alone cannot explain why a time is absent. A position change may reflect a stop or retirement.</p>
   <h3>Timing &amp; pit visits</h3>

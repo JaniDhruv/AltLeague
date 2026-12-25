@@ -83,3 +83,9 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 ## Paddock studio
 
 The catalogue joins 2025 season entrant records to chassis, engines, drivers and countries in the same pinned F1DB archive as Core. The driver number and constructor for each round come from the race entry. No additional download is required.
+
+### Virtual garages
+
+Choose **Paddock** from the main navigation. Switch team with the garage tabs, menu or side arrows. Drag the car, focus it and use the arrow keys, or pick a camera angle. Spin toggles the turntable. The last garage is remembered locally. Each team has a concept livery on one shared original 3D model. Garage numbers follow the final constructor standings. The geometry, paint and interiors are illustrative.
+
+Run `node scripts/check-paddock.mjs` after rebuilding for the offline garage checks.

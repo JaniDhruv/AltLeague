@@ -1,5 +1,9 @@
 # Task completion log
 
+## R16 — Virtual garages
+
+Red on missing Paddock navigation. Exercised all ten garages, drag, camera presets, turntable and return navigation in offline Chrome at widths from 320 to 1440 px. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-paddock.mjs.
+
 ## R15 — Paddock catalogue
 
 Red on missing altleague.paddock. Verified one 2025 chassis and engine per team and nationality and birth date for all 21 drivers. Synthetic tests cover ambiguous entries and unknown drivers. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and load_catalogue(load_2025()).

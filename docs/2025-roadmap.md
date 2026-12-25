@@ -126,7 +126,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R13 — Final Straight.** Lead with a playable chase, then connect its result to the reviewed finish scenarios.
 - [x] **R14 — Race atmosphere.** Add responsive engine and crowd sound, start lights and finish celebrations.
 - [x] **R15 — Paddock catalogue.** Join verified 2025 entries to chassis, engine and driver metadata.
-- [ ] **R16 — Virtual garages.** Tour ten team spaces and inspect the cars in 3D.
+- [x] **R16 — Virtual garages.** Tour ten team spaces and inspect the cars in 3D.
 - [ ] **R17 — Driver passes.** Browse illustrated driver cards, switch race lineups and link to profiles and race action.
 
 Additional work requiring separate evidence or infrastructure
@@ -177,7 +177,7 @@ Exit: Modelled release has an evaluation report, model card and coverage matrix.
 - [ ] Verify data attribution and permitted distribution in the deployed interface and exports.
 - [ ] Smoke-test fresh deployment, scenario sharing, failures and reproducibility; publish release notes and known limitations.
 
-Accounts, payments, 3D and other sports remain outside this completion roadmap. Chat and the evidence-backed agent are future checkpoints after modelling.
+Accounts, payments, 3D race reconstruction and other sports remain outside this completion roadmap. Chat and the evidence-backed agent are future checkpoints after modelling.
 
 ## Next work queue
 
