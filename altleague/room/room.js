@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const {races, cases, mapLicense, mapRef} = JSON.parse($("archive").textContent);
+const {races, cases, sessions, mapLicense, mapRef} = JSON.parse($("archive").textContent);
 const colors = {
   mclaren: "#ff912d", "red-bull": "#639aff", mercedes: "#40dfbf",
   ferrari: "#ff475d", williams: "#53baff", "aston-martin": "#25bb94",

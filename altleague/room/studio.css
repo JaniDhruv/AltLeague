@@ -1,0 +1,38 @@
+.mission {background:radial-gradient(ellipse at 100% 0%,#344127,transparent 60%),var(--panel);padding:clamp(18px,3vw,42px)}
+.mission h1 {font-size:clamp(26px,4vw,58px)}
+.mission em,.scores:last-child strong,#verdict a {color:var(--lime)}
+.mission p,.mission small,.studioNote {color:#c0c7d1;line-height:1.5}
+.choices,.scoreline,.changes,#found,#vault {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.choices {margin:22px 0 12px;align-items:end}
+.choices label {display:grid;gap:7px;min-width:0;font-size:13px;color:#cdd4dd}
+.choices select,.choices input,.control {height:43px;min-width:0;border-radius:8px;background:#0f1218;color:#fff;border:1px solid #444a51;padding:0 12px;font-size:14px}
+.scoreline {padding:18px 0}
+#vault i {display:block;transform:skew(-20deg);width:24px;height:13px;background:#3c424b}
+#vault .won {background:var(--lime)}
+#resetHeist {margin-left:auto;color:var(--muted);font-size:13px}
+#verdict:not(:empty) {margin:12px 0 20px;border-left:4px solid var(--lime);padding-left:18px}
+#verdict h2 {margin:12px 0}
+#verdict a {display:inline-block;font-size:13px;margin:9px}
+.split {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scores {padding:16px;min-width:0}
+.scores h3 {margin-bottom:12px}
+.scores>div {display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;padding:12px 6px;align-items:center;border-top:1px solid var(--edge);background:linear-gradient(90deg,#ffffff09 var(--bar),transparent var(--bar))}
+.scores small {color:var(--muted)}
+.scores strong,.scores span {font:600 16px var(--mono)}
+.changes,#found {margin:16px 0}
+.changes span {background:var(--panel);font:13px var(--mono);padding:10px;border-radius:6px}
+@media(prefers-reduced-motion:no-preference){.split .scores:last-child>div{animation:arrive .4s ease-out}}
+@media(max-width:1350px){nav {flex-wrap:wrap;height:auto;padding:12px 0}.picker {order:4}}
+@media(max-width:900px){.sections {order:3;width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}#evidence {margin-left:auto}}
+@media(max-width:680px){
+  .split {grid-template-columns:1fr}
+  .choices label {width:100%}
+  .scores {padding:10px;font-size:13px}
+  .scores strong,.scores span {font-size:14px}
+  .scores>div {gap:6px}
+  .sections button {font-size:12px}
+  #vault {gap:5px}
+  #vault i {width:17px}
+  #multiverse .heading {flex-wrap:wrap}
+  .lead {padding-bottom:46vw}
+}

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R7 — Championship Heist and Split Reality · Find every title flip and explain countback.
+
+Red on missing #heist. Chrome found all five endings, with duplicate protection, persisted progress and 8–7 countback on equal points. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.
+
 ## R6 — predict the past
 
 `node scripts/check-room.mjs` first failed on the absent Play control. Rebuilt with `python -m altleague.race_room`. Chrome verified five distinct races, concealed answers, scoring against the archived positions, streaks, answer locking and replay navigation. The complete replay and five-width layout checks passed. `python -m unittest` passed 58 tests and `node --test scripts/tests/*.test.mjs` passed 29. Scores last for the current page session.

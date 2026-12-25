@@ -117,6 +117,18 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R4 — Follow.** Driver perspective, season recap and fullscreen lap theatre with animated timing.
 - [x] **R5 — Butterfly Effect.** Branch from confirmed retirements to explicit Core outcomes with source links.
 - [x] **R6 — Predict the Past.** Spoiler-free challenges, reveals, score and streaks.
+- [x] **R7 — Championship Heist and Split Reality.** Find every title flip and explain countback.
+- [ ] **R8 — Timeline Tree and scoring sandbox.** Save branches, combine independent edits and rescore the calendar.
+- [ ] **R9 — Race films and season globe.** Explore every venue and play illustrated race chapters.
+- [ ] **R10 — Rivalries, teams and season cards.** Compare drivers across 30 sessions and save recaps.
+- [ ] **R11 — Daily arcade.** Play circuit, podium and driver puzzles with local streaks.
+- [ ] **R12 — Circuit replay.** Visualize lap crossings and optional estimates with timing limitations visible.
+
+Additional work requiring separate evidence or infrastructure
+
+- [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.
+- [ ] Evaluate public profiles, friend challenges, tournaments, sharing and community scenarios with hosting, privacy and distribution checks.
+- [ ] Evaluate broader sandbox rules, strategy simulation, and multi-season comparisons with separate validation.
 
 Keep this local and non-commercial. Revisit rights separately for modelling and publishing. Chat follows evaluated modelling, then an agent that cites the evidence for its answers.
 

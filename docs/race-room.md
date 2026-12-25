@@ -43,3 +43,7 @@ The answer reveals the recorded positions, score and current streak. **See the l
 - [F1 Circuits by Tomislav Bacinger](https://github.com/bacinger/f1-circuits/tree/fda4a2f74728fa033c81ba8d3b628966a4a095d2), MIT. Circuit outlines projected north up for orientation. These are schematic and may reflect layout changes.
 
 A lap is a driver's completed lap number. This does not synchronize lapped cars in wall-clock time. A missing time cannot establish a retirement or its cause. Disqualifications can leave historical lap times intact. The import checks unique positions, a leader on each lap, contiguous observations, stop matches and all available final lap counts. It does not independently verify every time with the FIA.
+
+## Championship Heist
+
+Discover opens the title challenge. Try any single explicit finish, see the top three in both timelines and inspect the affected points. The five solutions are derived from validated Core outcomes. The vault uses browser storage when available and otherwise lasts through the page session.

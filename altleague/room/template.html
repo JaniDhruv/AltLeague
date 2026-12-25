@@ -13,6 +13,7 @@
     <button id="home">Discover</button>
     <button id="resume">Race Room</button>
     <button id="drivers">Drivers</button>
+    <button id="studio">Multiverse</button>
     <button id="alternate">What if?</button>
     <button id="playQuiz">Play</button>
   </div>
@@ -30,8 +31,9 @@
       <div class="lead">
         <div class="kicker"><i></i> FORMULA 1 <span>/</span> 2025 SEASON</div>
         <h1>Every race has<br><em>another ending.</em></h1>
-        <p>Relive 24 Grands Prix, one lap at a time.</p>
-        <div class="actions"><button id="watch" class="primary">▶ &nbsp; Watch Australia</button>
+        <p>182 possible finishes. Five change the champion.</p>
+        <div class="actions"><button id="heist" class="primary">Play Championship Heist ↗</button>
+          <button id="watch" class="ghost">▶ &nbsp; Australia</button>
           <button id="shuffle" class="ghost">Surprise me &nbsp;↗</button></div>
       </div>
     </div>
@@ -45,6 +47,26 @@
       </select>
     </div>
     <div id="calendar"></div>
+  </section>
+  <section id="multiverse" hidden>
+    <div class="heading"><h2>Multiverse</h2><div class="tabs" id="worldTabs"><button id="hunt">Heist</button></div></div>
+    <section id="huntPage">
+      <div class="panel mission">
+        <div class="kicker"><i></i> 2025 / SINGLE RACE</div>
+        <h1>Championship <em>Heist</em></h1>
+        <p>Change one mechanical retirement. Find all five finishes that give someone else the title.</p>
+        <div class="choices">
+          <label>Choose a retirement<select id="target"></select></label>
+          <label>Assumed finish<select id="finishPick"></select></label>
+          <button id="tryFinish" class="primary">Test this finish →</button>
+        </div>
+        <small>Each attempt starts from history. Other drivers keep their relative order. All other weekends stay fixed.</small>
+      </div>
+      <div class="scoreline"><strong id="progress"></strong><div id="vault"></div><button id="resetHeist">Reset progress</button></div>
+      <div id="verdict" aria-live="polite"></div>
+      <div id="realities"></div>
+      <div id="found"></div>
+    </section>
   </section>
   <section id="profiles" hidden>
     <div class="heading"><h2>Driver season</h2><select id="person" aria-label="Choose driver"></select></div>

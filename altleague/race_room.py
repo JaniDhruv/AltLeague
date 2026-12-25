@@ -9,7 +9,7 @@ from io import BytesIO, TextIOWrapper
 from pathlib import Path
 from zipfile import ZipFile
 
-from .demo import build_cases
+from .demo import build_cases, calendar as core_calendar
 from .import_2025 import REVIEWS, load_2025
 
 RAW = Path("data/raw/jolpica")
@@ -144,7 +144,9 @@ def season():
         if len(driver["laps"]) != case["laps"]:
             raise ValueError("Retirement case and timing archive disagree")
         case.update(code=driver["code"], name=driver["name"])
-    return dict(races=races, cases=cases, mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
+    sessions = core_calendar(history, decisions, calendar, cases)
+    return dict(races=races, cases=cases, sessions=sessions,
+                mapLicense=files["LICENSE.md"].decode(), mapRef=MAP_REF)
 
 
 def render(data):
@@ -154,9 +156,11 @@ def render(data):
         return (folder / name).read_text(encoding="utf-8")
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    return (read("template.html").replace("/* css */", read("style.css") + read("fan.css"))
+    scripts = ["../web/scenario-files.js", "../web/season.js", "room.js", "fan.js",
+               "branch.js", "quiz.js", "studio.js"]
+    return (read("template.html").replace("/* css */", read("style.css") + read("fan.css") + read("studio.css"))
             .replace("<!-- artwork -->", read("car.svg"))
-            .replace("/* js */", read("room.js") + read("fan.js") + read("branch.js") + read("quiz.js"))
+            .replace("/* js */", "\n".join(map(read, scripts)))
             .replace("/* evidence */", payload))
 
 
