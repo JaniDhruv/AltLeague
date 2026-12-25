@@ -95,3 +95,16 @@ Run `node scripts/check-paddock.mjs` after rebuilding for the offline garage che
 Use **Meet the drivers** in any garage. Full season shows every driver entered by the team during 2025. Choose a Grand Prix to see the pairing for that weekend. Passes show team-specific GP entry counts and points alongside each driver's full-season standings. Both point totals include sprints. Helmet colours and suits are original illustrations.
 
 Open a pass and choose a race to follow the driver and their teammate from lap one. The race menu only lists entries with that constructor. **Full season profile** includes all the driver's teams and shows GP-only performance.
+
+### Expanded garage
+
+Use the upper-right expand button to fill the window. Press Escape or the same button to return. The camera keeps its angle and the studio fits the car to the available space. A static pit backdrop sits behind the interactive model. The software renderer computes lighting on the bodywork and projects tyre and chassis shadows onto the floor. Top view fades out the wall to keep the car visible.
+
+The built-in imagegen tool created the [pit backdrop](../altleague/room/pit-bay.png). The build embeds the PNG in the standalone HTML.
+
+<details>
+<summary>Garage backdrop prompt</summary>
+
+Photorealistic cinematic environment plate for a modern grand prix pit garage car configurator. Ultra-wide 2.35:1 panoramic landscape. An EMPTY premium world-class racing team pit garage at night, viewed straight in looking toward a broad centered dark graphite back wall with no signage. Camera roughly chest height, realistic symmetrical one-point automotive photography perspective. Dark, expensive, precision engineered. Thin bright cool white rectangular light bars and luminous softboxes on exposed industrial black trusses overhead, thin dark dangling coiled pneumatic hoses at far sides. Realistic black slick racing tyre stacks, fitted dark metal tool chests, recessed workbenches, and a few race engineer telemetry monitors with faint abstract data ONLY at the far left and far right edges in shadow. Center 65% width MUST be uncluttered. Center of back wall is dark empty matte charcoal, left available for overlay titles. Floor starts 46 percent down frame, filling entire lower half with a vast clean EMPTY lightly reflective satin grey epoxy concrete floor, bright pool of neutral overhead light in center, subtle realistic reflections, gentle scuff marks. Deep black corners. Largely monochrome, cool steel gray, cinematic photographic exposure. Highly realistic, detailed motorsport photography, slight depth of field. Absolutely NO vehicles or parts in the middle, no car, no people, no platform, no floor markings, no logos, no letters or typography, no watermarks, no interface.
+
+</details>

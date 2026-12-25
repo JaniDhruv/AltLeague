@@ -28,7 +28,49 @@ try {
   assert.equal(await el("#garages button").count(),10);
   assert.match(await text("#garage"),/McLaren/i);
   assert.match(await text("#garage"),/MCL39/);
+  for(const width of [1440,390]) {
+    await page.setViewportSize({width,height:960});
+    await page.waitForFunction(()=>document.querySelector("#showCar").width>0);
+    const span=await el("#showCar").evaluate(async c=>{
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+      const {width:w,height:h}=c;
+      const data=c.getContext("2d").getImageData(0,0,w,h).data;
+      let left=w,right=0;
+      for(let i=3;i<data.length;i+=4) if(data[i]===255){
+        const x=(i>>2)%w;
+        left=Math.min(left,x);right=Math.max(right,x);
+      }
+      return (right-left)/w;
+    });
+    assert(span>(width<500?.8:.69) && span<.98,"full car framing at "+width+"px, got "+span);
+  }
+  assert(await el("#pitBay").evaluate(img=>img.src.startsWith("data:image/") && img.naturalWidth>=1200));
+  await click("#expandBay");
+  assert.equal(await el("#expandBay").getAttribute("aria-pressed"),"true");
+  await page.keyboard.press("Escape");
+  await el('#expandBay[aria-pressed="false"]').waitFor();
+  assert.equal(await el("#expandBay").getAttribute("aria-pressed"),"false");
   await fit("paddock");
+  await click("#expandBay");
+  await el("#wideBay").screenshot({path:"data/normalized/expanded.png"});
+  for(const angle of ["front","rear","side","overhead","hero"]) {
+    await click('[data-angle="'+angle+'"]');
+    assert.equal(await el('[data-angle="'+angle+'"]').getAttribute("aria-pressed"),"true");
+    if(["front","rear"].includes(angle)) {
+      const clear=await el("#showCar").evaluate(async c=>{
+        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        const label=document.getElementById("designation").getBoundingClientRect();
+        const bounds=c.getBoundingClientRect();
+        const rows=Math.ceil((label.bottom-bounds.top)*c.height/bounds.height);
+        const data=c.getContext("2d").getImageData(0,0,c.width,rows).data;
+        return !data.some((channel,i)=>i%4===3 && channel===255);
+      });
+      assert(clear,angle+" should leave the chassis label visible");
+    }
+    if(angle!=="hero") await el("#showroom").screenshot({path:"data/normalized/bay-"+angle+".png"});
+  }
+  await click("#expandBay");
+  await el('#expandBay[aria-pressed="false"]').waitFor();
   const snapshot = ()=>el("#showCar").evaluate(c=>c.toDataURL());
   const before = await snapshot();
   const box = await el("#showCar").boundingBox();
@@ -48,6 +90,8 @@ try {
     assert.match(await text("#motor"),/V6/);
   }
   await click('[data-bay="ferrari"]');
+  await click('[data-angle="hero"]');
+  await el("#showroom").screenshot({path:"data/normalized/bay-ferrari.png"});
   assert.match(await text("#garage"),/SF-25/);
   await click("#home");
   assert(await el("#garage").isHidden());

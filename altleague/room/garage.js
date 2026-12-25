@@ -8,7 +8,7 @@
     haas:["#eaeff1","#ec342b","#1c2027"],alpine:["#1e63ae","#ff8dcf","#fffaff"]
   };
   const teams=baseSeason.teams, canvas=$("showCar");
-  const presets={hero:[.55,.23],front:[Math.PI/2,.13],side:[0,.07],rear:[-Math.PI/2,.13],overhead:[0,Math.PI/2]};
+  const presets={hero:[.61,.185],front:[Math.PI/2,.13],side:[0,.07],rear:[-Math.PI/2,.13],overhead:[0,Math.PI/2]};
   let [yaw,tilt]=presets.hero, index=0, mesh, drag, spinning=false, frame, last;
   function draw(time) {
     frame=null;
@@ -18,7 +18,12 @@
       last=time;
       schedule();
     }
-    drawShowCar(canvas,mesh,yaw,tilt,!!drag || spinning);
+    const overhead=Math.max(0,Math.min(1,(tilt-.38)*2));
+    const box=canvas.getBoundingClientRect();
+    const label=($("designation").getBoundingClientRect().bottom-box.top)/box.height;
+    const controls=(document.querySelector("#showroom .camera").getBoundingClientRect().top-box.top)/box.height;
+    drawShowCar(canvas,mesh,yaw,tilt,!!drag || spinning,{label,controls,overhead});
+    $("showroom").style.setProperty("--top-view",overhead);
   }
   function schedule() {frame??=requestAnimationFrame(draw);}
   function mark(angle) {
@@ -32,6 +37,24 @@
     if(canvas.clientWidth) schedule();
   }
   $("turntable").onclick=()=>spin(!spinning);
+  const wide=$("wideBay"),expand=$("expandBay");
+  function expandLabel(active) {
+    expand.setAttribute("aria-pressed",active);
+    expand.title=active?"Exit expanded view":"Expand garage";
+    expand.setAttribute("aria-label",expand.title);
+  }
+  expand.onclick=()=>{
+    if(wide.open) return wide.close();
+    wide.append($("showroom"));
+    expandLabel(true);
+    wide.showModal();
+    expand.focus();
+  };
+  wide.onclose=()=>{
+    wide.after($("showroom"));
+    expandLabel(false);
+    expand.focus({preventScroll:true});
+  };
   for(const btn of document.querySelectorAll("[data-angle]")) btn.onclick=()=>{
     spin(false);
     [yaw,tilt]=presets[btn.dataset.angle];
@@ -71,7 +94,7 @@
     $("designation").textContent=$("frameName").textContent=car.chassis;
     $("motor").textContent=car.engine;
     $("seasonRank").textContent="P"+beforeRank+" · "+beforePoints+" pts";
-    mesh=showModel(...liveries[id]);
+    mesh=showModel(...liveries[id],car.chassis);
     showLineup(id);
     schedule();
     saveLocal("garage",id);

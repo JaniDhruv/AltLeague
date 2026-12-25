@@ -1,5 +1,6 @@
 """Build the local, non-commercial 2025 Race Room from pinned evidence."""
 
+import base64
 import csv
 import hashlib
 import json
@@ -166,6 +167,7 @@ def render(data):
                "showcar.js", "passes.js", "garage.js"]
     styles = ["style.css", "fan.css", "studio.css", "drive.css", "garage.css"]
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))
+            .replace("/* pit-bay */", base64.b64encode((folder / "pit-bay.png").read_bytes()).decode("ascii"))
             .replace("/* js */", "\n".join(map(read, scripts)))
             .replace("/* evidence */", payload))
 
