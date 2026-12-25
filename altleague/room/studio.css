@@ -85,3 +85,15 @@
 .share {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 0;width:100%;background:linear-gradient(to right,var(--accent) var(--value),#ffffff16 var(--value)) bottom/100% 6px no-repeat}
 #constructor {max-width:53%}
 @media(max-width:540px){.duel td,.duel th,.duel td button {font-size:11px}.duel th,.duel td {padding-right:4px}}
+
+.arcade {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+#daily,#challenge {display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;padding:19px 22px;margin:0;border:1px solid #3b4447;border-radius:12px;background:linear-gradient(110deg,#1a2526,#171923);color:#c1c8d0}
+#daily span,#challenge span {font-size:19px;font-weight:700;color:white}
+#daily b,#challenge b {grid-area:1/2;color:var(--lime)}
+#daily:hover,#challenge:hover {border-color:var(--lime)}
+#clue {background:#0b1115;border-radius:12px;padding:18px;text-align:center}
+#clue svg {width:100%;height:145px;stroke:var(--lime);stroke-width:4;margin-top:14px}
+#answers {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+#answers .right {opacity:1;color:var(--lime);border-color:currentColor}
+#puzzles h2 {margin-top:10px}
+@media(max-width:680px){.arcade {grid-template-columns:1fr;gap:10px}#daily,#challenge {font-size:13px;padding:14px}}

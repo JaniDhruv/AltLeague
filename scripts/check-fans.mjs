@@ -116,6 +116,21 @@ try {
   assert.match(await content("#contributors"),/Lawson/);
   assert.match(await content("#contributors"),/Tsunoda/);
   await click("#home");
+  await click("#daily");
+  await fit("daily");
+  for (let i=0;i<3;i++) {
+    assert.equal(await el("#answers button").count(),4);
+    await el("#answers button").first().click();
+    assert.equal(await el("#answers button:disabled").count(),4);
+    assert.match(await content("#explain"),/2025/);
+    if(i<2) await click("#nextPuzzle");
+  }
+  const tally = await content("#tally");
+  assert.match(tally,/3 played/);
+  await page.reload();
+  await click("#daily");
+  assert.equal(await content("#tally"),tally);
+  await page.keyboard.press("Escape");
   assert.deepEqual(errors,[]);
   console.log("Fan acceptance checks passed.");
 } finally {

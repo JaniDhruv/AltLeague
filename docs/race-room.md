@@ -59,3 +59,7 @@ Choose Season globe, drag to rotate and tap a venue, or select one by name. Each
 ## Rivalries and teams
 
 Drivers → Rivalries compares all 30 sessions. Solid orange is driver A, dashed blue is B. The gap is signed A minus B. Save recap downloads a PNG with adapted F1DB results and attribution. Teams counts points under the constructor on each entry, including mid-season moves. Select a contributor to inspect their profile.
+
+## Daily grid
+
+Discover → Daily grid rotates at midnight UTC. The three puzzles use the circuit outline, official podium and full-season driver points. Finishing all three counts toward the daily streak. Scores are local to the browser and file origin when storage is available.

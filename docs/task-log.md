@@ -1,5 +1,9 @@
 # Task completion log
 
+## R11 — Daily arcade · Play circuit, podium and driver puzzles with local streaks.
+
+Red on missing #daily. Chrome exercised three distinct puzzles, answer locking, reload persistence and layout. Storage is browser-local. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.
+
 ## R10 — Rivalries, teams and season cards · Compare drivers across 30 sessions and save recaps.
 
 Red on missing #rivals. Verified all 30 sessions, 423 vs 421, local PNG download, McLaren 833 and Red Bull's three contributors at the proper events. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.

@@ -39,7 +39,10 @@
     </div>
     <div class="heading"><h2>Race stories</h2><button id="atlas" class="ghost">◎ &nbsp; Season globe</button></div>
     <div id="stories"></div>
-    <button id="challenge"><span>Predict the past</span> Five races. Three drivers. Who’s ahead five laps later?<b>Play ↗</b></button>
+    <div class="arcade">
+      <button id="challenge"><span>Predict the past</span> Five races. Three drivers. Who’s ahead five laps later?<b>Play ↗</b></button>
+      <button id="daily"><span>Daily grid</span> Guess the circuit, complete a podium and identify a mystery driver.<b>Play ↗</b></button>
+    </div>
     <div class="heading"><h2>Explore the season</h2>
       <select id="order" aria-label="Sort races">
         <option value="round">Calendar order</option><option value="leads">Most lead changes</option>
@@ -250,6 +253,16 @@
       <button class="primary" id="jumpScene">Replay this lap ↗</button>
     </div>
   </div>
+</dialog>
+<dialog id="puzzles" aria-labelledby="dailyTitle">
+  <form method="dialog"><button aria-label="Close daily grid">×</button></form>
+  <div id="dateKey" class="kicker"></div>
+  <h2 id="dailyTitle">Daily grid</h2>
+  <p id="tally"></p>
+  <div id="clue"></div>
+  <div id="answers"></div>
+  <p id="explain" aria-live="polite"></p>
+  <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>
 </dialog>
 <script type="application/json" id="archive">/* evidence */</script>
 <script>/* js */</script>
