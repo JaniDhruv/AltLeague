@@ -49,7 +49,32 @@
     <div id="calendar"></div>
   </section>
   <section id="multiverse" hidden>
-    <div class="heading"><h2>Multiverse</h2><div class="tabs" id="worldTabs"><button id="hunt">Heist</button></div></div>
+    <div class="heading"><h2>Multiverse</h2><div class="tabs" id="worldTabs"><button id="hunt">Heist</button><button id="tree">Timeline tree</button></div></div>
+    <section id="treePage" hidden>
+      <div class="panel mission">
+        <div class="kicker">2025 / SEASON SANDBOX</div>
+        <h1>Split <em>reality</em></h1>
+        <p>Select a starting point, then create a branch. Each change adds a new timeline and keeps the parent intact.</p>
+        <div id="branches"></div>
+        <div class="choices">
+          <label>Retirement<select id="change"></select></label>
+          <label>Assumed finish<select id="assumed"></select></label>
+          <button class="primary" id="fork">+ Fork season</button>
+        </div>
+        <small>One explicit finish per Grand Prix. All other classified entries keep their relative order.</small>
+        <div class="choices">
+          <label>GP scoring<select id="scheme"><option value="normal">2025 points</option><option value="double">Double finale</option><option value="all">20 to 1</option><option value="custom">Custom</option></select></label>
+          <label id="customPoints" hidden>Points from P1 onward<input id="points" type="text" value="10, 6, 4, 3, 2, 1" maxlength="100"></label>
+          <button class="ghost" id="applyRules">+ Fork scoring</button>
+        </div>
+        <small>Sprint results and points stay fixed. Custom scores are whole numbers in descending order. Unlisted places score zero.</small>
+        <p id="warning" role="alert"></p>
+      </div>
+      <div class="heading"><h2 id="treeName"></h2><div class="tabs"><button id="driverView">Drivers</button><button id="teamView">Teams</button></div></div>
+      <label id="weekend">Through <b id="through"></b><input type="range" id="cutoff" min="1" max="24" value="24"></label>
+      <p id="path" class="studioNote"></p>
+      <div id="parallel"></div>
+    </section>
     <section id="huntPage">
       <div class="panel mission">
         <div class="kicker"><i></i> 2025 / SINGLE RACE</div>

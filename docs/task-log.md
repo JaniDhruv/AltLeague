@@ -1,5 +1,9 @@
 # Task completion log
 
+## R8 — Timeline Tree and scoring sandbox · Save branches, combine independent edits and rescore the calendar.
+
+Red on missing #tree. Verified two cumulative edits, same-round rejection, McLaren 845, persisted sibling branches and custom scale validation. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.
+
 ## R7 — Championship Heist and Split Reality · Find every title flip and explain countback.
 
 Red on missing #heist. Chrome found all five endings, with duplicate protection, persisted progress and 8–7 countback on equal points. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-fans.mjs.

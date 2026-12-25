@@ -36,7 +36,7 @@ function titleReason(rows) {
   const [a,b] = rows;
   if (a.afterTied) return "Unresolved tie requiring an FIA decision.";
   if (a.afterPoints!==b.afterPoints) return driverName(a.id)+" wins by "+(a.afterPoints-b.afterPoints)+" pts.";
-  const p = a.afterPlaces.findIndex((v,i)=>i>0 && (v||0)!==(b.afterPlaces[i]||0));
+  const p = Array.from({length:21},(_,i)=>i).find(i=>i>0 && (a.afterPlaces[i]||0)!==(b.afterPlaces[i]||0));
   return driverName(a.id)+" wins on countback · "+(a.afterPlaces[p]||0)+" vs "+(b.afterPlaces[p]||0)+" GP "+(p===1?"wins":"P"+p+" finishes")+".";
 }
 function standings(rows,side,label,limit=rows.length) {

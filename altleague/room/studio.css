@@ -36,3 +36,13 @@
   #multiverse .heading {flex-wrap:wrap}
   .lead {padding-bottom:46vw}
 }
+
+#branches,#weekend {display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+#branches .ghost {font-size:13px;padding:10px}
+#branches button[aria-pressed=true] {color:var(--lime);border-color:currentColor}
+#warning {color:#ff988c}
+#parallel h3 {padding-block:12px}
+#path {margin-bottom:12px}
+#weekend input {background:#373e4c;height:5px;order:0;flex-basis:130px}
+#points {appearance:auto;flex:auto;margin:0}
+#treePage .heading {flex-wrap:wrap}

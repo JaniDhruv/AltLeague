@@ -47,3 +47,7 @@ A lap is a driver's completed lap number. This does not synchronize lapped cars 
 ## Championship Heist
 
 Discover opens the title challenge. Try any single explicit finish, see the top three in both timelines and inspect the affected points. The five solutions are derived from validated Core outcomes. The vault uses browser storage when available and otherwise lasts through the page session.
+
+## Timeline tree
+
+Multiverse → Timeline tree starts at history. Each fork inherits the selected branch. Choose a retirement and an assumed finish, or change the GP points scale. Selecting a parent creates siblings. The 20-to-1 scale awards P1 twenty points and P20 one. Double finale doubles Abu Dhabi GP points. All scales retain the six sprints, constructor assignments and Grand Prix countback. Use the round slider to inspect cumulative standings. Faster laps, incidents and future strategy are unchanged.
