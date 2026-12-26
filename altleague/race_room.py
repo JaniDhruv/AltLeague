@@ -165,10 +165,11 @@ def render(data):
                "branch.js", "quiz.js", "studio.js", "tree.js", "atlas.js", "rivals.js", "daily.js", "motion.js",
                "dash.js", "circuit.js", "trackside.js", "drive.js",
                "showcar.js", "passes.js", "garage.js", "grand-prix.js", "harbour.js",
-               "driver-hands.js", "preparation.js", "cockpit.js", "visor.js", "radio.js", "race-day.js", "recap.js",
+               "driver-hands.js", "preparation.js", "cockpit.js", "visor.js", "radio.js", "interview.js",
+               "press.js", "race-day.js", "recap.js",
                "engineer.js", "race-suit.js", "ceremony.js", "arrival.js", "briefing.js"]
     styles = ["style.css", "fan.css", "studio.css", "drive.css", "garage.css", "race-day.css", "recap.css",
-              "briefing.css"]
+              "briefing.css", "press.css"]
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))
             .replace("/* pit-bay */", base64.b64encode((folder / "pit-bay.png").read_bytes()).decode("ascii"))
             .replace("/* js */", "\n".join(map(read, scripts)))
@@ -176,6 +177,8 @@ def render(data):
                      base64.b64encode((folder / "rio-briefing.mp3").read_bytes()).decode("ascii"))
             .replace("/* rio-radio.mp3 */", "data:audio/mpeg;base64," +
                      base64.b64encode((folder / "rio-radio.mp3").read_bytes()).decode("ascii"))
+            .replace("/* kai-interview.mp3 */", "data:audio/mpeg;base64," +
+                     base64.b64encode((folder / "kai-interview.mp3").read_bytes()).decode("ascii"))
             .replace("/* evidence */", payload))
 
 

@@ -175,7 +175,7 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 - [x] **R40 — Engineer radio.** Trigger original calls from real game events.
 - [x] **R41 — Finish and team reactions.** Stage the podium or a quiet debrief according to the result.
 - [x] **R41.1 — Race suit fit.** Keep the podium and debrief suits continuous through bends and the trophy lift.
-- [ ] **R42 — Interview.** Ask about the actual drive and respond to the player's choice.
+- [x] **R42 — Interview.** Ask about the actual drive and respond to the player's choice.
 - [ ] **R43 — Rehearse and polish.** Verify both routes, accessibility, media and performance.
 
 ### Driving simulation backlog (deferred)

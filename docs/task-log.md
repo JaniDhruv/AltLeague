@@ -1,5 +1,13 @@
 # Task completion log
 
+## R42 — Post-race interview
+
+`node --test scripts/tests/interview.test.mjs` first failed because the interview module was missing, then the presenter test failed on the missing pose. `node scripts/check-finish.mjs --interview` failed on the missing interview control. Added five result branches, two responses per question, captioned speech, a presenter and a camera operator. The first screenshots showed a cropped camera and short jacket. Added failing checks for framing, jacket length and the microphone returning from the listening pose. All five interview tests now pass, covering all 64 grid and finish pairs.
+
+Rebuilt the 6,259,180-byte offline file with `python -m altleague.race_room`. Passed 60 Python tests with `python -m unittest` and 89 JavaScript tests with `node --test scripts/tests/*.test.mjs`. Chrome passed `node scripts/check-finish.mjs`, its `--interview` checks, `node scripts/check-radio.mjs` and `node scripts/check-gp.mjs --weekend`. Staged a pole win, P6 to P1, P7 to P2, P3 to P3 and losses of position. Checked all ten spoken follow-ups, sound toggling, reduced motion, replay, Escape, skip, renderer fallback and unchanged timing with one classification per race.
+
+Listened to the source and encoded speech and reviewed the 8.96-second P7-to-P2 export from `node scripts/check-finish.mjs --interview --preview`. The [interview notes](harbour-weekend.md#r42-interview) cover the synthetic voice and local export. Only the game MP3 ships. Player answers are text choices. Mouth motion follows speech level, with approximate lip shapes. Desktop Chrome emulated mobile viewports. Physical phones remain untested.
+
 ## R41.1 — Race suit fit on the podium and in the debrief
 
 `node --test scripts/tests/race-suit.test.mjs` failed because the new racewear module was missing. Implemented shaped fabric panels, fitted boots, collars and wraparound visors. Both sleeve transforms meet at the elbow and the renderer blends between them as the hands move. All three geometry checks passed. Reviewed the first renders and refined the hip fit, cuffs, cloth lighting and visor reflections.

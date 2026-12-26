@@ -21,6 +21,23 @@ const garageBriefing=(()=>{
     g.drawImage(car,624,179,1344,644);
     return plate;
   }
+  function mediaWall(){
+    const c=document.createElement("canvas");
+    c.width=1920;c.height=1080;
+    const g=c.getContext("2d"),glow=g.createLinearGradient(0,0,1600,660);
+    glow.addColorStop(0,"#225966");glow.addColorStop(.55,"#12223f");glow.addColorStop(1,"#080e20");
+    g.fillStyle=glow;g.fillRect(0,0,c.width,c.height);
+    for(let j=0;j<8;j++)for(let k=-1;k<8;k++){
+      const x=k*310+j%2*155,y=j*146+65;
+      g.fillStyle=(k+j)%2?"#81a9bd":"#4c788b";
+      g.font="italic 1000 32px Arial";
+      g.fillText((k+j)%2?"ALTLEAGUE":"HARBOUR",x,y);
+      g.fillRect(x,y+14,174,4);
+    }
+    g.shadowColor="#64ffff";g.shadowBlur=32;g.fillStyle="#b6fff7";
+    for(const x of [132,160,1160,1188])g.fillRect(x,0,9,1080);
+    return c;
+  }
   function screen(info){
     const surface=document.createElement("canvas");
     surface.width=768;surface.height=432;
@@ -179,7 +196,7 @@ const garageBriefing=(()=>{
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
       gl.generateMipmap(gl.TEXTURE_2D);
     }
-    const parts=engineer.model().map(({vertices,indices,matrix})=>{
+    const prepare=({vertices,indices,matrix})=>{
       const vao=gl.createVertexArray();
       gl.bindVertexArray(vao);
       for(const [target,data] of [[gl.ARRAY_BUFFER,new Float32Array(vertices)],
@@ -191,7 +208,8 @@ const garageBriefing=(()=>{
         gl.vertexAttribPointer(i,i===3?1:3,gl.FLOAT,false,40,i*12);
       }
       return {vao,matrix,count:indices.length};
-    });
+    };
+    let parts,pressParts,wall;
     const loc=name=>gl.getUniformLocation(actor,name);
     const joint=loc("joint"),camera=loc("camera"),gaze=loc("gaze"),blink=loc("blink");
     const mouth=loc("mouth"),framing=gl.getUniformLocation(stage,"framing");
@@ -208,15 +226,18 @@ const garageBriefing=(()=>{
         arrive??=arrival.renderer(gl,program);
         return arrive(p,w/h,info.colour);
       }
-      if(info.colour!==lastColour){
+      if(p.press){
+        pressParts??=engineer.model("presenter").map(prepare);
+        if(!wall){wall=gl.createTexture();upload(wall,mediaWall());}
+      }else if(info.colour!==lastColour){
         upload(tex,garage(info.colour));
         lastColour=info.colour;
       }
-      if(info!==lastSetup){
+      if(!p.press && info!==lastSetup){
         upload(display,screen(info));
         lastSetup=info;
       }
-      gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.bindTexture(gl.TEXTURE_2D,p.press?wall:tex);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(stage);
       gl.bindVertexArray(null);
@@ -226,11 +247,12 @@ const garageBriefing=(()=>{
       gl.drawArrays(gl.TRIANGLES,0,3);
       gl.useProgram(actor);
       gl.bindTexture(gl.TEXTURE_2D,display);
-      gl.uniform4fv(camera,engineer.framing(aspect,p));
+      if(p.press)Object.assign(p,interview.frame(aspect,p.push));
+      gl.uniform4fv(camera,p.press?p.camera:engineer.framing(aspect,p));
       gl.uniform2f(gaze,p.glance,p.gaze);
       gl.uniform1f(blink,p.blink);
       gl.uniform2f(mouth,p.open,p.round);
-      for(const part of parts){
+      for(const part of p.press?pressParts:(parts??=engineer.model().map(prepare))){
         gl.bindVertexArray(part.vao);
         gl.uniformMatrix4fv(joint,false,part.matrix(p));
         gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_INT,0);
@@ -428,5 +450,10 @@ const garageBriefing=(()=>{
     draw??=renderer(canvas);
     return trackShot(screen,{ceremony:shot,lift:0},shot.result.tyre);
   }
-  return {open,release,finish};
+  function press(screen,p){
+    draw??=renderer(canvas);
+    draw({...p,press:true},null,false,screen);
+    screen.getContext("2d").drawImage(canvas,0,0,screen.width,screen.height);
+  }
+  return {open,release,finish,press};
 })();

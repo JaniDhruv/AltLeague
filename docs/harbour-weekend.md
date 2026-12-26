@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R41 finish scenes available · Next task R42.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R42 post-race interviews available · Next task R43.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. Both routes offer an interview after the race. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -136,6 +136,16 @@ Run `node --test scripts/tests/ceremony.test.mjs` for pose and result checks. Re
 **R42 — Interview.** Add one original speaking presenter, a camera operator and a player response. Choose a question from the frozen grid and finish positions. Offer two or three short answers, each with a matching spoken follow-up. Keep choices local to this interview.
 
 **Done when** a P7-to-P2 recovery, a pole-to-win and a loss of positions receive different, factually correct questions. Avoid guessing the cause of a result. Every answer and skip route reaches replay or exit without changing the classification.
+
+#### R42 interview
+
+Choose **Interview** from the film or the timing board. Kai Mercer asks one of five questions. Winning takes priority, with different questions for pole and a win from further back. All other finishes compare grid and finishing positions. The two answer buttons let the player supply the interpretation. The grid, placing and points come from the frozen race result. No answer is saved.
+
+Kai and the camera operator are original WebGL characters built with the face and lighting tools used for Rio. The microphone moves toward the player at the end of the question. Reduced motion holds the shot still. Captions and answers work without WebGL or audio.
+
+Sound recorded 15 original lines using synthetic VoiceCaster voice `voice_vc_e73ffe29789c_df85f29a33a14d8ab46a09eb0709a79c`. FFmpeg 7.1 applied an 80 Hz high-pass filter, 9 dB of gain and a 0.87 peak limiter. The builder embeds the mono 32 kHz MP3 from `altleague/room/kai-interview.mp3`. Each line has a four-second slot. The mouth keys in `interview.js` follow the level of the dry recording at 25 samples per second. Web Audio decodes the track on demand and plays only the selected segment.
+
+Run `node --test scripts/tests/interview.test.mjs` and rebuild Race Room. Use `node scripts/check-finish.mjs --interview` to check the choices, playback, skips, fallback and classification in Chrome. With FFmpeg on PATH or `FFMPEG_PATH` set, append `--preview` to export the P7-to-P2 exchange to `data/normalized/harbour-interview.mp4` at 1152 × 648 and 25 fps. The preview uses a fixed response time. In the game players have unlimited time to choose.
 
 ### Milestone 4 · Full weekend review
 

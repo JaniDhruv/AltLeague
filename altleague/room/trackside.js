@@ -4,7 +4,7 @@
 function trackside(button=$("soundDash"),radioClip) {
   let ctx, motor, wind, crowd, scrub, rumble, harmonics, gate, enabled=false, cheer;
   let filter,latched=false;
-  let bed,recording,voice;
+  let bed,recording,voice,pressTape;
   function channel(level) {
     const gain=ctx.createGain();
     gain.gain.value=level;
@@ -53,7 +53,17 @@ function trackside(button=$("soundDash"),radioClip) {
     scrub=noise(buffer,1650,4.1);
     rumble=noise(buffer,125,1.8);
   }
-  function transmit(call){
+  function loadPress(clip){
+    if(!enabled || !ctx)return;
+    if(!pressTape){
+      try{
+        const bytes=Uint8Array.from(atob(clip.split(",")[1]),c=>c.charCodeAt(0));
+        pressTape=ctx.decodeAudioData(bytes.buffer).catch(()=>null);
+      }catch{return;}
+    }
+    return pressTape;
+  }
+  function transmit(call,tape=recording){
     if(voice){
       voice.onended=null;
       voice.stop();
@@ -61,18 +71,20 @@ function trackside(button=$("soundDash"),radioClip) {
       voice=null;
       bed.gain.setTargetAtTime(1,ctx.currentTime,.12);
     }
-    if(!call || !recording || !enabled || ctx.state!=="running")return;
+    if(!call || !tape || !enabled || ctx.state!=="running")return;
     const source=ctx.createBufferSource();
-    source.buffer=recording;
+    source.buffer=tape;
     source.connect(gate);
     source.onended=()=>{
       if(voice!==source)return;
       voice=null;
       bed.gain.setTargetAtTime(1,ctx.currentTime,.12);
     };
-    source.start(0,call.offset,call.duration);
+    const start=ctx.currentTime;
+    source.start(start,call.offset,call.duration);
     voice=source;
     bed.gain.setTargetAtTime(.28,ctx.currentTime,.035);
+    return ()=>ctx.currentTime-start;
   }
   function visor(seal){
     if(!enabled || latched)return;
@@ -132,5 +144,5 @@ function trackside(button=$("soundDash"),radioClip) {
       button.disabled=true;
     }
   }
-  return {update,toggle,visor,transmit};
+  return {update,toggle,visor,transmit,loadPress};
 }

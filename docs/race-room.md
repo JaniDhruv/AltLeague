@@ -145,6 +145,8 @@ P1 through P8 earn 25, 18, 15, 12, 10, 8, 6 and 4 points respectively for this f
 
 Choose **Timing board** or press Escape during the scene to see all eight finishers. **Replay finish** plays the picture again with the same result. It leaves the radio and cheer alone. If the 3D scene is unavailable, the board opens directly.
 
+Choose **Interview** from either screen to meet Kai Mercer. The question depends on where you started and finished. Pick one of two answers to hear Kai’s response. Use **Sound on** to hear the current line, or read along with sound off. **Replay interview** lets you try the other answer. **Skip interview**, **Timing board** and Escape return you to the results. Your answer stays in the interview and never affects points.
+
 After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. Add `--weekend` to enter through the garage. Run `node scripts/check-routes.mjs` to compare starts from the full briefing, skip and quick routes. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
 
 ## Paddock studio

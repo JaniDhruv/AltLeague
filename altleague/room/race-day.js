@@ -2,6 +2,8 @@
 (()=>{
   const gp=grandPrix,dialog=$("gp"),sound=trackside($("gpSound"),engineerRadio.clip);
   const nextCall=engineerRadio.create(),radio=$("gpRadio");
+  const press=pressRoom(sound,()=>timingBoard(!canReplay));
+  let canReplay=true;
   let radioOn=readLocal("harbour.radio",true),currentCall=null,radioTimer;
   radio.setAttribute("aria-pressed",radioOn);
   const briefing=$("briefing");
@@ -81,6 +83,8 @@
     phase=dialog.dataset.phase=next;
     $("gpResultCall").hidden=true;
     if(next!=="flag"){
+      press.close();
+      $("gpInterview").hidden=true;
       if(result)stopFilm();
       result=null;
       $("gpReplayFinish").hidden=true;
@@ -197,6 +201,9 @@
   }
   function timingBoard(fallback=false){
     stopFilm();
+    press.close();
+    $("gpResult").hidden=false;
+    canReplay=!fallback;
     $("gpReplayFinish").hidden=fallback;
     $("gpResult").scrollTop=0;
     $(fallback?"gpRestart":"gpReplayFinish").focus({preventScroll:true});
@@ -254,6 +261,14 @@
   }
   $("gpTiming").onclick=()=>timingBoard();
   $("gpReplayFinish").onclick=playFinish;
+  $("gpInterview").onclick=()=>{
+    if(phase!=="flag" || !result)return;
+    stopFilm();
+    clearTimeout(radioTimer);
+    sound.update("interview",audio());
+    $("gpResult").hidden=true;
+    press.open(result);
+  };
   function finish(){
     if(s.targets)return startingGrid(s.player.finish);
     result=ceremony.snapshot(gp.classify(s),s.cars.indexOf(s.player)+1,tyre);
@@ -262,6 +277,8 @@
     const key=["harbour",s.difficulty,s.assist,p.manual?"manual":"auto",tyre].join(".");
     const best=readLocal(key,null);
     showPhase("flag",position);
+    canReplay=true;
+    $("gpInterview").hidden=false;
     $("gpStatus").textContent=position===1?"Race winner · P1":position<=3?"Podium · P"+position:"Finished P"+position;
     const record=typeof best!=="number" || p.finish<best;
     if(record)saveLocal(key,p.finish);
@@ -462,7 +479,11 @@
   $("gpSkip").onclick=()=>{if(phase==="preparation")launch();};
   $("gpRace").onclick=()=>{if(phase==="qualified")launch();};
   $("gpResume").onclick=()=>{if(phase==="pause")launch();};
-  $("gpSound").onclick=()=>sound.toggle(phase,audio());
+  $("gpSound").onclick=async()=>{
+    const talking=press.active();
+    await sound.toggle(talking?"interview":phase,audio());
+    if(talking && press.active())press.replayLine();
+  };
   $("gpPause").onclick=pause;
   $("gpRestart").onclick=()=>{
     if(phase==="pause" && !s.targets)return startingGrid(s.player.qualifyingTime);
@@ -471,7 +492,8 @@
   };
   $("gpExit").onclick=$("gpQuit").onclick=()=>dialog.close();
   dialog.oncancel=e=>{
-    if(dialog.dataset.finish){e.preventDefault();timingBoard();}
+    if(press.active()){e.preventDefault();timingBoard(!canReplay);}
+    else if(dialog.dataset.finish){e.preventDefault();timingBoard();}
     else if(active() || phase==="preparation"){e.preventDefault();pause();}
   };
   dialog.onclose=()=>{
@@ -498,7 +520,8 @@
   document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
   new ResizeObserver(()=>{
     if(!dialog.open || !s || phase==="preparation")return;
-    if(dialog.dataset.finish)paintFinish();
+    if(press.active())press.resize();
+    else if(dialog.dataset.finish)paintFinish();
     else draw(s,phase==="grid");
   }).observe(dialog);
 })();

@@ -1,0 +1,45 @@
+#gp[data-press] #gpTools {display:flex}
+#gp[data-press] #gpRadio {display:none}
+#gpPress {position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#050b19e8 66%,#050b19);
+  display:flex;align-items:center;justify-content:flex-end;padding:5%}
+#gpPress[data-flat] {background:radial-gradient(ellipse at 20% 30%,#18445e,#070d1b 62%);justify-content:center}
+.pressLive {position:absolute;top:4%;left:4%;font:800 13px var(--mono);letter-spacing:.09em;text-shadow:0 2px 4px #000}
+.pressLive b {display:inline-block;background:#ec244f;padding:6px 8px;margin-right:7px;border-radius:3px;text-shadow:none}
+.pressDesk {width:min(45%,580px);max-height:100%;overflow:auto;padding:8px}
+#pressScore {color:var(--lime);font:800 clamp(12px,1.2vw,16px) var(--mono);white-space:pre}
+.pressSpeaker {margin:22px 0 12px;padding-left:12px;border-left:4px solid #73f8ed;
+  font:italic 1000 clamp(16px,1.5vw,23px) Arial}
+.pressSpeaker span {margin-left:8px;font:600 14px Arial;color:#b9cada}
+#pressQuote {font:italic 900 clamp(26px,2.55vw,42px)/1.07 Arial;letter-spacing:-.035em;margin:0 0 26px;text-wrap:balance}
+#pressAnswer {font:600 16px/1.4 Arial;color:#aff3ef;margin:12px 0}
+#pressAnswers {display:grid;gap:10px}
+#pressAnswers button {background:#162438;border:1px solid #455871;color:#fff;text-align:left;
+  font:700 clamp(15px,1.25vw,19px)/1.25 Arial;border-radius:9px;padding:16px}
+#pressAnswers button:before {content:"›";margin-right:12px;color:var(--lime)}
+#pressAnswers button:is(:hover,:focus-visible) {border-color:var(--lime);background:#253b38}
+.pressActions {display:flex;gap:10px;margin-top:18px}
+.pressActions button {flex:1;font-size:14px;padding:12px 8px}
+@media(max-aspect-ratio:1/1){
+  #gpPress {align-items:flex-end;padding:3% 4%;background:linear-gradient(transparent 32%,#060c1adc 56%,#060c1a 80%)}
+  .pressDesk {width:100%;max-height:75%;padding:6px}
+  #pressQuote {font-size:clamp(21px,5.6vw,32px);margin-bottom:16px}
+  .pressSpeaker {margin:13px 0 9px}
+  .pressLive {font-size:11px}
+}
+@media(max-height:610px){
+  #gpPress {padding:52px 2% 4px}
+  .pressDesk {width:50%;padding:6px}
+  .pressSpeaker {font-size:14px;margin:8px 0}
+  #pressQuote {font-size:clamp(17px,3.1vw,23px);margin-bottom:10px}
+  #pressAnswers {gap:6px}
+  #pressAnswers button,.pressActions button {padding:10px;font-size:13px}
+  .pressActions {margin-top:8px}
+  #pressAnswer {margin:5px 0;font-size:14px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:610px){
+  .pressDesk {width:100%}
+}
+@media(max-width:540px){
+  #gp[data-finish] #gpResult .actions {display:grid;grid-template-columns:repeat(2,1fr);width:92%;left:4%;gap:5px}
+  #gp[data-finish] #gpPodium {bottom:calc(4% + 100px)}
+}

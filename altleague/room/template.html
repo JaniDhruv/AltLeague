@@ -482,12 +482,29 @@
     <section id="gpPodium" aria-label="Harbour Circuit podium" hidden></section>
     <div id="gpSummary"></div>
     <div class="actions">
-      <button id="gpTiming" class="primary" hidden>Timing board →</button>
+      <button id="gpInterview" class="primary" hidden>Interview →</button>
+      <button id="gpTiming" class="ghost" hidden>Timing board</button>
       <button id="gpReplayFinish" class="ghost" hidden>Replay finish ↻</button>
       <button id="gpResume" class="primary">Resume</button>
       <button id="gpRace" class="primary" hidden>Start race ▶</button>
       <button id="gpRestart" class="ghost">Retry qualifying</button>
       <button id="gpQuit" class="ghost">Exit</button>
+    </div>
+  </section>
+  <section id="gpPress" hidden aria-label="Post-race interview">
+    <div class="pressLive"><b>ON AIR</b> HARBOUR TV</div>
+    <div class="pressDesk">
+      <div id="pressScore"></div>
+      <div class="pressSpeaker">KAI MERCER <span>Trackside</span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="pressAnswer" hidden></p>
+        <h2 id="pressQuote"></h2>
+      </div>
+      <div id="pressAnswers" role="group" aria-label="Your answer"></div>
+      <div class="pressActions">
+        <button id="pressReplay" class="ghost">Replay interview</button>
+        <button id="pressSkip" class="ghost">Skip interview</button>
+      </div>
     </div>
   </section>
 </dialog>

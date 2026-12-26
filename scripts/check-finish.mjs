@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 import {chromium} from "playwright-core";
 import {spawnSync} from "node:child_process";
+import {checkInterview} from "./lib/check-interview.mjs";
 
 const browser=await chromium.launch(process.env.CHROME_PATH?
   {executablePath:process.env.CHROME_PATH}:{channel:"chrome"});
@@ -16,6 +17,7 @@ try {
   const click=id=>el(id).click();
   const phase=name=>page.locator('#gp[data-phase="'+name+'"]').waitFor();
   const exporting=process.argv.includes("--export");
+  const interviews=process.argv.includes("--interview");
   const frames=[];
   // check-gp drives an entire race. Here place each car just before or
   // after the line so we can inspect several specific outcomes quickly.
@@ -66,11 +68,28 @@ try {
   });
   await click("enterGP");
   await click("gpSound");
-  for(const position of (exporting?[1,4]:[1,2,3,4,8,1])){
+  if(interviews)await page.evaluate(()=>{
+    const grid=grandPrix.grid;
+    grandPrix.grid=(...args)=>{
+      const s=grid(...args);
+      s.cars.splice(s.cars.indexOf(s.player),1);
+      s.cars.splice(window.startSlot-1,0,s.player);
+      return s;
+    };
+    window.voices=[];
+    const start=AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.buffer?.duration>59)voices.push(args[1]);
+      return start.apply(this,args);
+    };
+  });
+  for(const position of (exporting?[1,4]:interviews?[1,2,3,1,4,8]:[1,2,3,4,8,1])){
     const before=await page.evaluate(()=>classifications);
     const reduce=position===3;
     await page.emulateMedia({reducedMotion:reduce?"reduce":"no-preference"});
     await page.evaluate(rank=>{window.finishRank=rank;cheers.length=0;},position);
+    const slot=({1:before?6:1,2:7,3:3,4:2,8:1})[position];
+    if(interviews)await page.evaluate(slot=>window.startSlot=slot,slot);
     await page.setViewportSize({width:1280,height:800});
     await click("gpStart");
     await phase("qualified");
@@ -83,6 +102,11 @@ try {
     assert.equal(await page.evaluate(()=>classifications),before+1);
     assert.equal(await el("gpResultCall").getAttribute("data-call"),
       position===1?"win":position<=3?"podium":"finish");
+    if(interviews){
+      await checkInterview(page,position,before,slot);
+      if(position!==8)await click("gpRestart");
+      continue;
+    }
     const count=await page.locator("#gpPodium .step").count();
     assert.equal(count,position<=3?3:0);
     assert.equal(await el("gpPodium").isVisible(),position<=3);

@@ -86,7 +86,8 @@ const engineer=(()=>{
     const axis=sub(b,a),x=unit(cross(axis,[0,0,1])),z=unit(cross(x,axis));
     return [...x,0,...axis,0,...z,0,...a,1];
   }
-  function model(){
+  function model(role="engineer"){
+    const host=role==="presenter";
     const groups=[];
     let group;
     function joint(name,matrix){
@@ -144,8 +145,9 @@ const engineer=(()=>{
       });
     }
     // Materials: cloth, skin, hard gloss, emissive, cornea, hair.
-    const skin="#b86c4f",shadow="#844234",hair="#241820",black="#101622",navy="#202e40",
-      lime="#bcff38",steel="#87909e",white="#f4f7f6";
+    const skin=host?"#d48f6d":"#b86c4f",shadow=host?"#a75b49":"#844234",
+      hair=host?"#38221c":"#241820",black="#101622",navy=host?"#134751":"#202e40",
+      lime=host?"#73f8ed":"#bcff38",steel="#87909e",white="#f4f7f6";
     const torso=p=>compose(at(0,p.breath,0),ry(p.yaw*.28));
     const head=p=>compose(torso(p),at(0,-.81,0),ry(p.yaw),rz(p.roll),rx(p.pitch),at(0,.81,0));
     joint("jacket",torso);
@@ -171,7 +173,8 @@ const engineer=(()=>{
     joint("head",head);
     // Continuous face surface, with recessed sockets, cheekbones and nasal bridge.
     const gauss=(x,y,w,h)=>exp(-((x/w)**2+(y/h)**2));
-    const width=y=>.886*Math.max(.0001,1-((y-.06)/1.25)**2)**.406*(1-.087*clamp(-y*1.4));
+    const width=y=>(host?.934:.886)*Math.max(.0001,1-((y-.06)/1.25)**2)**.406*
+      (1-(host?.046:.087)*clamp(-y*1.4));
     function front(x,y){
       const a=Math.abs(x);
       return .82*sqrt(Math.max(.0001,1-(x/width(y))**2))*(1-.31*y*y)
@@ -182,7 +185,7 @@ const engineer=(()=>{
     }
     const skinRGB=rgb(skin),beardRGB=rgb("#55312c");
     patch((x,y,z)=>{
-      const a=Math.abs(x),t=clamp((-y-.68+.68*a**2)*18)*.85;
+      const a=Math.abs(x),t=clamp((-y-.68+.68*a**2)*18)*(host?.47:.85);
       const shade=1-.17*gauss(a-.34,y,.31,.15)-.09*gauss(a,y+.39,.23,.06);
       return skinRGB.map((v,i)=>(v+(beardRGB[i]-v)*t)*shade);
     },1,112,94,(u,v)=>{
@@ -208,38 +211,54 @@ const engineer=(()=>{
       const s=2*u-1,x=s*.314,y=-.607+.041*s*s+(v-.5)*.017;
       return [x,y,front(x,y)+.018+.047*(1-s*s)];
     });
-    for(const side of [-1,1]){
-      tube("#452527",t=>{
-        const x=side*(.016+.321*t),y=-.495-.084*t*t;
-        return [x,y,front(x,y)+.012];
-      },u=>.019+.027*sin(PI*u),5);
+    if(host){
+      oval(hair,0,.815,-.134,.967,.598,.92,5);
+      for(const s of [-1,1]){
+        oval(hair,s*.835,.362,-.094,.136,.456,.472,5);
+        oval(black,s*.932,-.12,.112,.068,.127,.085,2);
+        tube(steel,t=>[s*(.968-.29*t),-.125-t*1.36,.092-.33*sin(PI*t)],.018);
+      }
+      for(let j=0;j<15;j++){
+        const x=j/7-1;
+        tube(j%3?hair:"#513128",t=>[x*(.8-.14*t)+.26*sin(PI*t),
+          .69-.25*x*x+(.68-.12*x)*sin(t*1.93),.734-.32*x*x-.87*t*t],
+          t=>.02+.147*sin(PI*t)**.55,5,24);
+      }
+    }else headset();
+    function headset(){
+      for(const side of [-1,1]){
+        tube("#452527",t=>{
+          const x=side*(.016+.321*t),y=-.495-.084*t*t;
+          return [x,y,front(x,y)+.012];
+        },u=>.019+.027*sin(PI*u),5);
+      }
+      // Sculpted curls and the swept forelock sit above the headset band.
+      oval(hair,0,.719,-.064,.93,.702,.89,5);
+      for(let j=0;j<13;j++){
+        const x=(j-6)/6;
+        const curl=t=>[x*.786+.25*sin(PI*t)*(1-x*x)-.11*cos(t*PI),
+          .61+.62*sin(1.96*t)-.26*x*x+.092*x,.77-.54*t*t-.31*x*x+.055*sin(j*2)];
+        tube(j%2?"#281b22":"#30202a",curl,t=>.024+.183*sin(PI*t)**.58,5,22);
+      }
+      for(const side of [-1,1]){
+        oval(hair,side*.787,.372,.167,.115,.424,.273,5,side*.19);
+        for(let j=0;j<3;j++)oval(hair,side*(.746-j*.05),.532+.066*j,.42+.062*j,.127,.23,.133,5,-.42);
+      }
+      tube("#111726",t=>[1.042*cos(PI*t),.063+1.405*sin(PI*t),-.15],.097,2,36);
+      tube(steel,t=>[1.091*cos(PI*t),.06+1.466*sin(PI*t),-.129],.031,2,36);
+      for(const side of [-1,1]){
+        oval("#090c13",side*.898,-.046,.015,.225,.443,.359);
+        oval(navy,side*1.006,-.033,.025,.206,.425,.349,2);
+        oval(lime,side*1.059,-.022,.022,.184,.371,.321,2);
+        oval(black,side*1.088,-.02,.025,.177,.335,.3,2);
+        line(steel,[side*1.12,.49,.004],[side*1.188,.06,.213],.045,2);
+        oval("#343c51",side*1.16,.028,.227,.085,.099,.067,2);
+        oval(lime,side*1.075,-.192,.313,.044,.022,.029,3);
+      }
+      tube("#171622",t=>[-1.055+.706*t,-.181-.549*t-.09*sin(PI*t),.294+ .846*t],.03,2);
+      oval(black,-.347,-.724,1.14,.151,.072,.076,0,-.27);
+      oval("#8affeb",-.41,-.7,1.208,.026,.012,.013,3);
     }
-    // Sculpted curls and the swept forelock sit above the headset band.
-    oval(hair,0,.719,-.064,.93,.702,.89,5);
-    for(let j=0;j<13;j++){
-      const x=(j-6)/6;
-      const curl=t=>[x*.786+.25*sin(PI*t)*(1-x*x)-.11*cos(t*PI),
-        .61+.62*sin(1.96*t)-.26*x*x+.092*x,.77-.54*t*t-.31*x*x+.055*sin(j*2)];
-      tube(j%2?"#281b22":"#30202a",curl,t=>.024+.183*sin(PI*t)**.58,5,22);
-    }
-    for(const side of [-1,1]){
-      oval(hair,side*.787,.372,.167,.115,.424,.273,5,side*.19);
-      for(let j=0;j<3;j++)oval(hair,side*(.746-j*.05),.532+.066*j,.42+.062*j,.127,.23,.133,5,-.42);
-    }
-    tube("#111726",t=>[1.042*cos(PI*t),.063+1.405*sin(PI*t),-.15],.097,2,36);
-    tube(steel,t=>[1.091*cos(PI*t),.06+1.466*sin(PI*t),-.129],.031,2,36);
-    for(const side of [-1,1]){
-      oval("#090c13",side*.898,-.046,.015,.225,.443,.359);
-      oval(navy,side*1.006,-.033,.025,.206,.425,.349,2);
-      oval(lime,side*1.059,-.022,.022,.184,.371,.321,2);
-      oval(black,side*1.088,-.02,.025,.177,.335,.3,2);
-      line(steel,[side*1.12,.49,.004],[side*1.188,.06,.213],.045,2);
-      oval("#343c51",side*1.16,.028,.227,.085,.099,.067,2);
-      oval(lime,side*1.075,-.192,.313,.044,.022,.029,3);
-    }
-    tube("#171622",t=>[-1.055+.706*t,-.181-.549*t-.09*sin(PI*t),.294+ .846*t],.03,2);
-    oval(black,-.347,-.724,1.14,.151,.072,.076,0,-.27);
-    oval("#8affeb",-.41,-.7,1.208,.026,.012,.013,3);
     joint("brows",p=>compose(head(p),at(0,p.brow,.016)));
     for(const side of [-1,1]){
       tube(hair,t=>{
@@ -259,6 +278,80 @@ const engineer=(()=>{
       tube("#834034",u=>lid(u,0),.009,6);
     }
 
+    if(host){
+      pressCrew();
+      return groups;
+    }
+    function pressCrew(){
+      // The microphone and fingers share a wrist transform. Reach out to
+      // the driver when the question ends, then pull back for the reply.
+      const wrist=p=>[-.68+.64*p.offer,-2.91+.39*p.offer+p.breath,1.94+1.65*p.offer];
+      const elbow=[-2,-4.09,.72];
+      joint("sleeves",torso);
+      for(const s of [-1,1]){
+        oval(navy,s*1.77,-2.48,-.04,.568,.69,.778);
+        line(navy,[s*1.78,-2.34,0],s>0?[2.29,-5.38,.22]:elbow,.532);
+      }
+      oval(navy,...elbow,.545,.542,.548);
+      joint("forearm",p=>bone(elbow,wrist(p)));
+      loft(navy,[[0,.53,.53,0],[.34,.493,.467,0],[.81,.371,.37,0],[.93,.389,.371,0],[1,.29,.29,0]]);
+      loft(lime,[[.84,.384,.38,0],[.87,.386,.38,0]]);
+      joint("microphone",p=>compose(at(...wrist(p)),rz(-.23+.2*p.offer),rx(.87*p.offer)));
+      line(black,[0,-.74,0],[0,1.16,0],.134,2);
+      oval("#131827",0,1.36,0,.374,.442,.374);
+      box(black,0,.84,0,.68,.463,.66);
+      box(lime,0,.84,.334,.64,.401,.009,3);
+      for(let i=0;i<3;i++)line(black,[-.21+i*.154,.71,.345],[-.103+i*.154,.97,.345],.052);
+      oval(skin,-.132,-.027,-.04,.273,.388,.252,1);
+      for(let j=0;j<4;j++)oval(skin,-.022,.229-j*.15,.151,.246-j*.013,.091,.106,1,-.107);
+      oval(skin,.133,.174,-.075,.11,.234,.125,1,-.49);
+
+      // Camera two sits behind the reporter, pointing at the player.
+      joint("operator",p=>{
+        const s=p.operatorScale??1;
+        return compose(at(p.operatorX??-3.51,.15+p.breath,-2.4-1.85*s),ry(.139),rz(.019*sin(p.t*2)),
+          [s,0,0,0,0,s,0,0,0,0,s,0,0,0,0,1]);
+      });
+      const coat="#283046",bronze="#965741";
+      loft(coat,[[-13,1.55,.89,-.69],[-4,1.59,.91,-.69],[-2.39,1.69,.94,-.69],
+        [-1.96,1.53,.81,-.64],[-1.46,.83,.68,-.64],[-1.2,.58,.52,-.64]]);
+      line(black,[-.28,-1.24,-.63],[-.28,-1.91,-.63],.744);
+      for(const s of [-1,1]){
+        line(black,[s*.46,-1.73,.13],[s*.153,-3.94,.34],.067);
+        line(steel,[s*.55,-1.77,.125],[s*1.41,-2.16,-.021],.033);
+      }
+      box(black,0,-4.37,.37,.83,1.06,.085);
+      box(lime,0,-4.07,.416,.73,.181,.022);
+      box(white,0,-4.43,.416,.55,.084,.022);
+      for(let i=0;i<3;i++)box(white,.91+i*.122,-2.61,.125,.079,.288,.094);
+      oval(bronze,-.54,-.36,-.72,.84,1.18,.93,1);
+      oval(black,-.59,.47,-.82,.954,.71,.985);
+      oval(black,-.6,.275,-.09,1.017,.097,.87);
+      oval(black,-1.38,-.365,-.516,.225,.539,.468);
+      oval(steel,-1.47,-.361,-.4,.152,.345,.431,2);
+      oval(white,-1.035,-.146,.065,.117,.068,.028);
+      oval(black,-1.008,-.146,.088,.056,.064,.021);
+      oval(black,-1.06,.033,.082,.166,.045,.034,5,.128);
+      oval(coat,-1.55,-2.86,-.36,.635,1.04,.66);
+      line(coat,[-1.56,-3.2,-.17],[-.99,-1.04,.89],.427);
+      oval(coat,1.37,-2.714,-.48,.514,1.02,.619);
+      line(coat,[1.42,-3.42,-.36],[.65,-1.439,.819],.399);
+      oval(bronze,.562,-1.33,.965,.34,.225,.46,1);
+      oval(bronze,-.906,-.976,.857,.318,.367,.41,1);
+      box(black,0,-.634,.475,1.82,1.31,1.5);
+      box(coat,0,.133,.362,1.24,.29,.85);
+      box("#ff3f52",-.394,.167,.796,.238,.095,.022,3);
+      box(steel,.952,-.64,.563,.11,.82,.69,2);
+      for(let j=0;j<4;j++)box(steel,.755,-.33-j*.115,1.239,.148,.036,.028);
+      box(black,0,.389,.353,.86,.2,.379);
+      box(white,.335,.14,.807,.407,.073,.032);
+      for(const [z,r,c] of [[1.34,.63,coat],[1.45,.577,black],[1.52,.51,steel],
+        [1.61,.471,black],[1.72,.425,"#143347"],[1.81,.314,"#091728"]]){
+        oval(c,0,-.596,z,r,r,.115,2);
+      }
+      oval("#64c3df",-.116,-.48,1.923,.086,.054,.013,3);
+      for(let j=0;j<4;j++)oval(bronze,-.846,-.67-j*.126,1.156,.213,.082,.096,1);
+    }
     // The tablet hand stays attached to the bezel. The free hand follows
     // the headset, opens towards pit exit, then settles by the driver's side.
     const tablet=p=>compose(torso(p),at(-.58,p.tablet,1.83),rz(-.083),rx(-.27),ry(-.14));
