@@ -179,15 +179,20 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 - [x] **R42 — Interview.** Ask about the actual drive and respond to the player's choice.
 - [x] **R43 — Rehearse and polish.** Verify both routes, accessibility, media and performance. See the [weekend review](harbour-weekend.md#r43-weekend-review).
 
-### Driving simulation backlog (deferred)
+### Harbour driving upgrade
 
-Revisit these after the fan experience. They are outside the active work queue.
+Follow the [driving plan and acceptance checks](harbour-racing.md) one task at a time. R45–R48 form the first playable checkpoint. Keep penalties and official sporting rules deferred.
 
-- [ ] **Practice** — add a practice session before R28 qualifying.
-- [ ] **Pit wall** — extend R40 radio with strategy calls and tyre changes.
-- [ ] **Race control** — safety cars, flags and penalties.
-- [ ] **Dynamic conditions** — rain, track temperature and evolving grip.
-- [ ] **Full 3D simulation** — detailed circuits, vehicle physics and environmental lighting.
+- [x] **R44 — Plan.** Define the two routes, visual language and simulation stages.
+- [ ] **R45 — Race weekend and Direct GP.** Offer qualifying or a random starting slot in Direct GP. Confirm the grid before launch.
+- [ ] **R46 — Free practice.** Add an optional repeatable session before weekend qualifying.
+- [ ] **R47 — Live sector timing.** Track splits, field and personal bests, colour cues and lap summaries.
+- [ ] **R48 — Signals and track status.** Show start lights, incident cautions, green and chequered flags.
+- [ ] **R49 — Pit wall.** Add strategy calls, pit entry, tyre changes and safe rejoining.
+- [ ] **R50 — Dynamic conditions.** Simulate rain, track temperature and evolving grip.
+- [ ] **R51 — Race control.** Add safety car, suspension and restart states.
+- [ ] **R52 — Full 3D driving.** Prototype the circuit, vehicle dynamics and lighting before expanding.
+- [ ] **R53 — Weekend rehearsal.** Verify full sessions, accessibility, offline support and performance.
 
 ### Additional work requiring separate evidence or infrastructure
 
@@ -241,4 +246,4 @@ Accounts, payments, 3D race reconstruction and other sports remain outside this 
 
 ## Next work queue
 
-Start with the first unchecked task in [Cinematic race weekend](#cinematic-race-weekend). After R43, resume Stage G. Report completed task IDs, evidence paths, checks run and remaining blockers.
+Start with the first unchecked task in [Harbour driving upgrade](#harbour-driving-upgrade). Review the first playable checkpoint after R48. Resume Stage G after the fan experience. Report completed task IDs, evidence paths, checks run and remaining blockers.

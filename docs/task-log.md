@@ -1,5 +1,9 @@
 # Task completion log
 
+## R44 — Harbour driving plan
+
+Mapped both entry routes against the existing garage, qualifying, race and finish flow. The [driving plan](harbour-racing.md) covers all five former backlog items, the timing colours and flags, and the decision to keep penalties deferred. Cross-checked the R44–R53 sequence against the roadmap. Documentation only.
+
 ## R43 — Weekend rehearsal and polish
 
 `node scripts/check-harbour.mjs` failed on a fixed chase-view label. Updated the race canvas description for cockpit, overhead, preparation, podium, garage, timing and interview. The first rehearsal then passed but measured a 50 ms median desktop cockpit frame interval. `node scripts/check-visor.mjs` failed with 3,060 fills on the straight. Grouped distant road sections and checked for missing boards and cars. The rerun passed at 1,039 fills. Repeated the full rehearsal across six route and viewport combinations, including five desktop restarts, with no character renderer draws during driving. The [weekend review](harbour-weekend.md#r43-weekend-review) records hardware, sample sizes, startup, memory, frame times and limitations.
