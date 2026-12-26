@@ -52,6 +52,29 @@ try{
   });
   assert.equal(await grid.count(),8);
   assert.equal(await grid.locator("time").count(),8);
+  await click("gpRace");
+  await advance(34);
+  const tower=page.locator("#gpOrder .tvRow");
+  assert.equal(await tower.count(),8);
+  await page.evaluate(()=>{
+    testGP.cars.forEach((c,i)=>{c.distance=300-24*i;c.speed=30;});
+    testGP.elapsed=10;
+    drive(1);
+  });
+  assert.match(await tower.nth(1).innerText(),/\+\d+\.\d/);
+  assert.equal(await page.locator("#gpOrder .you").count(),1);
+  for(const [width,height] of [[320,640],[390,844],[844,390],[1366,768]]){
+    await page.setViewportSize({width,height});
+    await shot("tower-"+width);
+    assert(await tower.last().isVisible());
+    assert(await el("gpBoard").evaluate(board=>{
+      const a=board.getBoundingClientRect();
+      return ["gpClock","gpDash","gpCoach","gpCall","gpTools","gpPad"].every(id=>{
+        const b=document.getElementById(id).getBoundingClientRect();
+        return !b.width || a.right<=b.left || a.left>=b.right || a.bottom<=b.top || a.top>=b.bottom;
+      });
+    }),"tower overlap at "+width);
+  }
   assert.deepEqual(errors,[]);
   console.log("Broadcast checks passed");
 }finally{await browser.close();}

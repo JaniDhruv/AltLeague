@@ -120,6 +120,32 @@ body:has(#gp[open]) {overflow:hidden}
 }
 #gpOrder div {border-left:3px solid var(--paint);margin:6px 0;padding-left:8px}
 #gpOrder span {float:right;color:#b8c5dd}
+#gpOrder[data-list=tower] {display:block}
+#gpOrder small {display:block;font-size:10px;letter-spacing:.07em;margin:7px 0 4px;color:#bdcae2}
+#gpOrder .tvRow {display:grid;grid-template-columns:1.7em 1fr auto;align-items:center;
+  margin:2px 0;padding:2px 5px;background:#182136;line-height:1.25}
+.tvRow i {color:var(--paint);font:italic 900 1em Arial}
+#gpOrder .tvRow.you {background:#c1ff43;color:#0b1507}
+#gpOrder .you :is(i,span) {color:inherit}
+@media(max-width:810px),(max-height:670px){
+  #gpOrder .tvRow {font-size:11px;margin:1px 0;padding:0 3px;line-height:13px}
+  #gpOrder small {font-size:9px;letter-spacing:0;margin:4px 0}
+}
+@media(max-height:570px){
+  #gpBoard:has(.tvRow) {padding:4px 7px}
+  #gpBoard:has(.tvRow) #gpPlace {font-size:16px}
+  #gpBoard:has(.tvRow) #gpLap {margin:2px 0}
+  #gpOrder .tvRow {font-size:10px;line-height:11px;height:11px}
+  #gpOrder .tvRow i {line-height:11px}
+  #gp #gpHud:has(.tvRow) #gpDash {bottom:calc(4% + 60px);padding:4px 7px;line-height:1.2}
+  #gpHud:has(.tvRow) #gpDash div {margin:2px 0}
+  #gpBoard:has(.tvRow) #gpSectors .sectorRow {margin:0}
+}
+@media(max-width:810px) and (min-height:571px){
+  #gpBoard:has(.tvRow) {padding:6px}
+  #gp #gpHud:has(.tvRow) #gpClock {top:calc(3% + 265px)}
+  #gp #gpHud:has(.tvRow) #gpCoach {top:calc(3% + 298px)}
+}
 .sectorRow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:7px 0}
 .sectorCell {border-top:4px solid currentColor;border-radius:2px;background:#080e19;
   padding:5px 1px;text-align:center;font:700 12px var(--mono);white-space:nowrap;color:#ebf1ff}

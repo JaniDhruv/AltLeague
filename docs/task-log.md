@@ -1,5 +1,9 @@
 # Task completion log
 
+## R48.2 — show all eight drivers and estimated race gaps
+
+`node --test scripts/tests/race-tv.test.mjs` failed on the missing observer. Implemented interpolation from the leading car's passage along the unwrapped course. `node scripts/check-race-tv.mjs` caught clock and dashboard overlaps at 390 and 844 px. The unit test and four viewport checks passed on the rebuilt room after compacting the tower. Gaps stay blank before a car reaches the line.
+
 ## R48.1 — reveal the starting lineup row by row
 
 `node scripts/check-race-tv.mjs` failed with zero lineup rows. Rebuilt the offline room and passed the check for random and earned grids, eight starting positions, driver colours, compound badges, lap times and reduced motion. Reviewed the grid capture. The five replayability items are deferred in the roadmap.

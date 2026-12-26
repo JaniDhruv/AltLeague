@@ -17,6 +17,7 @@
   let prepared=false;
   let lastPractice,bestPractice;
   let practiceSplits,practiceBests,qualifyingSplits;
+  let broadcast;
   const needsPrep=()=>dialog.dataset.route==="weekend" && !prepared;
   const gamepad=()=>Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
   const pressed=button=>button.pressed || button.value>.05;
@@ -176,6 +177,7 @@
   function startingGrid(lapTime,drawnSlot){
     if(s.targets)qualifyingSplits=s.player.splits;
     s=gp.grid(tyre,dialog.dataset.view,lapTime,{...settings(),drawnSlot});
+    broadcast=raceTV.create(s);
     s.player.manual=paddles;
     lights=3;carry=0;
     const slot=s.cars.indexOf(s.player)+1;
@@ -361,16 +363,22 @@
     if(phase==="drive" && !s.finished)syncRadio(position+1);
     $("gpPlace").textContent="P"+(position+1)+" / 8";
     $("gpLap").textContent="LAP "+Math.min(p.times.length+1,gp.laps)+" / "+gp.laps;
-    const start=Math.min(5,Math.max(0,position-1));
-    const order=field.slice(start,start+3).map((c,i)=>{
-      const gap=Math.round(c.distance-p.distance);
-      const text=c===p?"":c.finish!==null?"Flag":(gap>0?"+":"")+gap+" m";
-      return '<div style="--paint:'+c.color+'">'+(i+1+start)+" "+c.name+"<span>"+text+"</span></div>";
-    }).join("");
-    if($("gpOrder").dataset.list!==order){
-      $("gpOrder").innerHTML=order;
-      $("gpOrder").dataset.list=order;
+    const tower=$("gpOrder"),gaps=broadcast.gaps(field);
+    if(tower.dataset.list!=="tower"){
+      tower.dataset.list="tower";
+      tower.innerHTML='<small>GAP TO LEADER · EST.</small>'+field.map((_,i)=>
+        `<div class="tvRow"><i>${i+1}</i><b></b><span></span></div>`).join("");
     }
+    field.forEach((c,i)=>{
+      const row=tower.children[i+1],name=row.children[1],gap=row.lastChild;
+      if(name.textContent!==c.name){
+        name.textContent=c.name;
+        row.style.setProperty("--paint",c.color);
+        row.classList.toggle("you",c===p);
+      }
+      const text=i===0?(c.finish===null?"LEADER":"FLAG"):gaps[i]===null?"—":"+"+gaps[i].toFixed(2);
+      if(gap.textContent!==text)gap.textContent=text;
+    });
   }
   function trackStatus(){
     const flag=$("gpFlag"),sectors=gp.cautions(s);
