@@ -155,6 +155,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R30 — Difficulty and assists.** Choose Easy, Medium or Hard before qualifying. Let players adjust steering, gearbox and camera separately and compare times by setup.
 
+- [x] **R31 — Race classification.** Project unfinished rivals to the line and show total time, gaps and points for all eight cars.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.

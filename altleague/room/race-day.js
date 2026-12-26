@@ -101,26 +101,41 @@
     $("gpRace").focus({preventScroll:true});
     $("gpResult").scrollTop=0;
   }
+  const duration=seconds=>clock(Math.round(seconds*1000));
+  function timingSheet(rows){
+    const winner=rows[0].finish;
+    const list=rows.map((c,i)=>{
+      const gap=i?"+"+(c.finish-winner).toFixed(3):duration(winner);
+      return `<li class="${c.player?"you":""}" style="--paint:${c.color}">
+        <span>${i+1}</span><strong>${c.name}${c.estimated?'<em class="estimated">Est.</em>':""}</strong>
+        <time title="${duration(c.finish)}">${gap}</time><span class="score">${c.points}</span>
+      </li>`;
+    }).join("");
+    return `<section id="gpClassification" aria-label="Race classification">
+      <header><span>Pos</span><span>Driver</span><span>Time / gap</span><span>Pts</span></header>
+      <ol>${list}</ol>
+      ${rows.some(c=>c.estimated)?"<small>Est. · Projected finish for cars still racing when you crossed.</small>":""}
+    </section>`;
+  }
   function finish(){
     if(s.targets)return startingGrid(s.player.finish);
-    const p=s.player,position=gp.order(s).indexOf(p)+1,fast=Math.min(...p.times);
+    const rows=gp.classify(s),position=rows.findIndex(r=>r.player)+1;
+    const p=s.player,fast=Math.min(...p.times);
     const key=["harbour",s.difficulty,s.assist,p.manual?"manual":"auto",tyre].join(".");
     const best=readLocal(key,null);
     showPhase("flag");
-    $("gpStatus").textContent=position===1?"Race win!":"Finished P"+position;
+    $("gpStatus").textContent=position===1?"Race winner":"Finished P"+position;
     const record=typeof best!=="number" || p.finish<best;
     if(record)saveLocal(key,p.finish);
-    const field=gp.order(s);
-    const runningOrder=field.map(c=>{
-      const gap=c.finish===null?Math.ceil(gp.length*gp.laps-c.distance)+" m left":
-        c===field[0]?time(c.finish):"+"+(c.finish-field[0].finish).toFixed(2)+" s";
-      return '<li style="color:'+c.color+'">'+c.name+'<span>'+gap+'</span></li>';
-    }).join("");
-    $("gpSummary").innerHTML="<p>"+levelName()+" · Started P"+(s.cars.indexOf(p)+1)+" · "+time(p.finish)+" · "+tyre+" tyres</p>"+
-      p.times.map((t,i)=>'<div class="lapRow">Lap '+(i+1)+" <b>"+time(t)+(t===fast?" · Fastest":"")+"</b></div>").join("")+
-      "<p>"+(record?"New personal best on "+tyre+" tyres":"Personal best · "+time(best))+"</p>"+
-      "<small>Order when you crossed the line</small><ol>"+runningOrder+"</ol>";
-    $("gpRestart").focus();
+    $("gpSummary").innerHTML=`<section id="gpPersonal">
+      <small>${levelName()} · Started P${s.cars.indexOf(p)+1} · ${tyre} tyres</small>
+      <p><strong>${duration(p.finish)}</strong><b id="gpEarned">+${rows[position-1].points} pts</b></p>
+      ${p.times.map((t,i)=>`<div class="lapRow">Lap ${i+1}
+        <span>${t===fast?"<b>Fastest</b> ":""}${duration(t)}</span></div>`).join("")}
+      <small>Personal best · ${duration(record?p.finish:best)}</small>
+    </section>${timingSheet(rows)}`;
+    $("gpRestart").focus({preventScroll:true});
+    $("gpResult").scrollTop=0;
   }
   function raceBoard(){
     const p=s.player,field=gp.order(s),position=field.indexOf(p);

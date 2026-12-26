@@ -200,6 +200,10 @@ const grandPrix=(()=>{
   }
   function step(s,input,dt){
     if(s.finished || dt<=0) return;
+    advanceField(s,input,dt);
+    s.finished=s.player.finish!==null;
+  }
+  function advanceField(s,input,dt){
     for(const c of s.cars) if(c.finish===null) advance(s,c,input,dt);
     // A trailing car cannot drive through another car in the same lane.
     for(let i=0;i<s.cars.length;i++) for(let j=0;j<i;j++){
@@ -221,8 +225,23 @@ const grandPrix=(()=>{
       c.lastLine=crossing;
       if(c.times.length===s.laps) c.finish=crossing;
     }
-    s.finished=s.player.finish!==null;
   }
-  return {grid,qualifying,step,shift,sample,pose,gap,grip,order,track,length,laps,spacing};
+  const points=[25,18,15,12,10,8,6,4];
+  function classify(s){
+    if(!s.finished || s.targets) throw new Error("Finish the race first");
+    const forecast=structuredClone(s);
+    // Keep actual crossings. Remaining cars may still pass one another.
+    const projected=forecast.cars.filter(c=>c.finish===null);
+    for(let i=0;i<60*240 && projected.some(c=>c.finish===null);i++)
+      advanceField(forecast,{},1/60);
+    // Bound work even if a rival gets stuck. Use its qualifying pace from here.
+    for(const c of projected) if(c.finish===null)
+      c.finish=forecast.elapsed+(s.laps-c.distance/length)*c.qualifyingTime;
+    return order(forecast).map((c,i)=>({
+      name:c.name,color:c.color,player:c===forecast.player,finish:c.finish,
+      estimated:projected.includes(c),points:points[i]
+    }));
+  }
+  return {grid,qualifying,step,shift,sample,pose,gap,grip,order,classify,track,length,laps,spacing};
 })();
 if(typeof module!=="undefined") module.exports=grandPrix;

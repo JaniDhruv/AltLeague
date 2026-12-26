@@ -1,5 +1,9 @@
 # Task completion log
 
+## R31 — Race classification
+
+Red on the missing classify function and on metres remaining in the finish panel. After rebuilding, all three finish.test.mjs checks and the Chrome check-finish script passed. Covered an overtake after the player finished, a lapped car, all eight scores and immutable recorded results. Inspected data/normalized/flag-p4-390.png. Points apply to this race only.
+
 ## R30 — Difficulty and assists
 
 The browser check timed out on the missing difficulty selector before implementation. Rebuilt with python -m altleague.race_room. Chrome checks check-gp and check-cockpit passed, including all three pole targets, camera and assist selection, an Easy qualifying lap, grid restart, three-lap finish and local best. Reviewed data/normalized/cockpit-setup.png and gp-grid320.png. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 53. Hardware gamepad and human difficulty ratings remain untested.

@@ -72,6 +72,33 @@ body:has(#gp[open]) {overflow:hidden}
 #gp[data-phase=qualified] #gpSummary li.you {background:#bcff3817;outline:1px solid currentColor}
 #gp[data-phase=qualified] .actions {gap:8px;margin-top:16px}
 #gpRace {flex:1 0 auto}
+#gp[data-phase=flag] #gpResult {width:min(820px,94%);padding:clamp(14px,3vw,28px);background:#0d121e}
+#gp[data-phase=flag] #gpSummary {display:grid;grid-template-columns:1fr 1.15fr;gap:24px;margin-top:18px}
+#gpPersonal p {display:flex;align-items:center;gap:14px;justify-content:space-between}
+#gpPersonal strong {font:italic 900 clamp(23px,3vw,32px) Arial;letter-spacing:-.04em}
+#gpEarned {padding:6px 10px;border-radius:6px;background:#bcff3815;white-space:nowrap}
+#gpPersonal .lapRow {font:14px var(--mono);color:#dde3ef}
+#gpPersonal .lapRow b {font-size:12px;color:#d49dff}
+#gpPersonal small:last-child {margin-top:12px}
+#gpClassification header,#gpClassification li {display:grid;grid-template-columns:32px 1fr 88px 34px;
+  align-items:center;gap:4px;padding:6px 10px;font:700 14px var(--mono)}
+#gpClassification header {font-size:11px;text-transform:uppercase;color:#a9b5ca;border:none}
+#gpSummary #gpClassification ol {padding:0;margin:0 0 6px}
+#gpClassification li {margin-top:3px;background:#1a2130;border-radius:4px}
+#gpClassification li.you {background:#bcff3819;outline:1px solid var(--lime)}
+#gpClassification strong {border-left:3px solid var(--paint);padding-left:7px}
+#gpClassification .estimated {color:#b9c5da;font:11px Arial;margin-left:6px}
+#gpClassification time,#gpClassification header span:nth-child(n+3),#gpClassification .score {text-align:right}
+#gpSummary #gpClassification .score {color:var(--lime)}
+#gp[data-phase=flag] .actions {margin-top:16px}
+@media(max-width:740px){
+  #gp[data-phase=flag] #gpSummary {grid-template-columns:100%;gap:12px;margin-top:12px}
+  #gp[data-phase=flag] #gpResult {max-width:460px}
+  #gpPersonal p {margin:6px 0}
+  #gpPersonal .lapRow {padding:5px 0}
+  #gpClassification header,#gpClassification li {grid-template-columns:25px 1fr 76px 24px;font-size:12px;padding:5px 7px}
+  #gpClassification header {font-size:10px}
+}
 @media(max-width:810px){
   #enterGP {font-size:13px;padding:12px 9px;margin-left:4px}
   #startDash {font-size:14px}
