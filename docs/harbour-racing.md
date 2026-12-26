@@ -88,6 +88,18 @@ Follow two fictional teammates through one weekend. Each scene can be skipped wi
 
 Build on Rio's existing incident calls. Track what the engineer has already said and which instructions the player accepted. A first wall touch might prompt a check-in. A repeat at the same corner could prompt a specific braking suggestion. Cancel stale advice after a pass or a change in track conditions. Give safety calls priority, leave quiet space between messages and preserve captions and mute controls.
 
+## R57 — Final Straight hero challenges
+
+Keep **Take the wheel** one click away on Discover. Use the existing episode picker and controls. Preview one decision per fictional challenge in a short, pausable loop.
+
+- **Zandvoort** — choose when to leave the slipstream and spend the boost.
+- **Imola** — choose between an early pass and saving enough boost to defend against a counterattack.
+- **Monaco** — pick a passing side before the gap narrows.
+
+At the flag, highlight the finish the player earned. Let them switch between the two reviewed finishing positions without replaying. Show how each changes driver points and the championship margin alongside the recorded result. Keep the historical evidence visible and open **See the impact** at the selected position.
+
+Check both outcomes for each episode against Core, including the link into the scenario editor. Verify keyboard, touch, reduced motion and a 320 px screen. Keep Harbour Circuit's full sessions separate. This task is deferred during modelling.
+
 ## Delivery
 
 Use the [2025 roadmap](2025-roadmap.md#harbour-driving-upgrade) for the active task. The first checkpoint ends at R48. Resume with G1 before revisiting the simulation extensions. Write failing examples before production changes, run focused checks, review the offline build and log results. Tick only the completed task in its own local commit. Keep generated HTML and browser captures local.

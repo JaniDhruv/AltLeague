@@ -234,6 +234,7 @@ Keep Direct GP available. The [weekend plan](harbour-racing.md#r54--altleague-f1
 - [ ] **R56.1 — Weekend saves.** Resume between sessions with both drivers' progress and setup intact.
 - [ ] **R56.2 — Practice coaching.** Compare braking points and corner exits against the player's best lap.
 - [ ] **R56.3 — Onboard highlights.** Replay key passes and incidents from either teammate's camera in the cooldown room.
+- [ ] **R57 — Final Straight hero challenges.** Keep the one-click arcade sprint. Give each venue a distinct driving decision, then let fans compare both possible finishes against the historical result. See the [challenge plan](harbour-racing.md#r57--final-straight-hero-challenges).
 
 ### Additional work requiring separate evidence or infrastructure
 

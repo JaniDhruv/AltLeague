@@ -1,5 +1,9 @@
 # Task completion log
 
+## R57 — Final Straight planning
+
+Checked the three existing episodes, controls and finish-to-Core handoff in `drive.js`. Added a deferred hero challenge task and acceptance checks. G1 remains next. Documentation only.
+
 ## R48.7–R56.3 — Driving backlog review
 
 Expanded the deferred driving plan with live key feedback, race incidents, optional penalty service, a two-driver AltLeague weekend and longer-term radio and replay ideas. Checked 14 new or revised entries for unique open IDs, verified the R54 link and confirmed G1 remains next. Documentation only. No gameplay changes or runtime tests.
