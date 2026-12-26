@@ -92,7 +92,9 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 ![Driver steering into a right turn at Harbour Circuit with mirrors, rev lights and live timing](images/cockpit.png)
 
-On Discover, find **Harbour Circuit** below Final Straight. **Race weekend** opens in the garage with Rio Vega. Watch the eight-second briefing and choose **Continue to setup**, or use **Skip to setup** or Escape at any time. **Quick race** goes directly to the same car setup. Both routes require one solo qualifying lap to earn a grid spot for the three-lap race. **Take the wheel** still starts the separate Final Straight arcade game.
+On Discover, find **Harbour Circuit** below Final Straight. **Race weekend** follows the car into the bay for six seconds before Rio Vega's eight-second briefing. Choose **Meet Rio** to go directly to the briefing or **Skip to setup** to bypass both scenes. Escape also takes you to setup. **Quick race** opens the same setup directly. Both routes require one solo qualifying lap to earn a grid spot for the three-lap race. **Take the wheel** still starts the separate Final Straight arcade game.
+
+Select **Setup** beside the tyre badge in either scene to pause and change tyres, difficulty, steering assist, gearbox or camera. Changes apply immediately. Look for red sidewalls on soft tyres and yellow on mediums. Rio's tablet shows the current selections. Choose **Done** and press Play to continue, or go straight to setup to review them before qualifying.
 
 Select **Sound off** to hear Rio. The briefing and race share that setting. Captions stay on when muted or when the browser blocks audio. With reduced motion enabled, press Play to begin. If WebGL 2 is unavailable, read the transcript and continue to setup. **Replay briefing** or **Meet engineer** lets you revisit the garage without losing your selections. Only **Start qualifying** begins the countdown. Release any controls held in the menu, then hold gas during the lights.
 

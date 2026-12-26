@@ -63,10 +63,10 @@ const engineer=(()=>{
   function framing(aspect,p){
     const wide=clamp((aspect-.75)*1.2);
     const x=-wide*(.26+.053*p.push+.133*p.focus)-.028-(1-wide)*(.37*p.point+.13*p.focus);
-    const scale=Math.min(.386,aspect*.45)*(.94+.16*p.push-.17*p.focus);
+    const scale=Math.min(.281,aspect*.45)*(.94+.16*p.push-.11*p.focus);
     // Pull back on narrow screens as the hand extends towards the pit lane.
     const sx=Math.min(scale/aspect,(.955-x)/(1.95+2.48*p.point));
-    return [sx,sx*aspect,x,.25-.05*p.push];
+    return [sx,sx*aspect,x,.25-.05*p.push+.146*clamp((aspect-.56)*2)];
   }
   // Column-major affine transforms shared by the renderer and the pose checks.
   const mul=(a,b)=>b.map((_,i)=>{
@@ -265,10 +265,7 @@ const engineer=(()=>{
     joint("tablet",tablet);
     box("#414d62",0,0,0,2.38,1.45,.114,2);
     box("#151e2a",0,0,.048,2.33,1.4,.064);
-    oval(steel,.984,.534,.092,.091,.091,.025,2);
-    oval(black,.984,.534,.112,.061,.061,.021,2);
-    for(let j=0;j<3;j++)line(lime,[-.281+.15*j,-.126,.087],[-.131+.15*j,.14,.087],.041);
-    for(let j=0;j<5;j++)box(j===0?lime:steel,-1.02+j*.116,-.565,.088,.065,.014,.01);
+    patch(white,11,1,1,(u,v)=>[(u-.5)*2.19,(v-.5)*1.24,.084]);
     oval(skin,-1.197,-.268,-.038,.205,.34,.17,1,-.11);
     for(let i=0;i<4;i++){
       oval(skin,-1.085-i*.025,-.058-i*.146,.123,.247-i*.016,.077,.081,1,.17);
@@ -317,6 +314,6 @@ const engineer=(()=>{
     sleeve();
     return groups;
   }
-  return {pose,model,framing,briefing};
+  return {pose,model,framing,briefing,math:{compose,at,rx,ry,rz,bone}};
 })();
 if(typeof module!=="undefined")module.exports=engineer;

@@ -10,6 +10,40 @@
 .baySlate span:before {content:"";display:inline-block;width:20px;height:10px;margin-right:9px;transform:skew(-25deg);
   background:repeating-linear-gradient(90deg,var(--lime) 0 4px,transparent 4px 7px)}
 .bayControls {bottom:0;padding-top:66px;background:linear-gradient(transparent,#040913df)}
+#bayActions {display:flex;align-items:center;gap:8px;position:absolute;right:4%;bottom:calc(clamp(16px,3vw,42px) + 68px)}
+#briefing #enterBay,#briefing #bayEdit[aria-expanded=true] {background:var(--lime);color:var(--ink)}
+#briefing #bayEdit:before {content:"";display:inline-block;width:9px;height:9px;border:3px solid var(--compound);
+  border-radius:50%;margin:0 8px -2px 0;background:#121b29}
+#baySettings {display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  border:1px solid #879db466;border-radius:12px;background:#080f1cf5;padding:12px}
+#baySettings label {min-width:0;color:#bdcbe0;text-transform:uppercase;font:700 11px var(--mono)}
+#baySettings select {display:block;border-radius:6px;background:#1d2b3d;padding:9px;color:white;
+  width:100%;font:600 14px Arial;margin-top:4px}
+#baySettings #bayTyre {color:var(--compound)}
+.bayControls:has(#baySettings:not([hidden])) .crewCredit {display:none}
+.bayControls:has(#baySettings:not([hidden])) #bayActions {position:static;justify-content:end;margin-block:10px}
+@media(min-width:901px){
+  #briefing[data-scene=briefing] #briefCaption:not(:empty) {margin-right:190px}
+  #briefing[data-scene=briefing] .crewCredit {margin-left:53%}
+}
+@media(max-width:900px){
+  #bayActions,.bayControls:has(#briefCaption:not(:empty)) #bayActions {position:static;justify-content:end;margin-bottom:12px}
+  .crewCredit {margin-bottom:12px}
+  #baySettings {grid-template-columns:repeat(3,1fr);padding:8px;gap:6px}
+  #baySettings select {padding:7px 2px;font-size:12px}
+}
+@media(max-height:540px){
+  #baySettings {grid-template-columns:repeat(5,1fr)}
+  #baySettings select {padding:6px;font-size:12px}
+  .bayControls {padding-top:0}
+  #briefing #bayActions {margin-block:4px}
+  #briefing #bayActions button {padding:8px 12px;font-size:12px}
+  .bayControls:not(:has(#baySettings:not([hidden]))) #bayActions {position:absolute;right:4%;bottom:54px}
+  .bayControls:has(#baySettings[hidden]) #briefCaption:not(:empty) {margin-left:41%;margin-right:148px;padding:5px}
+  #briefing[data-scene=briefing] .crewCredit {margin-left:42%}
+  #briefing[data-scene=arrival] .crewCredit {margin:0 0 7px}
+  #briefing[data-scene=arrival] .crewCredit strong {font-size:19px}
+}
 .crewCredit {margin-bottom:26px;border-left:5px solid var(--lime);padding:0 14px;text-transform:uppercase;
   font:700 13px var(--mono);color:var(--lime);letter-spacing:.14em;text-shadow:0 2px 7px black}
 .crewCredit strong {display:block;font:italic 1000 clamp(24px,3vw,44px)/1.08 Arial;letter-spacing:-.04em;color:white}

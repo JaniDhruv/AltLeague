@@ -166,7 +166,7 @@ def render(data):
                "dash.js", "circuit.js", "trackside.js", "drive.js",
                "showcar.js", "passes.js", "garage.js", "grand-prix.js", "harbour.js",
                "cockpit.js", "visor.js", "race-day.js", "recap.js",
-               "engineer.js", "briefing.js"]
+               "engineer.js", "arrival.js", "briefing.js"]
     styles = ["style.css", "fan.css", "studio.css", "drive.css", "garage.css", "race-day.css", "recap.css",
               "briefing.css"]
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))

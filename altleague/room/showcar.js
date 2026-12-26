@@ -1,6 +1,6 @@
 // Original concept geometry. X runs nose to tail, Y is height, Z spans the axles.
 // Each strip connects successive cross sections into a shaded triangle mesh.
-function showModel(paint,trim,flash,chassis) {
+function showModel(paint,trim,flash,chassis,sidewall="#ffce39") {
   const carbon="#171a23", black="#080910", steel="#9eabb9", rubber="#17181b";
   const mesh=[],vertices=new Set(),materials=new Map();
   // A tiny local decal texture follows the geometry through every camera angle.
@@ -12,7 +12,7 @@ function showModel(paint,trim,flash,chassis) {
   ink.fillText(chassis.toUpperCase(),256,78,460);
   const decal=ink.getImageData(0,0,512,96).data;
   const darkInk=garageMaterial("#10131b"), paleInk=garageMaterial("#f2f6ff");
-  let lettering=false;
+  let lettering=false,axle=null;
   function face(a,b,c,color,smooth=false) {
     const [x,y,z]=b.map((v,i)=>v-a[i]), [p,q,r]=c.map((v,i)=>v-a[i]);
     const nx=y*r-z*q, ny=z*p-x*r, nz=x*q-y*p;
@@ -27,7 +27,7 @@ function showModel(paint,trim,flash,chassis) {
       return v;
     }
     if(!materials.has(color)) materials.set(color,garageMaterial(color,color===rubber));
-    mesh.push({a:vertex(a),b:vertex(b),c:vertex(c),material:materials.get(color),lettering});
+    mesh.push({a:vertex(a),b:vertex(b),c:vertex(c),material:materials.get(color),lettering,color,axle});
   }
   function shell(rows,color,cap=true,smooth=true) {
     rows.forEach((row,j)=>{
@@ -136,9 +136,10 @@ function showModel(paint,trim,flash,chassis) {
       rod(steel,[x+.08,.5,.155*s],[x-.085,.238,.759*s],.014);
       const tyre=(color,...rows)=>shell(rows.map(([z,r])=>ring(52,(u,v)=>
         [x+r*u,.36+r*v,z*s])),color,false);
+      axle=x;
       tyre(rubber,[inner,.242],[inner,.317],[inner+.012,.344],[inner+.04,.359],
         [edge-.051,.36],[edge-.023,.354],[edge-.005,.336],[edge,.315],[edge,.237]);
-      tyre("#ffce39",[edge+.001,.27],[edge+.001,.278]);
+      tyre(sidewall,[edge+.001,.27],[edge+.001,.278]);
       tyre(black,[inner,.002],[inner,.242],[edge,.246],[edge-.01,.221],[edge-.016,.002]);
       tyre(steel,[edge+.001,.222],[edge+.001,.23]);
       tyre(trim,[edge,.054],[edge,.082]);
@@ -147,7 +148,7 @@ function showModel(paint,trim,flash,chassis) {
       for(const angle of [1.57,4.71]) for(let j=-4;j<=4;j++) {
         const t=angle+.093*j;
         const a=mark(.294,t),b=mark(.294,t+.064),c=mark(.325,t+.044),d=mark(.325,t+.108);
-        face(a,b,c,"#ffce39");face(b,c,d,"#ffce39");
+        face(a,b,c,sidewall);face(b,c,d,sidewall);
       }
       for(let i=0;i<12;i++) {
         const point=(r,t)=>[x+r*Math.cos(i*Math.PI/6+t),.36+r*Math.sin(i*Math.PI/6+t),(edge+.002)*s];
@@ -155,6 +156,7 @@ function showModel(paint,trim,flash,chassis) {
       }
       tyre(steel,[edge+.004,.018],[edge+.004,.045]);
       tyre(black,[edge+.005,.001],[edge+.005,.024]);
+      axle=null;
     }
   }
   for(const v of vertices) {

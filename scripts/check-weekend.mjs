@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {statSync,writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {chromium} from "playwright-core";
+import {captureScene} from "./capture-scene.mjs";
 
 const dir="data/normalized/", file=dir+"race-room.html";
 const baseline=process.argv.includes("--baseline");
@@ -134,36 +135,7 @@ try{
       for(const [width,height] of [[1280,720],[390,844]]){
         await page.setViewportSize({width,height});
         await page.waitForTimeout(150);
-        const clip=await page.evaluate(async({ctx,destination})=>{
-          const canvas=document.getElementById("engineerScene");
-          const stream=canvas.captureStream(30);
-          stream.addTrack(destination.stream.getAudioTracks()[0].clone());
-          const recorder=new MediaRecorder(stream,{mimeType:"video/webm;codecs=vp8,opus",videoBitsPerSecond:4500000});
-          const chunks=[];
-          recorder.ondataavailable=e=>chunks.push(e.data);
-          const done=new Promise(resolve=>recorder.onstop=resolve);
-          recorder.start();
-          document.getElementById("briefReplay").click();
-          await new Promise(resolve=>setTimeout(resolve,8350));
-          recorder.stop();
-          await done;
-          stream.getTracks().forEach(track=>track.stop());
-          const blob=new Blob(chunks,{type:"video/webm"});
-          const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());
-          const samples=decoded.getChannelData(0);
-          const speech=samples.findIndex(v=>Math.abs(v)>.06)/decoded.sampleRate;
-          const video=document.createElement("video");
-          video.src=URL.createObjectURL(blob);
-          video.muted=true;
-          await video.play();
-          const size=[video.videoWidth,video.videoHeight];
-          video.pause();
-          URL.revokeObjectURL(video.src);
-          const file=new FileReader();
-          const result=new Promise(resolve=>file.onload=()=>resolve(file.result.split(",")[1]));
-          file.readAsDataURL(blob);
-          return {size,speech,base64:await result};
-        },output);
+        const clip=await page.evaluate(captureScene,output);
         console.log("First recorded syllable",width,clip.speech);
         assert(Math.abs(clip.speech-2.1)<.15,"recorded speech onset");
         assert.deepEqual(clip.size,[width,height]);

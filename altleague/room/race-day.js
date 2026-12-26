@@ -303,8 +303,24 @@
     showPhase("briefing");
     openBriefing(false);
   };
+  function baySetup(){
+    return {...settings(),tyre,view:dialog.dataset.view,manual:paddles};
+  }
+  function editSetup(field,value){
+    if(field==="tyre")tyre=value;
+    if(field==="view")driver=value==="driver";
+    if(field==="manual")paddles=value==="manual";
+    if(field==="difficulty"){
+      difficulty=value;
+      assist.value=presets[difficulty].assist;
+    }
+    if(field==="assist")assist.value=value;
+    if(field==="assist" || field==="difficulty")saveLocal("harbour.setup",settings());
+    grid(phase);
+    return baySetup();
+  }
   function openBriefing(intro){
-    garageBriefing.open(intro,exit=>{
+    garageBriefing.open(intro,baySetup(),editSetup,exit=>{
       if(!dialog.open || phase!=="briefing")return;
       if(exit)return dialog.close();
       // Keep the existing qualifying session, including any setup edits.
@@ -312,21 +328,13 @@
       $(intro?"gpStart":"meetEngineer").focus({preventScroll:true});
     });
   }
-  function applySettings(){
-    saveLocal("harbour.setup",settings());
-    grid();
-  }
-  for(const button of $("gpDifficulty").children) button.onclick=()=>{
-    difficulty=button.dataset.level;
-    assist.value=presets[difficulty].assist;
-    applySettings();
-  };
-  assist.onchange=applySettings;
-  $("gpMedium").onclick=()=>{tyre="medium";grid();};
-  $("gpSoft").onclick=()=>{tyre="soft";grid();};
-  $("gpDriver").onclick=()=>{driver=true;grid();};
-  $("gpOverhead").onclick=()=>{driver=false;grid();};
-  $("gpPaddles").onclick=()=>{paddles=!paddles;grid();};
+  for(const button of $("gpDifficulty").children)button.onclick=()=>editSetup("difficulty",button.dataset.level);
+  assist.onchange=()=>editSetup("assist",assist.value);
+  $("gpMedium").onclick=()=>editSetup("tyre","medium");
+  $("gpSoft").onclick=()=>editSetup("tyre","soft");
+  $("gpDriver").onclick=()=>editSetup("view","driver");
+  $("gpOverhead").onclick=()=>editSetup("view","assisted");
+  $("gpPaddles").onclick=()=>editSetup("manual",paddles?"auto":"manual");
   function changeGear(direction){
     if(phase==="drive" && s.player.manual)gp.shift(s.player,direction);
   }

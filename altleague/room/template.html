@@ -418,9 +418,20 @@
       <button id="briefExit" aria-label="Exit weekend" hidden>×</button>
     </div>
     <div class="bayControls">
-      <div class="crewCredit"><strong id="briefName"></strong>Race engineer</div>
+      <div class="crewCredit"><strong id="briefName"></strong><span id="briefRole">Race engineer</span></div>
       <div id="briefCaption" role="status" aria-atomic="true"></div>
       <p id="briefError" hidden>3D preview unavailable. Return to setup to drive.</p>
+      <div id="baySettings" role="group" aria-label="Garage setup" hidden>
+        <label>Tyres<select id="bayTyre"><option value="medium">Medium</option><option value="soft">Soft</option></select></label>
+        <label>Difficulty<select id="bayLevel"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+        <label>Assist<select id="bayAssist"><option value="full">Full</option><option value="light">Light</option><option value="off">Off</option></select></label>
+        <label>Gearbox<select id="bayGear"><option value="auto">Automatic</option><option value="manual">Manual</option></select></label>
+        <label>View<select id="bayCamera"><option value="driver">Cockpit</option><option value="assisted">Overhead</option></select></label>
+      </div>
+      <div id="bayActions">
+        <button id="bayEdit" aria-expanded="false" aria-controls="baySettings">Car setup</button>
+        <button id="enterBay">Meet Rio →</button>
+      </div>
       <div id="briefTransport">
         <button id="briefPause">Pause</button>
         <input id="briefTime" aria-label="Garage preview time in milliseconds" type="range" min="0" max="8000" step="1" value="0">

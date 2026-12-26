@@ -1,8 +1,8 @@
 "use strict";
-// Local WebGL 2 scene. Only the rig moves. The garage and the shaded car are
-// rendered once into the background plane, then sampled at the shot's focus.
+// The arrival and Rio's close-up share one WebGL context. Cache the garage
+// plate for the close-up until the selected sidewall changes.
 const garageBriefing=(()=>{
-  function garage(){
+  function garage(colour){
     const plate=document.createElement("canvas"),car=document.createElement("canvas");
     plate.width=1920;plate.height=1080;
     const g=plate.getContext("2d");
@@ -16,10 +16,23 @@ const garageBriefing=(()=>{
     g.textAlign="center";g.fillText("A L T L E A G U E",1260,351);
     g.fillStyle="#bcff38";g.fillRect(875,388,755,5);
     g.font="bold 23px monospace";g.fillText("H A R B O U R   /   0 1",1260,442);
-    drawShowCar(car,showModel("#a2e829","#151924","#85fff1","AL 01"),.85,.165,false,
+    drawShowCar(car,showModel("#a2e829","#151924","#85fff1","AL 01",colour),.85,.165,false,
       {label:0,controls:1,overhead:0},{clientWidth:960,clientHeight:460});
     g.drawImage(car,624,179,1344,644);
     return plate;
+  }
+  function screen(info){
+    const surface=document.createElement("canvas");
+    surface.width=768;surface.height=432;
+    const g=surface.getContext("2d");
+    g.fillStyle="#071122";g.fillRect(0,0,768,432);
+    g.fillStyle=info.colour;g.fillRect(0,0,768,12);
+    g.beginPath();g.arc(193,135,64,0,Math.PI*2);g.lineWidth=16;g.strokeStyle=info.colour;g.stroke();
+    g.font="italic 1000 82px Arial";g.fillText(info.compound,289,164);
+    g.fillStyle="#293a54";g.fillRect(108,228,635,5);
+    g.font="bold 42px monospace";g.fillStyle="#aeecff";g.fillText(info.level+"  /  "+info.camera,115,307);
+    g.fillStyle="#fff";g.fillText(info.gearbox+"  /  "+info.steering+" ASSIST",115,384);
+    return surface;
   }
   const vertex=`#version 300 es
   layout(location=0) in vec3 position;
@@ -79,6 +92,7 @@ const garageBriefing=(()=>{
   in vec2 local;
   flat in int style;
   uniform vec2 gaze;
+  uniform sampler2D tablet;
   uniform vec2 mouth;
   out vec4 outColor;
   void main(){
@@ -118,6 +132,7 @@ const garageBriefing=(()=>{
         c+=vec3(.36,.55,.69)*(1.-smoothstep(.003,.012,length(delta-vec2(.042,-.025))));
       }
     }
+    if(style==11)c=texture(tablet,vec2(.5+local.x/2.19,.5-local.y/1.24)).rgb;
     outColor=vec4(c,1.);
   }`;
   const plateVertex=`#version 300 es
@@ -154,13 +169,16 @@ const garageBriefing=(()=>{
       return p;
     }
     const stage=program(plateVertex,plateFragment),actor=program(vertex,fragment);
-    const tex=gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,garage());
-    gl.generateMipmap(gl.TEXTURE_2D);
+    const tex=gl.createTexture(),display=gl.createTexture();
+    let lastColour,lastSetup,arrive;
+    function upload(texture,image){
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
     const parts=engineer.model().map(({vertices,indices,matrix})=>{
       const vao=gl.createVertexArray();
       gl.bindVertexArray(vao);
@@ -178,7 +196,7 @@ const garageBriefing=(()=>{
     const joint=loc("joint"),camera=loc("camera"),gaze=loc("gaze"),blink=loc("blink");
     const mouth=loc("mouth"),framing=gl.getUniformLocation(stage,"framing");
     gl.enable(gl.DEPTH_TEST);
-    return p=>{
+    return (p,info,entering)=>{
       const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w || !h)return;
       const ratio=Math.min(devicePixelRatio,2,1920/w,1440/h);
@@ -186,6 +204,19 @@ const garageBriefing=(()=>{
         canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
       }
       gl.viewport(0,0,canvas.width,canvas.height);
+      if(entering){
+        arrive??=arrival.renderer(gl,program);
+        return arrive(p,w/h,info.colour);
+      }
+      if(info.colour!==lastColour){
+        upload(tex,garage(info.colour));
+        lastColour=info.colour;
+      }
+      if(info!==lastSetup){
+        upload(display,screen(info));
+        lastSetup=info;
+      }
+      gl.bindTexture(gl.TEXTURE_2D,tex);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(stage);
       gl.bindVertexArray(null);
@@ -194,6 +225,7 @@ const garageBriefing=(()=>{
       gl.uniform4f(framing,crop*zoom,Math.min(1,16/9/aspect)*zoom,.5+.12*(1-wide)+.024*p.focus,3.02-2.42*p.focus);
       gl.drawArrays(gl.TRIANGLES,0,3);
       gl.useProgram(actor);
+      gl.bindTexture(gl.TEXTURE_2D,display);
       gl.uniform4fv(camera,engineer.framing(aspect,p));
       gl.uniform2f(gaze,p.glance,p.gaze);
       gl.uniform1f(blink,p.blink);
@@ -209,8 +241,30 @@ const garageBriefing=(()=>{
   const dialog=$("briefing"),canvas=$("engineerScene"),seek=$("briefTime");
   const voice=$("briefVoice"),sound=$("briefSound"),caption=$("briefCaption");
   const {speaker,lines,clip}=engineer.briefing;
-  $("briefName").textContent=speaker;
-  let draw,frame,playback,onLeave;
+  const description=canvas.getAttribute("aria-label");
+  let draw,frame,playback,onLeave,entering,setup,edit;
+  const fields={bayLevel:"difficulty",bayTyre:"tyre",bayAssist:"assist",bayGear:"manual",bayCamera:"view"};
+  function updateSetup(values){
+    setup=arrival.tablet(values);
+    for(const [id,key] of Object.entries(fields)){
+      $(id).value=key==="manual"?setup.gearbox.toLowerCase():values[key];
+    }
+    dialog.style.setProperty("--compound",setup.colour);
+    $("bayEdit").textContent=$("baySettings").hidden?setup.compound+" · Setup":"Done";
+  }
+  for(const [id,key] of Object.entries(fields))$(id).onchange=()=>{
+    updateSetup(edit(key,$(id).value));
+    paint(+seek.value);
+  };
+  function editor(open){
+    $("baySettings").hidden=!open;
+    $("bayEdit").setAttribute("aria-expanded",open);
+    $("bayEdit").textContent=open?"Done":setup.compound+" · Setup";
+  }
+  $("bayEdit").onclick=()=>{
+    if($("baySettings").hidden)stop();
+    editor($("baySettings").hidden);
+  };
   function syncSound(){
     const control=$("gpSound");
     voice.muted=control.getAttribute("aria-pressed")!=="true";
@@ -223,12 +277,12 @@ const garageBriefing=(()=>{
     syncSound();
   };
   function paint(ms){
-    seek.value=Math.min(8000,ms);
-    seek.style.setProperty("--progress",seek.value/80+"%");
-    $("briefReadout").textContent="0:0"+Math.floor(seek.value/1000)+" / 0:08";
-    const p=engineer.pose(seek.value/1000);
-    if(caption.textContent!==p.caption)caption.textContent=p.caption;
-    draw(p);
+    seek.value=Math.min(+seek.max,ms);
+    seek.style.setProperty("--progress",100*seek.value/seek.max+"%");
+    $("briefReadout").textContent="0:0"+Math.floor(seek.value/1000)+" / 0:0"+seek.max/1000;
+    const p=entering?arrival.pose(seek.value/1000):engineer.pose(seek.value/1000);
+    if(caption.textContent!==(p.caption??""))caption.textContent=p.caption??"";
+    draw(p,setup,entering);
   }
   function stop(state="paused"){
     cancelAnimationFrame(frame);
@@ -254,6 +308,13 @@ const garageBriefing=(()=>{
   function tick(now){
     const run=playback;
     if(!dialog.open || !run)return;
+    if(entering){
+      const elapsed=now-run.start;
+      if(elapsed>=+seek.max)return begin(false,true);
+      paint(elapsed);
+      frame=requestAnimationFrame(tick);
+      return;
+    }
     if(!run.silent){
       if(voice.currentTime!==run.last){
         run.last=voice.currentTime;
@@ -267,10 +328,16 @@ const garageBriefing=(()=>{
   }
   function play(ms){
     stop();
+    editor(false);
     const run=playback={progress:performance.now(),silent:false};
     dialog.dataset.state="playing";
     $("briefPause").textContent="Pause";
     paint(ms);
+    if(entering){
+      run.start=performance.now()-ms;
+      frame=requestAnimationFrame(tick);
+      return;
+    }
     try{
       if(!voice.hasAttribute("src"))voice.src=clip;
       voice.currentTime=ms/1000;
@@ -283,21 +350,39 @@ const garageBriefing=(()=>{
     $("briefError").textContent="3D preview unavailable. "+speaker+" — "+lines.map(l=>l.text).join(" ");
     $("briefError").hidden=false;
     $("briefTransport").hidden=true;
+    $("bayActions").hidden=true;
+    editor(false);
     sound.hidden=true;
   }
-  function open(intro,done){
+  function begin(isArrival,continuePlaying=false){
+    stop();
+    entering=isArrival;
+    editor(false);
+    dialog.dataset.scene=entering?"arrival":"briefing";
+    canvas.setAttribute("aria-label",entering?
+      "Floodlights come on at Harbour Circuit. A mechanic rolls a spare wheel by as the car stops on the jack.":description);
+    seek.max=entering?arrival.duration*1000:8000;
+    $("briefStage").textContent=entering?"HARBOUR  /  ARRIVAL":"HARBOUR  /  GARAGE 01";
+    $("briefName").textContent=entering?"Harbour Circuit":speaker;
+    $("briefRole").textContent=entering?"Night race   /   Pit lane":"Race engineer";
+    $("enterBay").hidden=!entering;
+    $("briefError").hidden=true;
+    $("bayActions").hidden=$("briefTransport").hidden=sound.hidden=false;
+    try{
+      draw??=renderer(canvas);
+      if(reduced() && !continuePlaying){stop();paint(entering?5700:1900);}
+      else play(0);
+    }catch(error){console.warn(error);unavailable();}
+  }
+  function open(intro,values,change,done){
+    edit=change;
+    updateSetup(values);
     onLeave=done;
     dialog.dataset.intro=String(intro);
     $("briefExit").hidden=!intro;
-    $("briefStage").textContent=intro?"WEEKEND  /  BRIEFING":"HARBOUR  /  GARAGE 01";
     $("briefBack").textContent=intro?"Skip to setup →":"Back to setup ×";
     dialog.showModal();
-    syncSound();
-    try{
-      draw??=renderer(canvas);
-      if(reduced()){stop();paint(1900);}
-      else play(0);
-    }catch(error){console.warn(error);unavailable();}
+    begin(intro);
   }
   function leave(exit=false){
     if(!onLeave)return;
@@ -308,19 +393,21 @@ const garageBriefing=(()=>{
     done(exit);
   }
   $("briefBack").onclick=()=>leave();
+  $("enterBay").onclick=()=>begin(false);
   $("briefExit").onclick=()=>leave(true);
   dialog.oncancel=e=>{e.preventDefault();leave();};
   dialog.onclose=()=>{if(!dialog.open)leave();};
   $("briefReplay").onclick=()=>play(0);
   $("briefPause").onclick=()=>{
     if(dialog.dataset.state==="playing")stop();
-    else play(+seek.value===8000?0:+seek.value);
+    else play(seek.value===seek.max?0:+seek.value);
   };
-  seek.oninput=()=>{stop();voice.currentTime=seek.value/1000;paint(+seek.value);};
+  seek.oninput=()=>{stop();if(!entering)voice.currentTime=seek.value/1000;paint(+seek.value);};
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();draw=null;unavailable();});
   canvas.addEventListener("webglcontextrestored",()=>{
     $("briefError").hidden=true;
     $("briefTransport").hidden=false;
+    $("bayActions").hidden=false;
     sound.hidden=false;
     if(dialog.open){draw=renderer(canvas);stop();paint(+seek.value);}
   });

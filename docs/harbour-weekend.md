@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R37 weekend route available · Next task R38.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to start with Rio's briefing or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R38 working garage available · Next task R39.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -81,6 +81,17 @@ Run `node scripts/check-routes.mjs` to compare the first qualifying and race phy
 **R38 — Arrival and working garage.** Add the short harbour establishing shot, mechanic, wheel and jack movement. Stage the R36 briefing with the player's actual setup visible on the tablet. Let the player change settings before committing.
 
 **Done when** the chosen tyre matches the car and setup screen, the engineer's cues remain accurate after a change, and captions and controls remain reachable in portrait and landscape. Skip goes directly to setup.
+
+#### R38 garage and setup
+
+The opening six seconds use an original WebGL scene in `altleague/room/arrival.js`. The camera follows the concept car from `showcar.js` along the quay. The wheels rotate with distance and the jack raises the front around the rear axle after the car stops. Two helmeted mechanics tend the spare and jack. The skyline, water reflections and boats are a procedurally drawn panorama. The camera follows a fixed route. The arrival is silent and cuts to the existing voiced close-up, which still uses a fixed garage background.
+
+The setup menu pauses either shot. Both menus use the controller in `race-day.js`. Changing a difficulty sets its assist preset, which can then be overridden. The selected compound drives the sidewalls on the car, the spare, the setup badge and Rio's tablet. The tablet also shows difficulty, assist, transmission and view. Rio's spoken advice applies to every setup. **Meet Rio** jumps to the briefing, **Skip to setup** bypasses both scenes and reduced motion starts paused at the jack. The race clock stays stopped until qualifying.
+
+Run `node --test scripts/tests/arrival.test.mjs` for the motion and tablet checks. Rebuild Race Room and run `node scripts/check-arrival.mjs` for the UI and camera checks. The game uses no new packages or external assets. Both review options capture the WebGL picture and Rio's voice. The menu, captions and transport controls are HTML and appear in the local `arrival-*.png` screenshots.
+
+- For the review video, add `--export` with FFmpeg on PATH or set `FFMPEG_PATH` to its executable. This samples 420 frames from the game at 30 fps, adds the bundled recording at six seconds and writes `data/normalized/harbour-arrival.mp4` at 1280 × 720.
+- For real-time diagnostics, add `--record` to measure animation callback intervals and audio onset and save `data/normalized/arrival.webm`. Chrome's recorder can drop frames independently of the animation callbacks.
 
 **R39 — Driver preparation and camera handoff.** Animate the driver's gloves, helmet and visor, the crew clearing the car and the transition into the selected view. Use a short cut for reduced motion.
 

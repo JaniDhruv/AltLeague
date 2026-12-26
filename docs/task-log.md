@@ -1,5 +1,13 @@
 # Task completion log
 
+## R38 — Arrival and working garage
+
+The first `node --test scripts/tests/arrival.test.mjs` and `node scripts/check-arrival.mjs` runs failed on the missing arrival module and scene. Follow-up checks caught the mechanic obscuring the jack, the tablet behind the transport bar and missing sky pixels. Adjusted staging, camera framing and panorama depth. Chrome then reported a shader precision mismatch, fixed by matching the integer precision across stages.
+
+Rebuilt with `python -m altleague.race_room`. After fixes, `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 64. Chrome checks passed for arrival, routes, briefing playback and recording, paddock and `check-gp.mjs --weekend` through three laps. Checked the controls at 1440 × 900, 390 × 844, 844 × 390 and 320 × 640. Physical phones and controllers remain untested.
+
+The 4,937,916-byte standalone game adds 22,262 bytes over R37. In one desktop Chrome recording the 95th percentile arrival callback interval was 16.8 ms with a 150 ms maximum at the scene change. The WebM capture dropped over a second of video near the start. Used `node scripts/check-arrival.mjs --export` and FFmpeg 7.1 for the [fixed-rate review video](harbour-weekend.md#r38-garage-and-setup). Decoded all 420 MP4 frames, checked the picture sequence and listened through the end. The first six seconds are silent. The spoken briefing and captions follow.
+
 ## R37 — Weekend flow and quick entry
 
 `node scripts/check-routes.mjs` first failed on the absent Race weekend entry. The initial browser checks then caught a held controller button, a delayed return to setup and a clipped circuit outline. Fixed input release, made the briefing handoff synchronous and widened the map view. Rebuilt with `python -m altleague.race_room`. The route check passed with identical qualifying and race starts and earned grid order for full, skipped and quick entry. It stages the qualifying finish and emulates a gamepad. Reviewed the entry at desktop and phone widths and the portrait handoff.

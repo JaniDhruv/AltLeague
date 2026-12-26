@@ -66,7 +66,7 @@ try{
       assert(await el("gpHud").isHidden());
       assert.match(await el("briefBack").innerText(),/skip/i);
       if(route==="full"){
-        await page.locator('#briefing[data-state="ended"]').waitFor({timeout:14000});
+        await page.locator('#briefing[data-scene="briefing"][data-state="ended"]').waitFor({timeout:21000});
         assert.match(await el("briefBack").innerText(),/setup/i);
         await page.screenshot({path:"data/normalized/weekend-end.png"});
       }
