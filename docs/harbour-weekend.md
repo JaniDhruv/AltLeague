@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R40 engineer radio available · Next task R41.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R41 finish scenes available · Next task R42.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -124,6 +124,14 @@ Run `node --test scripts/tests/radio.test.mjs` for scheduling and race equivalen
 **R41 — Finish and team reactions.** Use the R31 classification and R32 celebration rules. Stage the top three with animated drivers, team reactions and a trophy lift for the winner. For P4–P8, cut to a calm garage reaction and the results. Keep the timing board one action away.
 
 **Done when** P1, P2, P3, P4 and P8 checks confirm the correct driver order, points, estimated labels and reaction. P4–P8 have no confetti, trophy or victory sound. Skipping or replaying the ceremony cannot recalculate the result.
+
+#### R41 finish scenes
+
+Both routes call `grandPrix.classify` once at the flag. The frozen rows, earned grid spot and tyre compound feed the timing board and the scene in `ceremony.js`. Podium labels follow the physical steps from left to right, P2, P1 and P3. An estimated rival keeps the **Est.** label. The player's own finish time and points stay visible during the shot. **Timing board** or Escape switches to the results immediately. **Replay finish** resets the visual clock only. Rio's caption remains on the sheet.
+
+The original WebGL geometry uses the same harbour, lighting and context as the garage. Both arms follow the cup handles using fixed upper-arm and forearm lengths. On the quiet return, the driver and mechanic hold opposite ends of the tablet. There is no new audio. The existing R32 crowd cue and R40 voice play once on the initial result. Reduced motion selects a still without falling confetti. A rendering failure goes straight to the timing board.
+
+Run `node --test scripts/tests/ceremony.test.mjs` for pose and result checks. Rebuild Race Room, then use `node scripts/check-finish.mjs` to stage the finishes, replay, check audio triggers and force the renderer fallback. With FFmpeg on PATH or `FFMPEG_PATH` set, add `--export` to sample a win and a P4 return at 1280 × 720, 30 fps. The silent canvas review is saved as `data/normalized/harbour-finish.mp4`. Screenshots include the HTML controls and captions.
 
 **R42 — Interview.** Add one original speaking presenter, a camera operator and a player response. Choose a question from the frozen grid and finish positions. Offer two or three short answers, each with a matching spoken follow-up. Keep choices local to this interview.
 

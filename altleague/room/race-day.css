@@ -153,41 +153,46 @@ body:has(#gp[open]) {overflow:hidden}
 #gpClassification time,#gpClassification header span:nth-child(n+3),#gpClassification .score {text-align:right}
 #gpSummary #gpClassification .score {color:var(--lime)}
 #gp[data-phase=flag] .actions {margin-top:16px}
-#gpPodium {position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-end;
-  gap:5px;overflow:hidden;margin-top:14px;padding:8px 4% 0;border-radius:12px;--spot:#83beff;
-  background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--spot) 60%,transparent),transparent 75%),
-    repeating-linear-gradient(-54deg,#ffffff08 0 2px,transparent 2px 7px),#182132}
-#gpPodium.victory {--spot:#ffbe38;background-color:#241c1a}
-#gpPodium:before {content:"";position:absolute;inset:0;z-index:-1;
-  background:conic-gradient(from -45deg at 50% 140%,transparent, #ffffff1f 10deg,transparent 20deg,#fff1 34deg,transparent 45deg,#fff1 56deg,transparent 70deg,#ffffff1f 80deg,transparent 90deg)}
-#gpPodium .step {display:flex;flex-direction:column;align-items:center;width:min(32%,145px)}
-#gpPodium .suit {position:static;width:clamp(52px,10vh,94px);max-width:100%;z-index:auto}
-#gpPodium .step strong {text-align:center;border-top:3px solid var(--bay);color:white;width:100%;
-  font:italic 900 clamp(13px,2vw,19px) Arial;background:#101623;padding:8px 0 0;height:36px}
-#gpPodium .place1 strong {height:66px}
-#gpPodium .place2 strong {height:48px}
-#gpPodium .you strong {color:#101623;background:var(--lime)}
-#gpPodium .cup {position:absolute;width:10%;left:6%;top:23%;filter:drop-shadow(0 0 10px #ffd27973)}
-#gpPodium i {position:absolute;top:-12px;width:5px;height:9px;pointer-events:none}
-@media(prefers-reduced-motion:no-preference) {
-  #gpPodium .step {animation:takePodium .5s backwards ease-out}
-  #gpPodium .place1 {animation-delay:.14s}
-  #gpPodium .cup {animation:takePodium .55s .2s backwards ease-out}
-  #gpPodium i {animation:podiumFall 2.1s ease-in both}
-}
-@keyframes takePodium {from {opacity:0;transform:translateY(50px)}}
-@keyframes podiumFall {to {transform:translate(var(--drift),200px) rotate(650deg) rotateY(500deg);opacity:.2}}
+/* Show the film on the race canvas. The timing board uses the same dialog. */
+#gp[data-finish] #gpResult {inset:0;width:100%;max-width:none;max-height:none;
+  padding:0;transform:none;background:linear-gradient(#030914ba,transparent 23%,transparent 73%,#030914f2);
+  border-radius:0;overflow:hidden;box-shadow:none}
+#gp[data-finish] #gpSession {position:absolute;left:4%;top:4%;color:var(--lime);font-size:12px}
+#gp[data-finish] #gpStatus {position:absolute;left:4%;top:calc(4% + 18px);margin:0;
+  font-size:clamp(25px,3vw,50px);text-shadow:0 2px 12px #000}
+#gpFinishDetail {position:absolute;left:4%;top:calc(4% + 25px + clamp(25px,3vw,50px));
+  white-space:pre;font:700 13px var(--mono);text-shadow:0 2px 5px #000}
+#gp[data-finish] #gpResultCall {position:absolute;top:4%;right:4%;margin:0;max-width:42%;background:#081123da}
+#gp[data-finish] #gpResult .actions {position:absolute;bottom:4%;width:100%;margin:0;
+  justify-content:center;gap:9px;flex-wrap:nowrap}
+#gpPodium {position:absolute;left:50%;bottom:calc(4% + 64px);transform:translateX(-50%);
+  width:min(84vw,85vh);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#gpPodium .step {background:#070f1fd9;border-top:3px solid var(--bay);color:white;
+  border-radius:0 0 7px 7px;padding:9px 3px;text-align:center;white-space:pre;
+  font:italic 900 clamp(12px,1.4vw,18px) Arial}
+#gpPodium .you {background:var(--lime);color:#081124}
+#gpPodium .cup {display:inline-block;vertical-align:middle;width:.9em;height:1em;background:#533f05;
+  margin-right:7px;clip-path:polygon(4% 0,96% 0,86% 48%,60% 62%,60% 80%,86% 88%,86% 100%,14% 100%,14% 88%,40% 80%,40% 62%,14% 48%)}
+#gp[data-phase=flag] .actions {gap:7px;flex-wrap:wrap}
 @media(max-width:740px){
-  #gpPodium .suit {width:57px}
-  #gpPodium .cup {left:0;top:8%;width:12%}
-  #gpPodium .place1 strong {height:52px}
-  #gpPodium .place2 strong {height:42px}
-  #gpPodium .step strong {padding-top:5px;font-size:12px}
-  #gp[data-phase=flag] #gpStatus {font-size:26px;margin-top:8px}
+  #gp[data-finish] #gpResultCall {left:4%;right:auto;top:calc(4% + 76px);max-width:92%}
+  #gpPodium {width:94%;gap:3px}
+  #gpPodium .step {font-size:clamp(10px,2.9vw,13px)}
+  #gp[data-phase=flag] .actions button {padding:12px 8px;font-size:12px}
+}
+@media(max-height:570px){
+  #gp[data-finish] #gpStatus {top:6%;font-size:20px}
+  #gp[data-finish] #gpSession {display:none}
+  #gp[data-finish] #gpResultCall {left:auto;right:2%;top:4%;max-width:36%;font-size:11px;display:block;padding:6px}
+  #gpFinishDetail {top:calc(6% + 25px);font-size:10px}
+  #gp[data-finish] #gpResult .actions {bottom:2%}
+  #gp[data-finish] #gpResult button {padding:8px 12px;font-size:12px}
+  #gpPodium {bottom:calc(2% + 41px);width:60%}
+  #gpPodium .step {font-size:12px;padding:4px 1px}
 }
 @media(max-width:740px){
   #gp[data-phase=flag] #gpSummary {grid-template-columns:100%;gap:12px;margin-top:12px}
-  #gp[data-phase=flag] #gpResult {max-width:460px}
+  #gp[data-phase=flag]:not([data-finish]) #gpResult {max-width:460px}
   #gpPersonal p {margin:6px 0}
   #gpPersonal .lapRow {padding:5px 0}
   #gpClassification header,#gpClassification li {grid-template-columns:25px 1fr 76px 24px;font-size:12px;padding:5px 7px}

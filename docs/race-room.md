@@ -141,7 +141,9 @@ The display shows nearby cars’ distance in metres, lap time, gear and grip. At
 
 P1 through P8 earn 25, 18, 15, 12, 10, 8, 6 and 4 points respectively for this fictional race. Personal bests are shared across cameras and grouped by difficulty, steering assist, gearbox and tyre. Previous camera-specific records remain in local storage and are excluded from these comparisons. Handling, tyre wear, mirrors and the racing line are simplified game mechanics.
 
-P1–P3 get a podium with all three drivers. P1 also gets the trophy, a longer confetti shower and a louder cheer when sound is enabled. P4–P8 show the timing and points board without a celebration. Reduced motion keeps the podium still.
+**At the flag**, your grid spot, time and points appear over a 5.8-second scene. P1–P3 join the podium in their team colours. A win adds a trophy lift, a longer confetti shower and a louder cheer when sound is enabled. P4–P8 return to the garage to look over the timing tablet with a mechanic. Reduced motion holds a still frame.
+
+Choose **Timing board** or press Escape during the scene to see all eight finishers. **Replay finish** plays the picture again with the same result. It leaves the radio and cheer alone. If the 3D scene is unavailable, the board opens directly.
 
 After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. Add `--weekend` to enter through the garage. Run `node scripts/check-routes.mjs` to compare starts from the full briefing, skip and quick routes. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
 

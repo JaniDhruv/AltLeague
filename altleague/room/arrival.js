@@ -143,6 +143,11 @@ const arrival=(()=>{
           col*=.25+.75*smoothstep(.16,.87,length(d-vec2(-3.95,0.)));
         }
         if(kind==3)col=c*(.15+power);
+        if(kind==4){
+          float band=smoothstep(.12,.22,r.y)-smoothstep(.42,.46,r.y);
+          col=c*(.43+.65*key+.39*edge+band)+vec3(.92,.97,1.)*
+            (.41*edge+.63*strip+.31*band+pow(abs(r.x),32.));
+        }
         if(kind!=1)col*=.67+.33*power;
         pixel=vec4(col,1.);
       }`);
@@ -304,13 +309,18 @@ const arrival=(()=>{
       wheel(compose(at(p.wheel,.36,1.88),rz(p.roll)));
       crew(p.wheel+.51,1.88,-.64,Math.PI/2-p.roll*1.91,[p.wheel+.075,.746]);
     }
-    return (p,aspect,colour)=>{
+    function tracking(p,aspect){
       const narrow=Math.max(0,Math.min(1,(1.42-aspect)*1.2));
-      const yaw=.14+.47*p.push+.28*p.close;
-      const d=(10.8-3.92*p.push-.97*p.close)*Math.max(1,1.27/aspect);
-      const targetX=p.x-.42-1.08*p.close-(p.release?1.3-.55*p.jack:0),targetY=.58+.76*(1-p.push)+.18*narrow;
-      const angle=.066+.095*p.push-.067*p.close;
-      const eye=[targetX-d*Math.sin(yaw),targetY+d*Math.tan(angle),d*Math.cos(yaw)];
+      return {yaw:.14+.47*p.push+.28*p.close,
+        d:(10.8-3.92*p.push-.97*p.close)*Math.max(1,1.27/aspect),
+        x:p.x-.42-1.08*p.close-(p.release?1.3-.55*p.jack:0),y:.58+.76*(1-p.push)+.18*narrow,
+        angle:.066+.095*p.push-.067*p.close};
+    }
+    let finishStage;
+    return (p,aspect,colour)=>{
+      const shot=p.ceremony;
+      const {x,y,d,yaw,angle}=shot?ceremony.camera(shot,aspect):tracking(p,aspect);
+      const eye=[x-d*Math.sin(yaw),y+d*Math.tan(angle),d*Math.cos(yaw)+(shot && !shot.cheer?1.52:0)];
       gl.useProgram(shader);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D,sky);
@@ -319,14 +329,19 @@ const arrival=(()=>{
       gl.uniform3fv(uniforms.compound,rgb(colour));
       gl.uniform1f(uniforms.aspect,aspect);
       gl.uniform1f(uniforms.power,p.lights);
-      gl.uniform2f(uniforms.cars,p.x,p.wheel);
+      gl.uniform2f(uniforms.cars,shot?.cheer?50:p.x,p.wheel);
       gl.clearColor(.027,.048,.134,1);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      if(shot){
+        finishStage??=ceremony.stage({box,ball,scale,upload,block});
+        if(shot.cheer)return finishStage(shot,eye);
+      }
       bay(eye);
       const root=compose(at(p.x+1.85,.36),rz(p.pitch),at(-1.85,-.36));
       body(root);
       for(const [x,draw] of axles)draw(compose(root,at(x,.36),rz(p.spin),at(-x,-.36)));
-      pit(p);
+      if(shot)finishStage(shot,eye);
+      else pit(p);
     };
   }
   return {duration,pose,tablet,renderer};

@@ -136,6 +136,7 @@ try {
   await click("gpRace");
   await drive();
   await page.locator('#gp[data-phase="flag"]').waitFor({timeout:120000});
+  await click("gpTiming");
   assert.equal(await page.locator("#gpSummary .lapRow").count(),3);
   assert.equal(await page.locator("#gpSummary li").count(),8);
   assert.match(await el("gpSummary").innerText(),/YOU/);

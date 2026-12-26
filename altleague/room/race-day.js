@@ -81,8 +81,9 @@
     phase=dialog.dataset.phase=next;
     $("gpResultCall").hidden=true;
     if(next!=="flag"){
-      $("gpPodium").hidden=true;
-      $("gpPodium").replaceChildren();
+      if(result)stopFilm();
+      result=null;
+      $("gpReplayFinish").hidden=true;
     }
     keys.clear();
     $("gpGrid").hidden=phase!=="grid";
@@ -185,46 +186,83 @@
       ${rows.some(c=>c.estimated)?"<small>Est. · Projected finish for cars still racing when you crossed.</small>":""}
     </section>`;
   }
-  function podium(rows,position){
-    const stage=$("gpPodium");
-    const won=position===1;
-    stage.hidden=false;
-    stage.classList.toggle("victory",won);
-    stage.innerHTML=[2,1,3].map(rank=>{
-      const c=rows[rank-1];
-      return `<div class="step place${rank} ${c.player?"you":""}" style="--bay:${c.color}">
-        ${suit({...c,code:c.name,number:rank},"night")}
-        <strong>P${rank} &nbsp; ${c.name}</strong>
-      </div>`;
-    }).join("");
-    if(won)stage.insertAdjacentHTML("beforeend",`<svg class="cup" aria-label="Winner's trophy" viewBox="0 0 80 96">
-      <defs><linearGradient id="nightGold"><stop stop-color="#af6110"/><stop offset=".3" stop-color="#ffcd58"/>
-        <stop offset=".48" stop-color="#fff8cd"/><stop offset=".76" stop-color="#df9221"/><stop offset="1" stop-color="#ffed8d"/></linearGradient></defs>
-      <path fill="none" stroke="#ffca53" stroke-width="5" d="M20 16H6Q6 48 32 48M60 16H74Q74 48 48 48"/>
-      <path fill="url(#nightGold)" d="M15 7H65Q65 49 44 55V65L57 73H23L36 65V55Q15 49 15 7Z"/>
-      <path fill="#6b3b05" d="M40 17L43 25L52 26L45 32L47 41L40 36L33 41L35 32L28 26L37 25Z"/>
-      <path fill="#261d19" stroke="#f9cb69" stroke-width="2" d="M20 75H60L64 88H16Z"/>
-    </svg>`);
-    if(reduced())return;
-    const colors=won?["#ffce58","#fffbc2","#bcff38"]:["#bcff38","#8ddfff","#fff"];
-    for(let i=0;i<(won?86:32);i++){
-      const piece=document.createElement("i");
-      piece.style.left=Math.random()*100+"%";
-      piece.style.background=colors[i%3];
-      piece.style.setProperty("--drift",(Math.random()-.5)*150+"px");
-      piece.style.animationDelay=Math.random()*(won?1.8:1)+"s";
-      stage.append(piece);
+  let result,finishTime=0;
+  function stopFilm(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=null;
+    delete dialog.dataset.finish;
+    $("gpTiming").hidden=$("gpFinishDetail").hidden=$("gpPodium").hidden=true;
+    $("gpPodium").replaceChildren();
+    $("gpSummary").hidden=false;
+  }
+  function timingBoard(fallback=false){
+    stopFilm();
+    $("gpReplayFinish").hidden=fallback;
+    $("gpResult").scrollTop=0;
+    $(fallback?"gpRestart":"gpReplayFinish").focus({preventScroll:true});
+  }
+  function paintFinish(){
+    const screen=$("gpTrack");
+    const ratio=Math.min(1.6,devicePixelRatio,1710/screen.clientWidth);
+    const w=Math.round(screen.clientWidth*ratio),h=Math.round(screen.clientHeight*ratio);
+    if(!w || !h)return;
+    if(w!==screen.width || h!==screen.height){screen.width=w;screen.height=h;}
+    try{
+      garageBriefing.finish(screen,ceremony.pose(result,finishTime,reduced()));
+    }catch(error){
+      console.warn("Showing the classification without the finish scene",error);
+      timingBoard(true);
     }
   }
+  function playFinish(){
+    if(!dialog.open || phase!=="flag" || !result)return;
+    stopFilm();
+    dialog.dataset.finish=result.kind;
+    $("gpSummary").hidden=$("gpReplayFinish").hidden=true;
+    $("gpTiming").hidden=$("gpFinishDetail").hidden=false;
+    const me=result.rows[result.position-1],won=result.position===1;
+    $("gpFinishDetail").textContent="Grid P"+result.grid+"   /   "+duration(me.finish)+"   /   +"+me.points+" pts";
+    const stage=$("gpPodium");
+    stage.hidden=!result.steps.length;
+    result.steps.forEach((row,i)=>{
+      const rank=[2,1,3][i],step=document.createElement("div");
+      step.className="step"+(row.player?" you":"");
+      step.style.setProperty("--bay",row.color);
+      step.textContent="P"+rank+"  "+row.name+(row.estimated?" · Est.":"");
+      if(won && rank===1){
+        const cup=document.createElement("span");
+        cup.className="cup";
+        cup.setAttribute("aria-label","Winner's trophy");
+        step.prepend(cup);
+      }
+      stage.append(step);
+    });
+    $("gpResult").scrollTop=0;
+    $("gpTiming").focus({preventScroll:true});
+    finishTime=0;
+    paintFinish();
+    let start;
+    function roll(now){
+      if(!dialog.open || !dialog.dataset.finish)return;
+      start??=now;
+      finishTime=Math.min(ceremony.duration,(now-start)/1000);
+      paintFinish();
+      if(dialog.dataset.finish && finishTime<ceremony.duration && !reduced())frame=requestAnimationFrame(roll);
+      else frame=null;
+    }
+    if(dialog.dataset.finish && !reduced())frame=requestAnimationFrame(roll);
+  }
+  $("gpTiming").onclick=()=>timingBoard();
+  $("gpReplayFinish").onclick=playFinish;
   function finish(){
     if(s.targets)return startingGrid(s.player.finish);
-    const rows=gp.classify(s),position=rows.findIndex(r=>r.player)+1;
+    result=ceremony.snapshot(gp.classify(s),s.cars.indexOf(s.player)+1,tyre);
+    const {rows,position}=result;
     const p=s.player,fast=Math.min(...p.times);
     const key=["harbour",s.difficulty,s.assist,p.manual?"manual":"auto",tyre].join(".");
     const best=readLocal(key,null);
     showPhase("flag",position);
     $("gpStatus").textContent=position===1?"Race winner · P1":position<=3?"Podium · P"+position:"Finished P"+position;
-    if(position<=3)podium(rows,position);
     const record=typeof best!=="number" || p.finish<best;
     if(record)saveLocal(key,p.finish);
     $("gpSummary").innerHTML=`<section id="gpPersonal">
@@ -234,8 +272,7 @@
         <span>${t===fast?"<b>Fastest</b> ":""}${duration(t)}</span></div>`).join("")}
       <small>Personal best · ${duration(record?p.finish:best)}</small>
     </section>${timingSheet(rows)}`;
-    $("gpRestart").focus({preventScroll:true});
-    $("gpResult").scrollTop=0;
+    playFinish();
   }
   function raceBoard(){
     const p=s.player,field=gp.order(s),position=field.indexOf(p);
@@ -433,7 +470,10 @@
     $("gpStart").focus({preventScroll:true});
   };
   $("gpExit").onclick=$("gpQuit").onclick=()=>dialog.close();
-  dialog.oncancel=e=>{if(active() || phase==="preparation"){e.preventDefault();pause();}};
+  dialog.oncancel=e=>{
+    if(dialog.dataset.finish){e.preventDefault();timingBoard();}
+    else if(active() || phase==="preparation"){e.preventDefault();pause();}
+  };
   dialog.onclose=()=>{
     if(dialog.open)return;
     if(briefing.open)briefing.close();
@@ -456,5 +496,9 @@
   }
   addEventListener("blur",pause);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
-  new ResizeObserver(()=>{if(dialog.open && s && phase!=="preparation")draw(s,phase==="grid");}).observe(dialog);
+  new ResizeObserver(()=>{
+    if(!dialog.open || !s || phase==="preparation")return;
+    if(dialog.dataset.finish)paintFinish();
+    else draw(s,phase==="grid");
+  }).observe(dialog);
 })();

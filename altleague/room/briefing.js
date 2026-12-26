@@ -415,12 +415,18 @@ const garageBriefing=(()=>{
     if(document.hidden && dialog.open && dialog.dataset.state==="playing")stop();
   });
   new ResizeObserver(()=>{if(draw && dialog.open)paint(+seek.value);}).observe(canvas);
-  function release(screen,p,tyre){
-    if(!draw)return false;
-    draw({...arrival.pose(arrival.duration),...p,release:true,pitch:-Math.asin(p.lift/3.72)},
+  function trackShot(screen,p,tyre){
+    draw({...arrival.pose(arrival.duration),...p,pitch:-Math.asin(p.lift/3.72)},
       {colour:tyre==="soft"?"#ff495d":"#ffce39"},true,screen);
     screen.getContext("2d").drawImage(canvas,0,0,screen.width,screen.height);
     return true;
   }
-  return {open,release};
+  function release(screen,p,tyre){
+    return !!draw && trackShot(screen,{...p,release:true},tyre);
+  }
+  function finish(screen,shot){
+    draw??=renderer(canvas);
+    return trackShot(screen,{ceremony:shot,lift:0},shot.result.tyre);
+  }
+  return {open,release,finish};
 })();

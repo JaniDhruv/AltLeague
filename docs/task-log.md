@@ -1,5 +1,13 @@
 # Task completion log
 
+## R41 — Finish and team reactions
+
+`node --test scripts/tests/ceremony.test.mjs` first failed on the missing module and `node scripts/check-finish.mjs` failed on the missing victory scene. The first visual pass revealed that the raised cup obscured the helmet, the portrait camera cropped the crew and a glove missed the tablet. Added failing checks for clearance, framing and shared grips. Adjusted the lift, camera distance and arm targets. A further portrait check caught the end of the floor behind the buttons, so the quay now extends beyond the camera.
+
+Rebuilt with `python -m altleague.race_room`. The standalone file is 5,463,263 bytes. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 80. Chrome checks passed for the three-lap weekend (`node scripts/check-gp.mjs --weekend`), team radio (`node scripts/check-radio.mjs`) and staged P1, P2, P3, P4 and P8 finishes (`node scripts/check-finish.mjs`). Checked podium order, projected labels, points, one classification per race, the cheer levels, reduced motion, Escape, replay and a simulated render failure. Reviewed desktop, portrait and landscape shots. Physical devices remain untested.
+
+`node scripts/check-finish.mjs --export` wrote a local silent review using FFmpeg 7.1. Decoded all 348 frames and reviewed samples from both scenes. The [finish scene notes](harbour-weekend.md#r41-finish-scenes) describe the visual-only replay and audio behaviour. Generated HTML, captures and the MP4 stay local.
+
 ## R40 — Engineer radio
 
 `node --test scripts/tests/radio.test.mjs` initially failed on the missing radio module. `node scripts/check-radio.mjs` failed on the missing headset control. Two additional failing tests caught a repeated grid announcement on race restart and an outdated pass call when a repass coincided with the last lap. Fixed both in the scheduler. The same simulated race with calls on and off gave identical lap times, order and points.
