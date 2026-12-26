@@ -33,10 +33,11 @@ try{
       const p=s.player;
       if(!s.elapsed)starts.push([!!s.practice,s.mode,p.tyre,p.energy,p.distance,p.times.length,s.cars.length]);
       if(window.practiceTestTime){
-        p.distance=gp.length-.2;
+        const sector=p.splits.length+1;
+        p.distance=gp.length*sector/3-.2;
         p.speed=48;
-        s.elapsed=window.practiceTestTime;
-        window.practiceTestTime=0;
+        s.elapsed=window.practiceTestTime*sector/3;
+        if(sector===3)window.practiceTestTime=0;
       }
       step(s,input,dt);
     };
@@ -72,6 +73,8 @@ try{
   await phase("drive");
   assert.match(await el("gpOrder").innerText(),/0:54/);
   await complete(58);
+  assert.equal(await page.locator("#gpPracticeSplits .sectorCell").count(),3);
+  assert.doesNotMatch(await el("gpPracticeSplits").innerText(),/\+\s*\+/);
   assert.match(await el("gpFormat").innerText(),/0:58.*best.*0:54/is);
   await page.screenshot({path:"data/normalized/practice-return.png"});
   await click("gpStart");

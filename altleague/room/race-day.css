@@ -102,6 +102,36 @@ body:has(#gp[open]) {overflow:hidden}
 #gpLap {color:var(--lime);display:block;margin:7px 0 14px}
 #gpOrder div {border-left:3px solid var(--paint);margin:6px 0;padding-left:8px}
 #gpOrder span {float:right;color:#b8c5dd}
+.sectorRow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:7px 0}
+.sectorCell {border-top:4px solid currentColor;border-radius:2px;background:#080e19;
+  padding:5px 1px;text-align:center;font:700 12px var(--mono);white-space:nowrap;color:#ebf1ff}
+#gp .sectorCell small {font-size:10px;color:inherit;margin-top:3px}
+#gp [data-mark=best] {color:#d287ff}
+#gp [data-mark=pb] {color:#43f9a2}
+#gp [data-mark=slow] {color:#ffd84b}
+#gp [data-mark=pending] {color:#acbbd1;border-color:#45526b}
+#gpSectors {width:168px;margin-top:10px}
+#gpSectors .sectorCell {font-size:11px;padding:4px 0}
+#gpSectors .sectorRow {margin-bottom:3px}
+#gpSectors output {display:block;min-height:1.2em;font:700 13px var(--mono);text-align:center}
+@media(max-width:810px),(max-height:570px){
+  #gpSectors {width:110px;margin:6px 0 0}
+  #gpSectors .sectorRow {gap:2px}
+  #gpSectors .sectorCell {font-size:9px;padding:2px 0}
+  #gpSectors output {font-size:10px}
+  #gpBoard #gpLap {margin:4px 0 6px}
+  #gp .sectorCell {font-size:11px}
+}
+@media(max-width:810px) and (min-height:571px){
+  #gp #gpHud #gpClock {top:calc(3% + 178px)}
+  #gp #gpHud #gpCoach {top:calc(3% + 214px)}
+  #gp #gpHud #gpLights {top:42%}
+}
+@media(max-width:365px){
+  #gp #gpSound {padding:0 4px;font-size:11px}
+  #gp #gpBoard {padding:7px}
+  #gp #gpPlace {font-size:18px}
+}
 #gpMap {position:absolute;right:3%;top:calc(3% + 52px);width:min(180px,29%);background:#070c1a99;border-radius:10px}
 #gpBend {position:absolute;right:3%;top:calc(3% + 58px + min(112.3px,18.1vw));border-radius:7px;
   padding:9px 12px;background:#08101cec;color:white;font:700 14px var(--mono);border-right:3px solid var(--lime)}

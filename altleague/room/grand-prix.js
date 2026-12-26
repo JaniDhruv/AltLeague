@@ -59,7 +59,7 @@ const grandPrix=(()=>{
   }
   function car(name,color,tyre,pace){
     return {name,color,tyre,pace,distance:0,lane:0,speed:0,lateral:0,contact:0,
-      times:[],lastLine:0,finish:null,heading:0,wheel:0,gear:1,manual:false,rpm:4000,
+      times:[],splits:[],personal:[],lastLine:0,finish:null,heading:0,wheel:0,gear:1,manual:false,rpm:4000,
       shiftTime:0,energy:.68,deployed:false,impact:0,cornerForce:0,acceleration:0};
   }
   const tiers={
@@ -68,7 +68,7 @@ const grandPrix=(()=>{
     hard:{pace:1.065,defend:2.5,error:.025}
   };
   function solo(player,mode,difficulty){
-    return {player,cars:[player],mode,difficulty,elapsed:0,finished:false,laps:1};
+    return {player,cars:[player],mode,difficulty,elapsed:0,finished:false,laps:1,sectorTargets:[]};
   }
   // Simulate one traffic-free standing start per rival. Rank at HUD precision.
   const hundredths=t=>Math.round(t*100)/100;
@@ -80,21 +80,27 @@ const grandPrix=(()=>{
       car("REY","#f969ac","medium",.889), car("FOX","#35f5a4","medium",.861),
       car("KAI","#64a7ff","soft",.847)
     ].map(entry=>{
-      const trial=solo({...entry,times:[]},"computer",difficulty);
+      const trial=solo(structuredClone(entry),"computer",difficulty);
       while(!trial.finished && trial.elapsed<180) step(trial,{},1/60);
       if(!trial.finished) throw new Error("Rival failed to qualify");
-      return {...entry,qualifyingTime:hundredths(trial.player.finish)};
+      return {...entry,qualifyingTime:hundredths(trial.player.finish),qualifyingSectors:trial.player.personal};
     }).sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
   }
   function qualifying(tyre="medium",mode="assisted",{difficulty="medium",assist=mode==="driver"?"off":"full"}={}){
-    const targets=benchmarks(difficulty).map(c=>c.qualifyingTime);
-    return {...solo(car("YOU","#bcff38",tyre,1),mode,difficulty),targets,assist};
+    const field=benchmarks(difficulty),targets=field.map(c=>c.qualifyingTime);
+    const sectorTargets=[0,1,2].map(i=>Math.min(...field.map(c=>c.qualifyingSectors[i])));
+    return {...solo(car("YOU","#bcff38",tyre,1),mode,difficulty),targets,assist,sectorTargets};
+  }
+  function practice(tyre,mode,settings,personal=[]){
+    const s=solo(car("YOU","#bcff38",tyre,1),mode,settings.difficulty);
+    s.player.personal=personal.slice();
+    return {...s,practice:true,targets:[],assist:settings.assist};
   }
   // A null lap explicitly skips qualifying. A restart reuses the original draw.
   function grid(tyre="medium",mode="assisted",lapTime=Infinity,
     {difficulty="medium",assist=mode==="driver"?"off":"full",drawnSlot,random=Math.random}={}){
     const player=car("YOU","#bcff38",tyre,1);
-    const cars=benchmarks(difficulty).map(c=>({...c,times:[]}));
+    const cars=structuredClone(benchmarks(difficulty));
     player.qualifyingTime=lapTime===null?null:hundredths(lapTime);
     if(lapTime===null){
       drawnSlot??=1+Math.floor(random()*(cars.length+1));
@@ -104,7 +110,7 @@ const grandPrix=(()=>{
       cars.sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
     }
     cars.forEach((c,i)=>{c.distance=-7*i;c.lane=i%2?2.25:-2.25;});
-    return {cars,player,elapsed:0,finished:false,mode,laps,difficulty,assist,drawnSlot:lapTime===null?drawnSlot:null};
+    return {cars,player,elapsed:0,finished:false,mode,laps,difficulty,assist,sectorTargets:[],drawnSlot:lapTime===null?drawnSlot:null};
   }
   const grip=c=>c.tyre==="soft"?1.055-.041*Math.max(0,c.distance/length):1-.009*Math.max(0,c.distance/length);
   const gap=(a,b)=>wrap(b.distance-a.distance+length/2,length)-length/2;
@@ -214,8 +220,25 @@ const grandPrix=(()=>{
     advanceField(s,input,dt);
     s.finished=s.player.finish!==null;
   }
+  function sectorMark(ms,personal,field){
+    if(ms===personal || ms===field)return "equal";
+    if(ms<field && (personal===undefined || ms<personal))return "best";
+    if(personal===undefined)return "base";
+    return ms<personal?"pb":"slow";
+  }
+  function recordSplit(s,{car,index,at}){
+    const ms=Math.round((at-(car.splits.at(-1)?.at??0))*1000);
+    const prior=car.personal[index],field=s.sectorTargets[index];
+    const mark=sectorMark(ms,prior,field);
+    car.splits.push({ms,at,mark,delta:prior===undefined?null:ms-prior});
+    car.personal[index]=Math.min(prior??Infinity,ms);
+    if(car!==s.player)s.sectorTargets[index]=Math.min(field??Infinity,ms);
+  }
   function advanceField(s,input,dt){
-    for(const c of s.cars) if(c.finish===null) advance(s,c,input,dt);
+    for(const c of s.cars) if(c.finish===null){
+      c.previousDistance=c.distance;
+      advance(s,c,input,dt);
+    }
     // A trailing car cannot drive through another car in the same lane.
     for(let i=0;i<s.cars.length;i++) for(let j=0;j<i;j++){
       const a=s.cars[i],b=s.cars[j];
@@ -229,14 +252,31 @@ const grandPrix=(()=>{
       if(front===s.player)front.rearContact=.33;
     }
     s.elapsed+=dt;
+    const crossings=[];
     for(const c of s.cars){
+      if(c.finish!==null)continue;
       const line=(c.times.length+1)*length;
-      if(c.finish!==null || c.distance<line) continue;
+      // Use unwrapped distance, so a negative starting slot stays in S1.
+      // Forecasts run on a finished snapshot and cannot set benchmarks.
+      if(!s.finished){
+        for(let i=c.splits.length%3;i<2;i++){
+          const boundary=line-length+(i+1)*length/3;
+          if(c.distance<boundary)break;
+          const span=c.distance-c.previousDistance;
+          const fraction=span>0?clamp((c.distance-boundary)/span,0,1):0;
+          crossings.push({car:c,index:i,at:s.elapsed-dt*fraction});
+        }
+      }
+      if(c.distance<line)continue;
       const crossing=s.elapsed-Math.min(dt,(c.distance-line)/Math.max(.001,c.speed));
+      if(!s.finished)crossings.push({car:c,index:2,at:crossing});
       c.times.push(crossing-c.lastLine);
       c.lastLine=crossing;
       if(c.times.length===s.laps) c.finish=crossing;
     }
+    // A pair of cars can cross in the same tick in either order.
+    if(crossings.length>1)crossings.sort((a,b)=>a.at-b.at);
+    for(const split of crossings)recordSplit(s,split);
   }
   const points=[25,18,15,12,10,8,6,4];
   function classify(s){
@@ -254,6 +294,6 @@ const grandPrix=(()=>{
       estimated:projected.includes(c),points:points[i]
     }));
   }
-  return {grid,qualifying,step,shift,sample,pose,gap,grip,order,classify,track,corners,length,laps,spacing};
+  return {grid,qualifying,practice,sectorMark,step,shift,sample,pose,gap,grip,order,classify,track,corners,length,laps,spacing};
 })();
 if(typeof module!=="undefined") module.exports=grandPrix;

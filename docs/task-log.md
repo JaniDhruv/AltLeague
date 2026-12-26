@@ -1,5 +1,11 @@
 # Task completion log
 
+## R47 — Live sector timing
+
+`node --test scripts/tests/sectors.test.mjs` failed on missing sector state and comparisons. `node scripts/check-signals.mjs` failed on the missing strip and later caught a 390 px clock collision. Fixed the mobile offsets. `node scripts/check-practice.mjs` reproduced a repeated plus sign and passed after the formatting fix. Rebuilt via `python -m altleague.race_room`. Reran `node scripts/check-direct.mjs` against the completed build for three laps and all nine splits. Reviewed the four HUD sizes, practice return and race timing captures. All three Chrome checks passed. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 98.
+
+The three equal sectors are specific to fictional Harbour. Split stamps use interpolated distances and the existing lap finish time. Rival qualifying laps supply actual comparisons, practice keeps completed personal benchmarks for the visit, and race colours use crossing order. Projecting unfinished rivals never updates live timing.
+
 ## R46 — Free practice
 
 `node scripts/check-practice.mjs` first failed on the missing practice entry. Rebuilt with `python -m altleague.race_room` and verified the weekend path in Chrome. Renamed the test clock input to avoid the historical lap slider's window property. Staged crossings tested a discarded lap, two completed laps, camera and tyre changes, the best lap, a fresh qualifying start, leaving and skipping practice. Reviewed the 390 px setup capture. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 94.

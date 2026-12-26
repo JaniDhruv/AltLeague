@@ -16,6 +16,7 @@
   let driver=true,paddles=false,previousButtons=[],heldPad=new Set();
   let prepared=false;
   let lastPractice,bestPractice;
+  let practiceSplits,practiceBests,qualifyingSplits;
   const needsPrep=()=>dialog.dataset.route==="weekend" && !prepared;
   const gamepad=()=>Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
   const pressed=button=>button.pressed || button.value>.05;
@@ -131,6 +132,8 @@
     const weekend=dialog.dataset.route==="weekend";
     $("gpDraw").hidden=weekend;
     $("gpPractice").hidden=!weekend;
+    $("gpPracticeSplits").hidden=!lastPractice;
+    $("gpPracticeSplits").innerHTML=lastPractice?splitRow(practiceSplits):"";
     $("gpStart").textContent=needsPrep()?"Ready · Qualifying ▶":"Start qualifying ▶";
     $("gpFormat").textContent=!weekend?"Three laps. Seven rivals. Draw a grid spot or earn it in one lap.":
       lastPractice?"Practice "+duration(lastPractice)+" · Best "+duration(bestPractice):
@@ -170,6 +173,7 @@
     $("gpResume").focus();
   }
   function startingGrid(lapTime,drawnSlot){
+    if(s.targets)qualifyingSplits=s.player.splits;
     s=gp.grid(tyre,dialog.dataset.view,lapTime,{...settings(),drawnSlot});
     s.player.manual=paddles;
     lights=3;carry=0;
@@ -183,7 +187,7 @@
            <b>P${i+1}</b><strong>${c.name}</strong>
            <abbr class="${c.tyre}" title="${c.tyre} tyres">${c.tyre[0].toUpperCase()}</abbr>
          </li>`).join("")}</ol>`:
-      "<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+
+      "<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+splitRow(qualifyingSplits)+
       "<small>"+levelName()+" · Starting grid · Three laps</small><ol>"+s.cars.map(c=>
         '<li class="'+(c===s.player?"you":"")+'" style="color:'+c.color+'">'+c.name+
         '<span>'+time(c.qualifyingTime)+'</span></li>').join("")+"</ol>";
@@ -192,6 +196,29 @@
     $("gpResult").scrollTop=0;
   }
   const duration=seconds=>clock(Math.round(seconds*1000));
+  const marks={base:"REF",equal:"=",best:"BEST",pb:"PB",slow:"+"};
+  const splitTime=ms=>(ms/1000).toFixed(3);
+  const deltaText=d=>d===null?"":(d>0?"+":"")+splitTime(d);
+  function splitRow(splits,live=false){
+    return '<section class="sectorRow">'+[0,1,2].map(i=>{
+      const split=splits[i];
+      const mark=split?.mark??"pending";
+      const value=split?(live?marks[mark]:splitTime(split.ms)):"";
+      const detail=split && !live?'<small>'+(mark==="slow"?"":marks[mark]+" ")+deltaText(split.delta)+'</small>':"";
+      return `<span class="sectorCell" data-mark="${mark}">S${i+1} ${value}${detail}</span>`;
+    }).join("")+"</section>";
+  }
+  let shownSplits,shownCount;
+  function liveSectors(p){
+    const splits=p.splits,n=splits.length;
+    if(shownSplits===splits && shownCount===n)return;
+    shownSplits=splits;shownCount=n;
+    // Retain the completed lap through the straight until the next S1.
+    const row=splits.slice(n?3*Math.floor((n-1)/3):0),latest=row.at(-1);
+    const detail=latest?`S${row.length} ${splitTime(latest.ms)} ${deltaText(latest.delta)}`:"";
+    $("gpSectors").innerHTML=splitRow(row,true)+
+      `<output data-mark="${latest?.mark??"pending"}">${detail}</output>`;
+  }
   function timingSheet(rows){
     const winner=rows[0].finish;
     const list=rows.map((c,i)=>{
@@ -294,6 +321,8 @@
     if(s.practice){
       lastPractice=s.player.finish;
       bestPractice=Math.min(bestPractice,lastPractice);
+      practiceSplits=s.player.splits;
+      practiceBests=s.player.personal;
       grid();
       $("gpGrid").scrollTop=0;
       $("gpStart").focus({preventScroll:true});
@@ -315,7 +344,7 @@
       <small>${levelName()} · Started P${s.cars.indexOf(p)+1} · ${tyre} tyres</small>
       <p><strong>${duration(p.finish)}</strong><b id="gpEarned">+${rows[position-1].points} pts</b></p>
       ${p.times.map((t,i)=>`<div class="lapRow">Lap ${i+1}
-        <span>${t===fast?"<b>Fastest</b> ":""}${duration(t)}</span></div>`).join("")}
+        <span>${t===fast?"<b>Fastest</b> ":""}${duration(t)}</span></div>${splitRow(p.splits.slice(i*3,i*3+3))}`).join("")}
       <small>Personal best · ${duration(record?p.finish:best)}</small>
     </section>${timingSheet(rows)}`;
     playFinish();
@@ -338,6 +367,7 @@
   }
   function display(){
     const p=s.player;
+    liveSectors(p);
     if(s.targets){
       if(phase==="drive" && !s.finished)syncRadio(1);
       $("gpPlace").textContent=s.practice?"PRACTICE":"QUALI";
@@ -423,6 +453,7 @@
     dialog.dataset.route=route;
     prepared=false;
     lastPractice=null;bestPractice=Infinity;
+    practiceSplits=[];practiceBests=[];qualifyingSplits=[];
     dialog.showModal();
     driver=true;tyre="medium";paddles=false;
     overhead??=harbourView($("gpTrack"),$("gpMap"));
@@ -509,7 +540,10 @@
   function startSolo(practice){
     if(phase!=="grid")return;
     if(practice && dialog.dataset.route!=="weekend")return;
-    s.practice=practice;
+    if(practice){
+      s=gp.practice(tyre,dialog.dataset.view,settings(),practiceBests);
+      s.player.manual=paddles;
+    }
     if(!needsPrep() || reduced())return launch();
     showPhase("preparation");
     $("gpSkip").focus({preventScroll:true});

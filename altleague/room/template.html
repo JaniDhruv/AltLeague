@@ -387,6 +387,7 @@
       <div class="kicker"><i></i> <span id="gpStage">QUALIFYING &nbsp; / &nbsp; NIGHT RACE</span></div>
       <h1>Harbour<br><em>Circuit</em></h1>
       <p id="gpFormat" role="status"></p>
+      <section id="gpPracticeSplits" aria-label="Last practice sectors" hidden></section>
       <div class="gpLevelTitle">Difficulty <span>Pole target &nbsp; <b id="gpPole"></b></span></div>
       <div class="gpChoices" id="gpDifficulty" role="group" aria-label="Difficulty">
         <button id="gpEasy" data-level="easy" aria-pressed="false">Easy</button>
@@ -462,8 +463,9 @@
     <div id="gpBoard">
       <div id="gpPlace"></div><span id="gpLap"></span>
       <div id="gpOrder"></div>
+      <section id="gpSectors" aria-label="Sector timing" aria-live="polite"></section>
     </div>
-    <canvas id="gpMap" width="340" height="212" aria-label="Track map and car positions"></canvas>
+    <canvas id="gpMap" width="340" height="212" aria-label="Track map with three sectors and car positions"></canvas>
     <div id="gpBend" hidden></div>
     <div id="gpCoach"></div>
     <div id="gpClock"></div>

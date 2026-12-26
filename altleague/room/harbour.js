@@ -26,6 +26,14 @@ function harbourView(canvas,map) {
   const route=new Path2D();
   for(const p of gp.track) route.lineTo(p.x,p.y);
   route.closePath();
+  const segments=[0,1,2].map(i=>{
+    const path=new Path2D();
+    for(let d=0;d<gp.length/3;d+=gp.spacing){
+      const p=gp.sample(i*gp.length/3+d);
+      path.lineTo(p.x,p.y);
+    }
+    return path;
+  });
   rect(g,"#07344a",-380,-140,900,660);
   for(let i=0;i<28000;i++) rect(g,"#4dd1fc21",rand()*900-380,rand()*660-140,rand()*4,.24);
   g.fillStyle="#172f30";g.fill(route);
@@ -172,7 +180,16 @@ function harbourView(canvas,map) {
     radar.setTransform(.43,0,0,.43,142,25);
     radar.clearRect(-330,-58,795,500);
     radar.lineWidth=16;radar.strokeStyle="#050816bb";radar.stroke(route);
-    radar.lineWidth=7;radar.strokeStyle="#d6deec";radar.stroke(route);
+    const colours={best:"#d287ff",pb:"#43f9a2",slow:"#ffd84b",base:"#ffffff",equal:"#ffffff"};
+    const splits=s.player.splits,first=splits.length?3*Math.floor((splits.length-1)/3):0;
+    segments.forEach((path,i)=>{
+      radar.lineWidth=10;
+      radar.strokeStyle=colours[splits[first+i]?.mark]??"#9eacc5";
+      radar.stroke(path);
+      const gate=gp.sample(i*gp.length/3);
+      radar.beginPath();radar.arc(gate.x,gate.y,12,0,Math.PI*2);
+      radar.fillStyle="#080d1c";radar.fill();radar.strokeStyle="#fff";radar.lineWidth=4;radar.stroke();
+    });
     for(const c of [...s.cars.filter(c=>c!==s.player),s.player]){
       const p=gp.sample(c.distance);
       radar.beginPath();radar.arc(p.x,p.y,c===s.player?17:11,0,Math.PI*2);

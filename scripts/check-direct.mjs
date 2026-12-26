@@ -80,6 +80,9 @@ try{
   await el("gpTiming").click();
   assert.match(await el("gpPersonal").innerText(),/Started P1/);
   assert.equal(await page.locator(".lapRow").count(),3);
+  assert.equal(await page.locator("#gpPersonal .sectorCell").count(),9);
+  assert.doesNotMatch(await el("gpPersonal").innerText(),/\+\s*\+/);
+  await page.screenshot({path:"data/normalized/direct-sectors.png"});
   assert.equal(await rows.count(),8);
   await el("gpRestart").click();
   await el("gpDraw").click();

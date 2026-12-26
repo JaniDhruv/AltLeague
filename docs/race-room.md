@@ -124,6 +124,19 @@ Pick soft tyres for extra grip early or mediums for a steadier three laps. Hold 
 
 Seven simulated rivals each set a solo time under the same start procedure. Times are ranked to the displayed hundredth of a second. An existing time wins a tie. Check your highlighted grid slot from P1 to P8, then choose **Start race** or **Retry qualifying**. The three-lap race starts on fresh tyres of your selected compound with the same controls and a reset clock. Restarting a paused race keeps the grid. After the finish, **New qualifying** begins a fresh attempt.
 
+### Reading the sectors
+
+The three gates on the mini-map divide Harbour into equal distances. Each split lights up the corresponding section and shows seconds and the gap to your previous best for that sector. Negative means faster. The completed lap stays on the strip until the next S1. The results show all three splits for each lap.
+
+| Cue | Meaning at the crossing |
+| --- | --- |
+| Purple BEST | Faster than the available rival and personal benchmarks |
+| Green PB | Personal improvement |
+| Yellow + | Slower than your personal best |
+| White REF or = | First reference or a tie |
+
+Practice compares only completed practice laps from this visit. Qualifying uses the seven simulated rival runs. Race comparisons start fresh and use only actual crossings, even when the timing sheet estimates a rival's finish. Split comparisons use milliseconds and retain the colour earned at the time. Run `node scripts/check-signals.mjs` for the live HUD and `node --test scripts/tests/sectors.test.mjs` for timing checks.
+
 | Control | Keyboard | Touch |
 | --- | --- | --- |
 | Accelerate | W or ↑ | Gas |
