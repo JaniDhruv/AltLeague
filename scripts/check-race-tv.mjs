@@ -83,6 +83,19 @@ try{
   assert.equal(await el("gpFlash").getAttribute("data-event"),"fastest");
   assert.match(await el("gpFlash").innerText(),/0:52\.345/);
   await shot("fastest");
+  await page.evaluate(()=>{
+    const p=testGP.player;
+    const field=testGP.cars.filter(c=>c!==p);
+    field.splice(4,0,p);
+    testGP.elapsed=60;
+    field.forEach((c,i)=>{c.distance=400-24*i;c.speed=0;});
+    drive(7);
+    p.distance=340;
+    drive(7);
+  });
+  assert.equal(await el("gpFlash").getAttribute("data-event"),"pass");
+  assert.match(await el("gpFlash").innerText(),/P5.*→.*P4/);
+  await shot("pass");
   assert.deepEqual(errors,[]);
   console.log("Broadcast checks passed");
 }finally{await browser.close();}

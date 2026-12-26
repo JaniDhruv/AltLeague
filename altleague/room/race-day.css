@@ -62,12 +62,16 @@ body:has(#gp[open]) {overflow:hidden}
   font:italic 1000 14px Arial;letter-spacing:-.02em;padding:8px 18px 7px 12px;
   clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 #gpFlash span {padding:5px 12px 5px 8px;white-space:pre}
+#gpFlash[data-event=pass] {--accent:#45f4a4}
+#gpFlash i {display:inline-block;color:var(--accent);font:900 20px/12px Arial}
 .tvRecord {font:700 13px var(--mono);color:#dfacff;border-left:3px solid #c675ff;
   background:#251c39;padding:8px;margin-top:10px}
 @media(prefers-reduced-motion:no-preference){
   #gpFlash strong {animation:tvWipe .28s ease-out}
   #gpFlash span {animation:tvWipe .38s ease-out}
+  #gpFlash i {animation:tvArrow .52s ease-out 2}
 }
+@keyframes tvArrow {from{translate:-5px 0;opacity:.4}}
 @keyframes tvWipe {from{opacity:0;translate:-25px 0}}
 @media(min-width:811px) and (min-height:571px){
   #gp[data-view=assisted] #gpFlash {top:calc(11% + 49px)}

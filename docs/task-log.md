@@ -1,5 +1,9 @@
 # Task completion log
 
+## R48.4 — show settled overtakes with a green arrow
+
+`node --test scripts/tests/race-tv.test.mjs` returned no event for a P5 to P3 pass. The three tests passed after adding a 0.45-second confirmation and cancelling outdated notices on repasses. `node scripts/check-race-tv.mjs` verified the green P5 to P4 graphic after a staged overtake.
+
 ## R48.3 — announce outright race lap records
 
 The record test in `node --test scripts/tests/race-tv.test.mjs` failed on missing update logic. The two unit cases passed after tracking completed laps in crossing order at millisecond precision. Rebuilt the room and passed `node scripts/check-race-tv.mjs` including a staged 52.345 second record. The timing sheet retains the best recorded lap through the player finish.

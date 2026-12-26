@@ -370,8 +370,13 @@
     if(!event)return;
     bar.dataset.event=event.type;
     const title=document.createElement("strong"),detail=document.createElement("span");
-    title.textContent="Fastest lap";
-    detail.textContent=event.name+"  "+clock(event.ms);
+    if(event.type==="pass"){
+      title.textContent="Overtake";
+      detail.innerHTML=`P${event.from} <i>→</i> P${event.to}`;
+    }else{
+      title.textContent="Fastest lap";
+      detail.textContent=event.name+"  "+clock(event.ms);
+    }
     bar.append(title,detail);
   }
   function raceBoard(){

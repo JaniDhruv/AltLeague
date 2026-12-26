@@ -3,6 +3,25 @@ import assert from "node:assert/strict";
 import gp from "../../altleague/room/grand-prix.js";
 import tv from "../../altleague/room/race-tv.js";
 
+test("a settled gain displays net positions and disappears after a repass",()=>{
+  const s=gp.grid("soft","driver",null,{drawnSlot:5}),live=tv.create(s);
+  const move=(t,slot)=>{
+    s.elapsed=t;s.player.distance=-7*(slot-1)+1;
+    return live.update(gp.order(s));
+  };
+  assert.equal(move(1,5),null);
+  assert.equal(move(2,4),null);
+  assert.equal(move(2.2,5),null);
+  assert.equal(move(3,5),null);
+  assert.equal(move(4,3),null);
+  assert.deepEqual(move(4.51,3),{type:"pass",from:5,to:3});
+  assert.equal(move(4.7,4),null);
+  assert.equal(move(6,4),null);
+  assert.equal(move(7,3),null);
+  assert.deepEqual(move(7.6,3),{type:"pass",from:4,to:3});
+  assert.equal(move(10,3),null);
+});
+
 test("race records follow actual crossing order, ignore ties and exclude forecasts",()=>{
   const s=gp.grid(),live=tv.create(s),[a,b]=s.cars;
   const read=()=>live.update(gp.order(s));

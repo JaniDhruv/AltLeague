@@ -26,6 +26,25 @@ const raceTV=(()=>{
     }
     const seen=new Map();
     let fastest=null,active=null,until=0;
+    let settled=s.cars.indexOf(s.player)+1,candidate=settled,since=0,pendingPass=null;
+    function passing(position){
+      if(candidate!==position){
+        candidate=position;
+        since=s.elapsed;
+        if(active?.type==="pass")active=null;
+        pendingPass=null;
+      }
+      // Don't announce a pass while the two cars trade places mid-corner.
+      if(settled!==position && s.elapsed-since>=.45){
+        if(position<settled)pendingPass={type:"pass",from:settled,to:position};
+        settled=position;
+      }
+      if(!active && pendingPass){
+        active=pendingPass;
+        pendingPass=null;
+        until=s.elapsed+1.8;
+      }
+    }
     function update(field){
       // Crossings within a rendered frame may belong to several drivers.
       const laps=[];
@@ -45,6 +64,7 @@ const raceTV=(()=>{
         active=fastest={type:"fastest",name,ms,lap};
         until=s.elapsed+2.6;
       }
+      passing(field.indexOf(s.player)+1);
       return s.finished?null:active;
     }
     return {gaps,update,fastest:()=>fastest};
