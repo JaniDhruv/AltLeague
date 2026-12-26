@@ -341,6 +341,7 @@
     result=ceremony.snapshot(gp.classify(s),s.cars.indexOf(s.player)+1,tyre);
     const {rows,position}=result;
     const p=s.player,fast=Math.min(...p.times);
+    const recordLap=broadcast.fastest();
     const key=["harbour",s.difficulty,s.assist,p.manual?"manual":"auto",tyre].join(".");
     const best=readLocal(key,null);
     showPhase("flag",position);
@@ -355,11 +356,27 @@
       ${p.times.map((t,i)=>`<div class="lapRow">Lap ${i+1}
         <span>${t===fast?"<b>Fastest</b> ":""}${duration(t)}</span></div>${splitRow(p.splits.slice(i*3,i*3+3))}`).join("")}
       <small>Personal best · ${duration(record?p.finish:best)}</small>
+      ${recordLap?`<aside class="tvRecord">Fastest lap · ${recordLap.name} · ${clock(recordLap.ms)}</aside>`:""}
     </section>${timingSheet(rows)}`;
     playFinish();
   }
+  let displayed=null;
+  function showEvent(event){
+    if(event===displayed)return;
+    displayed=event;
+    const bar=$("gpFlash");
+    bar.hidden=!event;
+    bar.replaceChildren();
+    if(!event)return;
+    bar.dataset.event=event.type;
+    const title=document.createElement("strong"),detail=document.createElement("span");
+    title.textContent="Fastest lap";
+    detail.textContent=event.name+"  "+clock(event.ms);
+    bar.append(title,detail);
+  }
   function raceBoard(){
     const p=s.player,field=gp.order(s),position=field.indexOf(p);
+    showEvent(broadcast.update(field));
     if(phase==="drive" && !s.finished)syncRadio(position+1);
     $("gpPlace").textContent="P"+(position+1)+" / 8";
     $("gpLap").textContent="LAP "+Math.min(p.times.length+1,gp.laps)+" / "+gp.laps;
@@ -394,6 +411,7 @@
     trackStatus();
     liveSectors(p);
     if(s.targets){
+      showEvent(null);
       if(phase==="drive" && !s.finished)syncRadio(1);
       $("gpPlace").textContent=s.practice?"PRACTICE":"QUALI";
       $("gpLap").textContent="SOLO · 1 LAP";

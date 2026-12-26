@@ -24,7 +24,30 @@ const raceTV=(()=>{
         return Math.max(0,now-(a.time+t*(b.time-a.time)));
       });
     }
-    return {gaps};
+    const seen=new Map();
+    let fastest=null,active=null,until=0;
+    function update(field){
+      // Crossings within a rendered frame may belong to several drivers.
+      const laps=[];
+      for(const c of field){
+        const count=seen.get(c)??0;
+        if(c.times.length===count)continue;
+        let at=0;
+        c.times.forEach((t,i)=>{
+          at+=t;
+          if(i>=count && t>0)laps.push({name:c.name,ms:Math.round(t*1000),lap:i+1,at});
+        });
+        seen.set(c,c.times.length);
+      }
+      if(s.elapsed>=until)active=null;
+      for(const {name,ms,lap} of laps.sort((a,b)=>a.at-b.at)){
+        if(fastest && ms>=fastest.ms)continue;
+        active=fastest={type:"fastest",name,ms,lap};
+        until=s.elapsed+2.6;
+      }
+      return s.finished?null:active;
+    }
+    return {gaps,update,fastest:()=>fastest};
   }
   return {create};
 })();

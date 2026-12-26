@@ -54,6 +54,38 @@ body:has(#gp[open]) {overflow:hidden}
   clip-path:polygon(0 37%,21% 37%,21% 10%,42% 10%,42% 0,58% 0,58% 24%,80% 24%,80% 36%,100% 36%,
     100% 64%,80% 64%,80% 76%,58% 76%,58% 100%,42% 100%,42% 90%,21% 90%,21% 63%,0 63%)}
 #gpResultCall {margin-top:12px;background:#192637}
+#gpFlash {position:absolute;top:calc(8% + 39px);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;pointer-events:none;border-radius:3px 11px 3px 3px;
+  background:#090e1eff;color:#fff;font:800 15px var(--mono);box-shadow:0 4px 20px #07071266;
+  --accent:#d895ff;border-bottom:3px solid var(--accent);overflow:hidden;white-space:nowrap}
+#gpFlash strong {background:var(--accent);color:#150924;text-transform:uppercase;
+  font:italic 1000 14px Arial;letter-spacing:-.02em;padding:8px 18px 7px 12px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+#gpFlash span {padding:5px 12px 5px 8px;white-space:pre}
+.tvRecord {font:700 13px var(--mono);color:#dfacff;border-left:3px solid #c675ff;
+  background:#251c39;padding:8px;margin-top:10px}
+@media(prefers-reduced-motion:no-preference){
+  #gpFlash strong {animation:tvWipe .28s ease-out}
+  #gpFlash span {animation:tvWipe .38s ease-out}
+}
+@keyframes tvWipe {from{opacity:0;translate:-25px 0}}
+@media(min-width:811px) and (min-height:571px){
+  #gp[data-view=assisted] #gpFlash {top:calc(11% + 49px)}
+  #gp #gpHud:has(#gpFlash:not([hidden])) #gpCall {top:max(22%,calc(11% + 90px))}
+}
+@media(max-width:810px) and (min-height:571px){
+  #gpFlash {left:auto;right:3%;top:calc(3% + 178px);transform:none;flex-direction:column;
+    width:min(46%,168px);font-size:13px}
+  #gpFlash strong {width:100%;padding:4px;text-align:center;font-size:12px;clip-path:none}
+  #gpFlash span {padding:4px}
+  #gp #gpHud:has(#gpFlash:not([hidden])) #gpCall {top:calc(3% + 232px);left:auto;right:3%;
+    transform:none;max-width:52%;font-size:12px}
+}
+@media(max-height:570px){
+  #gpFlash {top:calc(11% + 31px);font-size:12px}
+  #gpFlash strong {font-size:11px;padding:6px 13px 6px 7px}
+  #gp[data-view=assisted] #gpFlash {top:calc(18% + 36px)}
+}
 #gpCall {position:absolute;top:20%;left:50%;transform:translateX(-50%);width:max-content;max-width:52%}
 @media(max-width:810px){
   #gpRadio span {display:none}

@@ -193,7 +193,7 @@ The first playable [driving checkpoint](harbour-racing.md) is complete through R
 
 - [x] **R48.1 — Grid introduction.** Reveal four rows with starting positions, driver colours and actual tyres.
 - [x] **R48.2 — Timing tower.** Keep all eight cars visible with estimated gaps to the leader.
-- [ ] **R48.3 — Fastest lap.** Announce new outright race bests in purple.
+- [x] **R48.3 — Fastest lap.** Announce new outright race bests in purple.
 - [ ] **R48.4 — Overtakes.** Show settled position gains with a green arrow.
 - [ ] **R48.5 — Final lap.** Announce the last lap and count down to the flag.
 - [ ] **R48.6 — Driver of the Day.** Recognise gains, pace and consistency on the results sheet.

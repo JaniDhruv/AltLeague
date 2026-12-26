@@ -75,6 +75,14 @@ try{
       });
     }),"tower overlap at "+width);
   }
+  await page.evaluate(()=>{
+    const a=testGP.cars[0];
+    a.times.push(52.345);a.lastLine=52.345;testGP.elapsed=52.345;
+    drive(1);
+  });
+  assert.equal(await el("gpFlash").getAttribute("data-event"),"fastest");
+  assert.match(await el("gpFlash").innerText(),/0:52\.345/);
+  await shot("fastest");
   assert.deepEqual(errors,[]);
   console.log("Broadcast checks passed");
 }finally{await browser.close();}

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R48.3 — announce outright race lap records
+
+The record test in `node --test scripts/tests/race-tv.test.mjs` failed on missing update logic. The two unit cases passed after tracking completed laps in crossing order at millisecond precision. Rebuilt the room and passed `node scripts/check-race-tv.mjs` including a staged 52.345 second record. The timing sheet retains the best recorded lap through the player finish.
+
 ## R48.2 — show all eight drivers and estimated race gaps
 
 `node --test scripts/tests/race-tv.test.mjs` failed on the missing observer. Implemented interpolation from the leading car's passage along the unwrapped course. `node scripts/check-race-tv.mjs` caught clock and dashboard overlaps at 390 and 844 px. The unit test and four viewport checks passed on the rebuilt room after compacting the tower. Gaps stay blank before a car reaches the line.
