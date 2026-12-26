@@ -82,7 +82,9 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 ## Harbour Circuit
 
-On Discover, **Race 3 laps** opens a separate night race. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
+![Driver steering into a right turn at Harbour Circuit with mirrors, rev lights and live timing](images/cockpit.png)
+
+On Discover, **Cockpit race** opens Harbour Circuit. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
 
 Pick soft tyres for extra grip early or mediums for a steadier three laps. You start sixth in the lime car. Hold the throttle through the lights to launch when they go out.
 
@@ -90,14 +92,20 @@ Pick soft tyres for extra grip early or mediums for a steadier three laps. You s
 | --- | --- | --- |
 | Accelerate | W or ↑ | Gas |
 | Brake | S or ↓ | Brake |
-| Move across the track | A / D or ← / → | Left / right buttons |
+| Steer | A / D or ← / → | Left / right buttons |
+| Deploy energy in the cockpit | Hold Space | Hold ERS |
+| Shift down / up with manual gears | Q / E | − / + |
 | Pause | Escape | Pause button |
 
-The steering assist follows the bends and the gearbox shifts automatically. Choose a lane to draft or pass. Follow the dashed line ahead and the target speed. Green means accelerate, amber means ease off and red means brake. Carrying too much speed into a bend pushes you wide. Contact slows the trailing car and the runoff costs speed.
+**Cockpit · Driver** starts with automatic gears. Tap the gearbox button on the grid for manual shifts. Brake in a straight line before the turn, ease off the brake as you turn in and unwind the steering on exit. Holding the steering key builds wheel angle. Tyres have a shared grip limit for braking and turning. If you miss the corner, steer back towards the track and accelerate gently. The stability assist damps steering and keeps the car facing generally forward. Wall strikes cost speed.
 
-The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, review the three lap times, personal fastest lap and running order at the instant you finished. The best total time for each compound is saved locally where browser storage is available. Handling, tyre wear and the racing line are simplified game mechanics.
+The wheel shows gear, speed, lap, rev lights and stored energy. Braking recovers energy. Hold ERS with the throttle on a straight for extra acceleration. Check the mirrors and the orange markers for nearby cars. With sound enabled, listen for gear changes, tyre scrub and kerb vibration. A standard browser gamepad can steer with the left stick, brake and accelerate with the triggers, shift with the bumpers and deploy with the bottom face button.
 
-After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-gp.mjs` on the rebuilt Race Room file. The browser drives a complete race on an accelerated clock using the displayed target speed.
+**Overhead · Assisted** follows the bends automatically and uses automatic gears. Choose a lane to draft or pass. Both modes use a dashed speed guide. Green means accelerate, amber means ease off and red means brake. Contact slows the trailing car and the runoff costs speed.
+
+The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, review the three lap times, personal fastest lap and running order at the instant you finished. Each mode and tyre compound has a separate local best where browser storage is available. Handling, tyre wear, mirrors and the racing line are simplified game mechanics.
+
+After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls, responsive layout and first corner. Run `node scripts/check-gp.mjs` for a complete assisted race on an accelerated clock.
 
 ## Paddock studio
 

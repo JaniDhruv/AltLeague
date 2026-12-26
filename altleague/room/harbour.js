@@ -165,5 +165,6 @@ function harbourView(canvas,map) {
     ctx.restore();
     mini(s);
   }
+  draw.mini=mini;
   return draw;
 }

@@ -2,7 +2,7 @@
 
 // Procedural engine harmonics, passing air and a filtered stand roar. No samples.
 function trackside(button=$("soundDash")) {
-  let ctx, motor, wind, crowd, harmonics, gate, enabled=false, cheer;
+  let ctx, motor, wind, crowd, scrub, rumble, harmonics, gate, enabled=false, cheer;
   function channel(level) {
     const gain=ctx.createGain();
     gain.gain.value=level;
@@ -37,6 +37,8 @@ function trackside(button=$("soundDash")) {
     for(let j=0;j<samples.length;j++) samples[j]=Math.random()*2-1;
     wind=noise(buffer,330,1.4);
     crowd=noise(buffer,990,2.1);
+    scrub=noise(buffer,1650,4.1);
+    rumble=noise(buffer,125,1.8);
   }
   function update(phase,s) {
     if(!enabled) return;
@@ -44,7 +46,13 @@ function trackside(button=$("soundDash")) {
     const driving=phase==="drive", playing=driving||phase==="lights";
     const pitch=driving ? (s.pitch??(2.65*s.speed+(s.deployed?27:0)))+Math.sin(s.elapsed*18)*1.2 : 99;
     for(const {tone,ratio} of harmonics) tone.frequency.setTargetAtTime(pitch*ratio,now,.055);
-    motor.gain.setTargetAtTime(playing ? driving?.14:.066 : 0,now,.07);
+    const shift=s?.shiftTime>0;
+    motor.gain.setTargetAtTime(playing ? driving?(shift?.034:.14):.066 : 0,now,shift?.01:.055);
+    const loaded=driving && s.rpm && s.speed>6;
+    scrub.setTargetAtTime(loaded && s.sliding?.22:0,now,.055);
+    const kerb=loaded && Math.abs(s.lane)>5.45 && !s.off;
+    const gravel=kerb?.27+.18*Math.sin(s.distance*2):s?.off?.35:0;
+    rumble.setTargetAtTime(loaded?(s.impact || s.contact?.6:gravel):0,now,.025);
     wind.setTargetAtTime(driving ? s.off?.43:s.deployed?.26:.11 : 0,now,.09);
     if(phase==="flag") {
       crowd.setTargetAtTime(s.passed?.62:.25,now,.11);

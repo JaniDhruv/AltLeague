@@ -33,11 +33,13 @@ Verstappen takes the title by one point without scoring another point himself. M
 | [Drivers](docs/race-room.md#rivalries-and-teams) | Compare rivals across all 30 scoring sessions, see who contributed each team’s points and save a season recap. |
 | [Multiverse](docs/race-room.md#timeline-tree) | Hunt for the five title changes, fork a timeline or try double points at Abu Dhabi. |
 | [Final Straight](docs/race-room.md#final-straight) | Draft, steer and boost past a rival at Zandvoort, Imola or Monaco. Take your arcade finish into a what-if. |
-| [Harbour Circuit](docs/race-room.md#harbour-circuit) | Select **Race 3 laps** on Discover. Start sixth, choose your tyres and race seven opponents under the floodlights. |
+| [Harbour Circuit](docs/race-room.md#harbour-circuit) | Select **Cockpit race** on Discover. Start sixth under the floodlights, steer through three laps and use recovered energy to pass. Choose the assisted overhead view for a gentler start. |
 | [Daily grid](docs/race-room.md#daily-grid) and [Predict the past](docs/race-room.md#predict-the-past) | Solve three daily puzzles or call which driver will be ahead five laps later. |
 
 <details>
-<summary>See the mobile experience</summary>
+<summary>See the cockpit and mobile experience</summary>
+
+![The cockpit view at Harbour Circuit on the approach to turn one](docs/images/cockpit.png)
 
 <p>
   <img src="docs/images/driver-pass.png" width="24%" alt="Lando Norris driver pass and race selector">

@@ -80,3 +80,47 @@ body:has(#gp[open]) {overflow:hidden}
   #gpPlace,#gpSpeed {font-size:18px}
   #gpMap {width:106px}
 }
+#gpViews button,#gpPaddles {text-align:center;font-weight:700}
+@media(max-aspect-ratio:1/1) {
+  #gp[data-view=driver] #gpDash,#gpDriverTools {bottom:13%}
+}
+@media(max-width:370px){
+  #enterGP {padding-inline:6px;font-size:12px}
+  #startDash {padding-inline:10px}
+}
+#gpViews {margin-bottom:0}
+#gpViews+.gpChoices {margin-top:10px;margin-bottom:10px}
+#gpPaddles {font-size:14px;background:#1e2b39;padding:10px;width:100%;border-radius:7px}
+#gpPaddles[aria-pressed=true] {color:var(--lime)}
+#gpCoach:empty {display:none}
+#gpDriverTools {position:absolute;right:3%;bottom:16%;display:grid;gap:5px;min-width:105px;touch-action:none}
+#gpDriverTools button {border:1px solid #ffffff4a;border-radius:8px;padding:11px;background:#0b0d15d9;touch-action:none;font-size:13px;font-weight:bold}
+#gpDriverTools button:active,#gpDeploy.using {background:var(--lime);color:#07111a}
+#gpEnergy {display:block;width:100%;height:12px;accent-color:var(--lime)}
+#gpShift {display:flex;gap:4px}
+#gpShift button {flex:1}
+#gp[data-view=driver] #gpCoach {top:8%;font-size:16px;padding:6px 13px}
+#gp[data-view=driver] #gpClock {top:2%;font-size:16px;padding:8px 15px}
+#gp[data-view=driver] #gpLights {top:24%}
+#gp[data-view=driver] #gpDash {font-size:12px;padding:10px}
+#gp[data-view=driver] #gpSpeed {font-size:25px}
+@media(max-width:810px){
+  #gpDriverTools {min-width:0;width:96px;bottom:14%}
+  #gpDriverTools button {padding:10px 4px;font-size:12px}
+  #gp[data-view=driver] #gpCoach {top:calc(3% + 166px);left:3%;font-size:13px}
+  #gp[data-view=driver] #gpClock {top:calc(3% + 132px);font-size:12px}
+  #gp[data-view=driver] #gpLights {top:31%}
+  #gp[data-view=driver] #gpDash {font-size:10px}
+  #gp[data-view=driver] #gpSpeed {font-size:18px}
+  #gpViews button {padding:11px 3px}
+}
+@media(max-height:570px){
+  #gpDriverTools {bottom:24%;width:96px}
+  #gpDriverTools button {padding:6px}
+  #gp[data-view=driver] #gpClock {top:2%;left:50%;padding:5px 10px}
+  #gp[data-view=driver] #gpCoach {top:11%;left:50%;padding:5px 10px}
+  #gp[data-view=driver] #gpLights {top:24%}
+  #gp[data-view=driver] #gpDash {font-size:10px;padding:5px}
+  #gp[data-view=driver] #gpSpeed {font-size:17px}
+  #gp[data-view=driver] #gpMap {width:82px}
+}

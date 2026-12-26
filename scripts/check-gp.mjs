@@ -23,6 +23,7 @@ try {
   assert(await el("startDash").isVisible());
   await click("enterGP");
   await phase("grid");
+  await click("gpOverhead");
   await click("gpSound");
   assert.equal(await el("gpSound").getAttribute("aria-pressed"),"true");
   await click("gpSound");
@@ -54,6 +55,7 @@ try {
   // Drive a complete race using the visible target, on an accelerated animation
   // clock. The production physics and finish logic still run every 1/60 second.
   await click("enterGP");
+  await click("gpOverhead");
   await click("gpMedium");
   await page.evaluate(()=>{
     const raf=window.requestAnimationFrame.bind(window);

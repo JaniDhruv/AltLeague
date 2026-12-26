@@ -1,8 +1,7 @@
 "use strict";
 
 // Arcade scenery. All sprites and textures are drawn locally.
-function makeCircuit(canvas) {
-  const c=canvas.getContext("2d",{alpha:false});
+function circuitArt() {
   const layer=(w,h,draw)=>{
     const surface=document.createElement("canvas");
     surface.width=w; surface.height=h;
@@ -76,6 +75,11 @@ function makeCircuit(canvas) {
       g.textAlign="center";g.fillStyle="white";g.font="italic 1000 46px Arial";g.fillText("ALTLEAGUE",320,109,340);
     });
   }
+  return {layer,fill,shape,line,circle,ramp,car};
+}
+function makeCircuit(canvas) {
+  const c=canvas.getContext("2d",{alpha:false});
+  const {layer,fill,shape,line,circle,ramp,car}=circuitArt();
   const cars=["#ff8200","#49ead5","#42bd79","#ae91ff"].map(car);
   const crowd=layer(650,112,g=>{
     fill(g,"#362e43",0,0,650,112);

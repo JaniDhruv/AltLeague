@@ -40,7 +40,7 @@
         <h1 id="hook"></h1>
         <p id="context"></p>
         <button class="primary" id="startDash">Take the wheel &nbsp; ▶</button>
-        <button class="ghost" id="enterGP">Race 3 laps ↗</button>
+        <button class="ghost" id="enterGP">Cockpit race ↗</button>
         <small>Fictional sprint · Real championship points rules</small>
       </div>
       <div id="episode">
@@ -356,16 +356,26 @@
   <section id="gpGrid" class="gpPanel">
     <div class="kicker"><i></i> NIGHT RACE &nbsp; / &nbsp; P6 START</div>
     <h1>Harbour<br><em>Circuit</em></h1>
-    <p>Three laps. Seven rivals. Fight through the field under the floodlights.</p>
+      <p>Three laps. Seven rivals. Start sixth under the floodlights.</p>
+      <div class="gpChoices" id="gpViews">
+        <button id="gpDriver" aria-pressed="true">Cockpit · Driver</button>
+        <button id="gpOverhead" aria-pressed="false">Overhead · Assisted</button>
+      </div>
     <div class="gpChoices">
       <button id="gpSoft" aria-pressed="false"><b>Soft</b>Fast start · Fades</button>
       <button id="gpMedium" aria-pressed="true"><b>Medium</b>Steady grip</button>
     </div>
-    <p>Hold <b>W</b> to accelerate. Brake with <b>S</b> when the line turns red. The car follows the bends. Use <b>A / D</b> to pick your line.</p>
+      <button id="gpPaddles" aria-pressed="false">Gearbox · Automatic</button>
+      <p id="gpHelp"></p>
     <small>Arrow keys or touch also work · Fictional 2.3 km course</small>
     <button class="primary" id="gpStart">Start race &nbsp; ▶</button>
   </section>
   <section id="gpHud" hidden>
+      <div id="gpDriverTools">
+        <meter id="gpEnergy" min="0" max="1" aria-label="Stored energy"></meter>
+        <button id="gpDeploy" data-gp="deploy">ERS · Space</button>
+        <div id="gpShift"><button id="gpDown">− Q</button><button id="gpUp">+ E</button></div>
+      </div>
     <div id="gpBoard">
       <div id="gpPlace"></div><span id="gpLap"></span>
       <div id="gpOrder"></div>

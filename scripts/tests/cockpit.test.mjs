@@ -63,3 +63,17 @@ test("a stationary driver can turn the wheel without moving or rotating the car"
   assert(p.wheel>.9);
   assert.deepEqual([p.distance,p.lane,p.heading],[0,0,0]);
 });
+
+test("the complete circuit can be driven within the barriers using steering and pedals",()=>{
+  const s=gp.grid("medium","driver"),p=s.player;
+  for(let i=0;i<60*240 && !s.finished;i++){
+    const bend=gp.sample(p.distance+5);
+    const target=bend.target*.96;
+    const steer=bend.curve*p.speed**2/28-p.lane*.15-p.heading*2;
+    gp.step(s,{steer,gas:p.speed<target,brake:p.speed>target+2},1/60);
+    assert.equal(p.impact,0);
+  }
+  assert(s.finished);
+  assert.equal(p.times.length,3);
+  assert(p.times.every(n=>n>0));
+});

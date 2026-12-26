@@ -138,6 +138,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R22 — Driver handling.** Integrate steering, combined grip, energy recovery and optional paddle shifts.
 
+- [x] **R23 — Cockpit race.** Race from the driver's seat with a live steering wheel, mirrors, braking boards and proximity warnings.
+
 Additional work requiring separate evidence or infrastructure
 
 - [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.

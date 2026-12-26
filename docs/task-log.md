@@ -1,5 +1,9 @@
 # Task completion log
 
+## R23 — Cockpit race
+
+Red on missing driver view, then on the pause guide missing ERS. Built with python -m altleague.race_room. Ran node scripts/check-cockpit.mjs in Chrome covering launch, energy use, shifts, the first braking zone, steering and both phone orientations. Verified a full simulated three-lap drive in Node. Browser regressions check-gp, check-drive, check-fans, check-room and check-paddock passed. Ran python -m unittest and node --test scripts/tests/*.test.mjs with 60 and 46 passes. Replay and all 182 scenario checks matched. Audio quality and physical gamepad input were not assessed.
+
 ## R22 — Driver handling
 
 Five new tests failed before implementation. The first pass exposed an upshift lock at high starting speed. After the fix, node --test scripts/tests/*.test.mjs passed 45 tests. A three-lap steering probe completed all laps without a barrier impact. The overhead game keeps its existing assisted controls.
