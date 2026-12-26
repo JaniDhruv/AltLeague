@@ -1,35 +1,97 @@
 # AltLeague
-Explore the “what ifs” of Formula 1. Change a finish, follow the points through the season and see how both championships would change.
 
-[2025 Core v1.0.0 · Setup, release notes and limitations](docs/2025-core-release.md) · [Performance results](docs/performance-2025.md)
+**Could one different finish have changed the 2025 Formula 1 champion?**
 
-## Replay a 2025 Grand Prix
+Lando Norris beat Max Verstappen by two points. AltLeague lets you replay the season, give a retired driver a finishing position and see who gains or loses points in both championships. Of the **182** single-race choices, **five** change the drivers’ champion. Can you find them all?
 
-Choose **Take the wheel** for Final Straight, an original arcade sprint. Draft, steer and boost to pass. The resulting finish feeds into a single-race what-if. Switch between Zandvoort, Imola and Monaco using the episode arrows. Sound effects are optional.
+[Run locally](#run-locally) · [Race Room guide](docs/race-room.md) · [Core v1.0.0](docs/2025-core-release.md) · [Verified standings](docs/data-audit/2025-replay-report.json) · [Roadmap](docs/2025-roadmap.md)
 
-Start with **Championship Heist** to hunt for the five title-changing finishes, or use **Multiverse → Timeline tree** to combine edits and experiment with GP scoring. **Season globe** opens race stories. **Drivers** includes rivalry cards and constructor breakdowns. **Daily grid** offers three puzzles per day. Inside a race, **Lap ghosts** illustrates two recorded durations at constant speed without GPS tracking.
+![AltLeague Paddock showing the Ferrari SF-25 concept car in the interactive garage](docs/images/paddock.png)
 
-[Race Room](docs/race-room.md) covers all 24 Grands Prix. Play or scrub through a race, compare two drivers, jump to a lead change and check the underlying timing records. Follow the [local setup](docs/race-room.md#build-and-open), run `python -m altleague.race_room` and open `data/normalized/race-room.html`. The timing data is for non-commercial use.
+<details>
+<summary><strong>Reveal one title-changing finish</strong></summary>
 
-## Try the 2025 what-if demo
+In **Championship Heist**, choose the Emilia Romagna GP, put Kimi Antonelli in P2 and select **Test this finish**. Verstappen still wins at Imola. Norris drops from second to third and loses three points.
 
-With the pinned archive available, run `python -m altleague.demo` and open `data/normalized/altleague.html` in a browser. Choose **Single race** for the Dutch GP walkthrough or **Full season** to browse all 30 sessions, combine assumed finishes, compare running totals and inspect theoretical points ceilings. The [demo guide](docs/demo.md) covers editable presets, file formats and setup.
+| Season total | History | With Antonelli P2 |
+| --- | ---: | ---: |
+| Lando Norris | **423** | 420 |
+| Max Verstappen | 421 | **421** |
+
+Verstappen takes the title by one point without scoring another point himself. McLaren loses six points because Oscar Piastri also moves down a place. Every other race stays as recorded.
+
+</details>
+
+## Explore the season
+
+**Race Room** is the fan experience on the current branch. **2025 Core** is the standalone championship calculator. Both work offline after setup.
+
+| In Race Room | Try this |
+| --- | --- |
+| [Paddock](docs/race-room.md#paddock-studio) | Tour 10 garages, rotate a 3D car and open a driver pass. Switch Red Bull from round 2 to round 3 to see the seat swap, then follow a driver from lap one. |
+| [Race replay](docs/race-room.md#build-and-open) | Pick any of the 24 Grands Prix on the globe. Scrub through the timing tower, jump to a pit stop or compare two recorded lap times with Lap ghosts. |
+| [Drivers](docs/race-room.md#rivalries-and-teams) | Compare rivals across all 30 scoring sessions, see who contributed each team’s points and save a season recap. |
+| [Multiverse](docs/race-room.md#timeline-tree) | Hunt for the five title changes, fork a timeline or try double points at Abu Dhabi. |
+| [Final Straight](docs/race-room.md#final-straight) | Draft, steer and boost past a rival at Zandvoort, Imola or Monaco. Take your arcade finish into a what-if. |
+| [Daily grid](docs/race-room.md#daily-grid) and [Predict the past](docs/race-room.md#predict-the-past) | Solve three daily puzzles or call which driver will be ahead five laps later. |
+
+<details>
+<summary>See the mobile experience</summary>
+
+<p>
+  <img src="docs/images/driver-pass.png" width="31%" alt="Lando Norris driver pass and race selector">
+  <img src="docs/images/final-straight.png" width="31%" alt="Final Straight on a phone with steering and boost controls">
+  <img src="docs/images/what-if.png" width="31%" alt="The Dutch GP what-if with Norris moved from P18 to P4">
+</p>
+
+</details>
+
+In **Core**, [try the Dutch GP walkthrough](docs/demo.md#single-race-walkthrough) or combine changes across seven eligible races. Compare running totals, inspect theoretical points ceilings and export a versioned JSON file to reproduce your scenario.
+
+## Run locally
+
+Use [Python 3.14.7](.python-version) from the repository root. The builds use the standard library. Create the directories below, keep both ZIPs intact and save the files without changing their contents. **Core needs only the first download. Race Room needs all four** and the current checkout.
+
+| Download | Save as |
+| --- | --- |
+| [F1DB results](https://github.com/f1db/f1db/releases/download/v2026.23.0/f1db-csv.zip) | `data/raw/f1db-v2026.23.0/f1db-csv.zip` |
+| [RaceData timing](https://github.com/TracingInsights/RaceData/releases/download/data-e3dc87c/data.zip) | `data/raw/jolpica/laps.zip` |
+| [Circuit outlines](https://raw.githubusercontent.com/bacinger/f1-circuits/fda4a2f74728fa033c81ba8d3b628966a4a095d2/f1-circuits.geojson) | `data/raw/jolpica/f1-circuits.geojson` |
+| [Circuit licence](https://raw.githubusercontent.com/bacinger/f1-circuits/fda4a2f74728fa033c81ba8d3b628966a4a095d2/LICENSE.md) | `data/raw/jolpica/LICENSE.md` |
+
+Run the command for your chosen app, then open the generated file directly in a browser. Only external evidence links need internet access.
+
+| App | Build command | Open |
+| --- | --- | --- |
+| Race Room | `python -m altleague.race_room` | `data/normalized/race-room.html` |
+| Core | `python -m altleague.demo` | `data/normalized/altleague.html` |
+
+On Windows, if the Python shortcut fails and the pinned interpreter is installed with uv, replace `python` with `uv run --offline --no-project python`.
+
+## How the results work
+
+- **History.** The [season replay](docs/data-audit/2025-replay-report.json) matches both championship tables across 24 Grands Prix and six sprints. Points follow each driver’s constructor that weekend. Ties use Grand Prix finish counts.
+- **What-ifs.** You supply the finish for one [confirmed mechanical retirement](docs/data-audit/2025-retirement-decisions.json) per eligible GP. Other classified drivers keep their relative order. Disqualifications and sprint results stand. The engine recalculates points without inventing new laps or strategy.
+- **Illustration.** Race Room contains 26,657 recorded lap times. Circuit motion illustrates timing without GPS. The garages share an original 3D car model with concept liveries. The driving games are fictional.
+- **Next.** The [modelling roadmap](docs/2025-roadmap.md#g-acquire-modelling-evidence) starts with data coverage and evaluation. Finish probabilities and Monte Carlo seasons remain future work.
 
 ## Run the offline tests
 
-Install [CPython](https://www.python.org/downloads/) and [Node.js](https://nodejs.org/en/download) matching the versions in `.python-version` and `.node-version`. From the repository root run both commands. No package installation, credentials or race downloads are needed.
+Use the pinned [Python](.python-version) and [Node.js](.node-version) versions. These suites run without race downloads, credentials or third-party packages.
 
 ```sh
 python -m unittest
 node --test scripts/tests/*.test.mjs
 ```
 
-On Windows with uv and the pinned interpreter already installed, use `uv run --offline --no-project python -m unittest` if the Store alias fails. The first command discovers engine tests in `tests/`. The second checks the committed evidence.
-
-See the [toolchain](docs/toolchain.md), [2025 roadmap](docs/2025-roadmap.md) and [data audit](docs/data-audit/README.md) for the separate full-season comparison.
-
 ## Replay the 2025 season
 
-With the [pinned F1DB archive](docs/data-audit/README.md#production-import) in place, run `python -m altleague.replay` from the repository root. The command prints both championship tables and a list of discrepancies. A nonzero exit signals an input failure or a discrepancy.
+With the F1DB ZIP in place, run `python -m altleague.replay` to print both standings and any discrepancies. After building Core, run `node scripts/verify-season.mjs` to compare the browser calculations with Python.
 
-The [verified replay](docs/data-audit/2025-replay-report.json) covers the actual 2025 season. All 30 sessions awarded full points. The engine uses corrected classifications, attributes each entry to its constructor that weekend and breaks championship ties using Grand Prix finishes.
+[Toolchain](docs/toolchain.md) · [Data audit](docs/data-audit/README.md) · [Browser checks and performance](docs/performance-2025.md) · [Task log](docs/task-log.md)
+
+## Code and data
+
+AltLeague is an independent fan project. The code uses the [GNU AGPL v3](LICENSE). [F1DB](https://github.com/f1db/f1db) results by Marcel Overdijk and contributors are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Keep Race Room local and non-commercial. Its adapted Ergast/Jolpica timing via TracingInsights uses [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See the [source credits](docs/race-room.md#evidence) for timing, circuit outlines and geography. Raw downloads and generated apps stay outside Git.

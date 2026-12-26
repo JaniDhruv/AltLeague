@@ -130,6 +130,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R17 — Driver passes.** Browse illustrated driver cards, switch race lineups and link to profiles and race action.
 - [x] **R18 — Garage redesign.** Improve car framing, materials, lighting and pit surroundings with an expanded viewer.
 
+- [x] **R19 — Repository guide.** Show the current fan experience and document the two offline builds.
+
 Additional work requiring separate evidence or infrastructure
 
 - [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.

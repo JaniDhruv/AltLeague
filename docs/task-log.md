@@ -1,5 +1,9 @@
 # Task completion log
 
+## R19 — Repository guide
+
+Checked the Imola P2 example, five title changes and timing coverage against the Race Room payload. Verified local README links, anchors and screenshots. Ran python -m altleague.replay with no mismatches, python -m altleague.demo and node scripts/verify-season.mjs with all 182 choices matching.
+
 ## R18 — Garage redesign
 
 The first Chrome check measured the old car at 58.6% of the desktop scene. Added framing thresholds for desktop and mobile, then reproduced and corrected an overlap with the chassis label in expanded front and rear views. Reviewed offline screenshots and checked all five presets, both exits, ten teams and driver passes. The check-fans, check-room and check-drive regressions also passed. Ran python -m altleague.race_room, python -m unittest, node --test scripts/tests/*.test.mjs and node scripts/check-paddock.mjs.
