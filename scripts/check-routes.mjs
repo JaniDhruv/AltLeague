@@ -15,7 +15,7 @@ try{
   const phase=name=>page.locator('#gp[data-phase="'+name+'"]').waitFor();
   await page.goto(pathToFileURL("data/normalized/race-room.html").href);
   assert(await el("enterWeekend").isVisible(),"Race weekend entry");
-  assert.match(await el("enterGP").innerText(),/quick race/i);
+  assert.match(await el("enterGP").innerText(),/direct gp/i);
   assert(await el("harbourOutline").evaluate(path=>{
     const b=path.getBBox(),v=path.ownerSVGElement.viewBox.baseVal;
     return b.x-8>=v.x && b.y-8>=v.y && b.x+b.width+8<=v.x+v.width && b.y+b.height+8<=v.y+v.height;
@@ -78,6 +78,7 @@ try{
       await click("briefBack");
     }
     await phase("grid");
+    assert.equal(await el("gpDraw").isVisible(),route==="quick");
     assert.equal(await el("gp").getAttribute("data-route"),route==="quick"?"quick":"weekend");
     assert(await el("briefVoice").evaluate(a=>a.paused));
     await click("gpHard");

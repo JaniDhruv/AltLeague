@@ -21,6 +21,32 @@ test("closed circuit with a real grid and advance braking zones",()=>{
   assert(s.cars[0].distance>0);
 });
 
+test("skipping qualifying draws every grid slot without inventing a lap",()=>{
+  const setup={difficulty:"hard",assist:"light"};
+  const rivals=gp.grid("soft","driver",Infinity,setup).cars.slice(0,-1).map(c=>c.name);
+  for(let i=0;i<=7;i++){
+    for(const draw of [i/8,(i+1)/8-Number.EPSILON]){
+      let calls=0;
+      const s=gp.grid("soft","driver",null,{...setup,random:()=>{calls++;return draw;}});
+      assert.equal(calls,1,"one draw per skipped qualifying");
+      assert.equal(s.cars.indexOf(s.player),i);
+      assert.equal(s.player.qualifyingTime,null);
+      assert.equal(s.drawnSlot,i+1);
+      assert.equal(s.player.tyre,"soft");
+      assert.equal(s.difficulty,"hard");
+      assert.equal(s.assist,"light");
+      assert.equal(s.mode,"driver");
+      assert.deepEqual(s.cars.filter(c=>c!==s.player).map(c=>c.name),rivals);
+      s.cars.forEach((car,j)=>{
+        assert.equal(car.distance,-7*j);
+        assert.equal(car.lane,j%2?2.25:-2.25);
+      });
+      const restart=gp.grid("soft","driver",null,{...setup,drawnSlot:s.drawnSlot,random:()=>assert.fail("redraw")});
+      assert.deepEqual(restart,s);
+    }
+  }
+});
+
 test("one solo qualifying lap earns a fresh race grid in either view",()=>{
   for(const mode of ["driver","assisted"]){
     const q=gp.qualifying("soft",mode),p=q.player;

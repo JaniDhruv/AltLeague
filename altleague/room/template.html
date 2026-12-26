@@ -79,8 +79,8 @@
         <h2 id="harbourTitle">Harbour <em>Circuit</em></h2>
       </div>
       <div class="harbourRoutes">
-        <button id="enterWeekend"><strong>Race weekend <span>↗</span></strong>Start in the garage</button>
-        <button id="enterGP"><strong>Quick race <span>↗</span></strong>Go to qualifying setup</button>
+        <button id="enterWeekend"><strong>Race weekend <span>↗</span></strong>Garage · Qualifying · Race</button>
+        <button id="enterGP"><strong>Direct GP <span>↗</span></strong>Qualify or draw a slot</button>
       </div>
     </section>
     <div id="shortcuts">
@@ -383,9 +383,10 @@
     <button id="gpExit" aria-label="Close circuit race">×</button>
   </div>
   <section id="gpGrid" class="gpPanel">
-    <div class="kicker"><i></i> <span id="gpStage">QUALIFYING &nbsp; / &nbsp; NIGHT RACE</span></div>
-    <h1>Harbour<br><em>Circuit</em></h1>
-      <p>One solo lap sets your grid spot. Seven rivals. Three laps.</p>
+    <div>
+      <div class="kicker"><i></i> <span id="gpStage">QUALIFYING &nbsp; / &nbsp; NIGHT RACE</span></div>
+      <h1>Harbour<br><em>Circuit</em></h1>
+      <p id="gpFormat"></p>
       <div class="gpLevelTitle">Difficulty <span>Pole target &nbsp; <b id="gpPole"></b></span></div>
       <div class="gpChoices" id="gpDifficulty" role="group" aria-label="Difficulty">
         <button id="gpEasy" data-level="easy" aria-pressed="false">Easy</button>
@@ -397,21 +398,25 @@
         <button id="gpDriver" aria-pressed="true">Cockpit</button>
         <button id="gpOverhead" aria-pressed="false">Overhead</button>
       </div>
-    <div class="gpChoices" role="group" aria-label="Tyres">
-      <button id="gpSoft" aria-pressed="false"><b>Soft</b>Fast start · Fades</button>
-      <button id="gpMedium" aria-pressed="true"><b>Medium</b>Steady grip</button>
     </div>
-    <div class="gpSetup">
-      <label>Steering assist<select id="gpAssist">
-        <option value="full">Full</option><option value="light" selected>Light</option><option value="off">Off</option>
-      </select></label>
-      <button id="gpPaddles" aria-pressed="false">Automatic</button>
-    </div>
-    <p id="gpHelp"></p>
-    <small>W / S pedals · A / D steer · Space ERS · Arrows or touch</small>
-    <div id="gpLaunch">
-      <button class="primary" id="gpStart">Start qualifying &nbsp; ▶</button>
-      <button class="ghost" id="meetEngineer">Meet engineer ↗</button>
+    <div>
+      <div class="gpChoices" id="gpTyres" role="group" aria-label="Tyres">
+        <button id="gpSoft" aria-pressed="false"><b>Soft</b>Fast start · Fades</button>
+        <button id="gpMedium" aria-pressed="true"><b>Medium</b>Steady grip</button>
+      </div>
+      <div class="gpSetup">
+        <label>Steering assist<select id="gpAssist">
+          <option value="full">Full</option><option value="light" selected>Light</option><option value="off">Off</option>
+        </select></label>
+        <button id="gpPaddles" aria-pressed="false">Automatic</button>
+      </div>
+      <p id="gpHelp"></p>
+      <small>W / S pedals · A / D steer · Space ERS · Arrows or touch</small>
+      <div id="gpLaunch">
+        <button class="primary" id="gpDraw" hidden>Skip qualifying ▶<span>Random grid · P1–P8</span></button>
+        <button class="primary" id="gpStart">Start qualifying &nbsp; ▶</button>
+        <button class="ghost" id="meetEngineer">Meet engineer ↗</button>
+      </div>
     </div>
   </section>
   <dialog id="briefing" aria-label="Garage briefing">

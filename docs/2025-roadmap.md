@@ -184,7 +184,7 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 Follow the [driving plan and acceptance checks](harbour-racing.md) one task at a time. R45–R48 form the first playable checkpoint. Keep penalties and official sporting rules deferred.
 
 - [x] **R44 — Plan.** Define the two routes, visual language and simulation stages.
-- [ ] **R45 — Race weekend and Direct GP.** Offer qualifying or a random starting slot in Direct GP. Confirm the grid before launch.
+- [x] **R45 — Race weekend and Direct GP.** Offer qualifying or a random starting slot in Direct GP. Confirm the grid before launch.
 - [ ] **R46 — Free practice.** Add an optional repeatable session before weekend qualifying.
 - [ ] **R47 — Live sector timing.** Track splits, field and personal bests, colour cues and lap summaries.
 - [ ] **R48 — Signals and track status.** Show start lights, incident cautions, green and chequered flags.

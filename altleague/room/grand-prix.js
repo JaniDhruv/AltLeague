@@ -90,14 +90,21 @@ const grandPrix=(()=>{
     const targets=benchmarks(difficulty).map(c=>c.qualifyingTime);
     return {...solo(car("YOU","#bcff38",tyre,1),mode,difficulty),targets,assist};
   }
-  function grid(tyre="medium",mode="assisted",lapTime=Infinity,{difficulty="medium",assist=mode==="driver"?"off":"full"}={}){
+  // A null lap explicitly skips qualifying. A restart reuses the original draw.
+  function grid(tyre="medium",mode="assisted",lapTime=Infinity,
+    {difficulty="medium",assist=mode==="driver"?"off":"full",drawnSlot,random=Math.random}={}){
     const player=car("YOU","#bcff38",tyre,1);
-    player.qualifyingTime=hundredths(lapTime);
     const cars=benchmarks(difficulty).map(c=>({...c,times:[]}));
-    cars.push(player);
-    cars.sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
+    player.qualifyingTime=lapTime===null?null:hundredths(lapTime);
+    if(lapTime===null){
+      drawnSlot??=1+Math.floor(random()*(cars.length+1));
+      cars.splice(drawnSlot-1,0,player);
+    }else{
+      cars.push(player);
+      cars.sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
+    }
     cars.forEach((c,i)=>{c.distance=-7*i;c.lane=i%2?2.25:-2.25;});
-    return {cars,player,elapsed:0,finished:false,mode,laps,difficulty,assist};
+    return {cars,player,elapsed:0,finished:false,mode,laps,difficulty,assist,drawnSlot:lapTime===null?drawnSlot:null};
   }
   const grip=c=>c.tyre==="soft"?1.055-.041*Math.max(0,c.distance/length):1-.009*Math.max(0,c.distance/length);
   const gap=(a,b)=>wrap(b.distance-a.distance+length/2,length)-length/2;

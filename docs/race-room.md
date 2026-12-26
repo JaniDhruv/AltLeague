@@ -96,7 +96,7 @@ On Discover, find **Harbour Circuit** below Final Straight. **Race weekend** fol
 
 Select **Ready · Qualifying** to watch the mechanic lower the car. From inside the helmet, you tighten the cuff, close the visor and take the wheel. **Skip to lights** cuts to your chosen camera. Escape or losing focus during preparation returns you to setup. The lap clock stays stopped until lights out.
 
-**Quick race** opens setup directly. Quick entry, reduced motion and qualifying retries go straight from setup to the countdown. Both routes require one solo qualifying lap to earn a grid spot for the three-lap race. **Take the wheel** still starts the separate Final Straight arcade game.
+**Direct GP** opens setup immediately. Choose **Start qualifying** to earn your place in one lap or **Skip qualifying** to draw a random P1–P8 start. Each spot has the same chance. The draw shows all eight cars in starting order with red S for soft tyres and yellow M for mediums. Choose **Start race** to go to the lights. Restarting a paused race keeps the draw. **Back to setup** lets you qualify or draw again. **Take the wheel** still starts the separate Final Straight arcade game.
 
 Select **Setup** beside the tyre badge in either scene to pause and change tyres, difficulty, steering assist, gearbox or camera. Changes apply immediately. Look for red sidewalls on soft tyres and yellow on mediums. Rio's tablet shows the current selections. Choose **Done** and press Play to continue, or go straight to setup to review them before qualifying.
 
@@ -108,7 +108,7 @@ Rio also calls contact with the car ahead or a hit from behind. During qualifyin
 
 Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings. Exiting and reopening clears the session and restores the cockpit, automatic gearbox and medium tyres. The saved difficulty and steering assist still apply.
 
-Choose the opposition before qualifying. **Medium** is the initial setting. The pole target updates with each tier. All eight cars use the same grip, steering, gear changes and collision physics.
+Choose the opposition in setup. **Medium** is the initial setting. The pole target updates with each tier. All eight cars use the same grip, steering, gear changes and collision physics.
 
 | Difficulty | Rival behaviour | Initial steering assist |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Choose the opposition before qualifying. **Medium** is the initial setting. The 
 
 Choosing a tier sets its steering preset. Change **Steering assist** independently afterwards. Full follows the bends and lets you choose a passing line. Light helps turn the wheel and correct drift. Off leaves steering to you. You control the pedals at every level. The game remembers your tier and assist locally when storage is available.
 
-Pick soft tyres for extra grip early or mediums for a steadier three laps. Both views open with **Start qualifying**. Hold the throttle through the lights to launch when they go out. Drive one timed solo lap from a standing start. The board shows the time to beat for pole.
+Pick soft tyres for extra grip early or mediums for a steadier three laps. Hold the throttle through the lights to launch when they go out. If you qualify, drive one timed solo lap from a standing start. The board shows the time to beat for pole.
 
 Seven simulated rivals each set a solo time under the same start procedure. Times are ranked to the displayed hundredth of a second. An existing time wins a tie. Check your highlighted grid slot from P1 to P8, then choose **Start race** or **Retry qualifying**. The three-lap race starts on fresh tyres of your selected compound with the same controls and a reset clock. Restarting a paused race keeps the grid. After the finish, **New qualifying** begins a fresh attempt.
 
@@ -149,7 +149,7 @@ Choose **Timing board** or press Escape during the scene to see all eight finish
 
 Choose **Interview** from either screen to meet Kai Mercer. The question depends on where you started and finished. Pick one of two answers to hear Kai’s response. Use **Sound on** to hear the current line, or read along with sound off. **Replay interview** lets you try the other answer. **Skip interview**, **Timing board** and Escape return you to the results. Your answer stays in the interview and never affects points.
 
-After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. Add `--weekend` to enter through the garage. Run `node scripts/check-routes.mjs` to compare starts from the full briefing, skip and quick routes. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
+After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. Add `--weekend` to enter through the garage. Run `node scripts/check-routes.mjs` to compare qualifying through both routes and `node scripts/check-direct.mjs` for the random grid, restart and three-lap race. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
 
 The [weekend review](harbour-weekend.md#r43-weekend-review) covers offline playback, both entry routes, focus recovery and frame pacing. Run `node scripts/check-harbour.mjs` to repeat the six route and screen-size combinations, including the interviews. Run `node scripts/check-visor.mjs` to check the cockpit view down the starting straight.
 

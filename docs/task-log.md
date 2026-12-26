@@ -1,5 +1,13 @@
 # Task completion log
 
+## R45 — Race weekend and Direct GP
+
+Direct GP lets the player draw P1–P8 or qualify. A draw preserves rival order and uses a staggered grid with tyre badges. It has no player qualifying time or qualifying radio praise. A paused race restarts from the same grid. Race weekend still requires the timed lap. Difficulty, physics, timing and points are unchanged.
+
+The new test in `node --test scripts/tests/grand-prix.test.mjs` failed with zero draws. `node scripts/check-direct.mjs` found the old Quick race label, then the layout checks caught clipped launch and engineer controls at 320 px. After updating the engine, setup and confirmation board, rebuilt with `python -m altleague.race_room`. All 10 Grand Prix tests passed, including both edges of every draw interval. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 94.
+
+Chrome passed `node scripts/check-direct.mjs` with controlled draws, a paused P1 restart, three accelerated laps using automatic test inputs, the timing board and a fresh P8 draw. Reviewed local `data/normalized/direct-setup-*.png` and `direct-grid-*.png` captures. `node scripts/check-routes.mjs` verified identical earned grids through both weekend paths and Direct GP. Screen checks used emulated viewports. No physical device run.
+
 ## R44 — Harbour driving plan
 
 Mapped both entry routes against the existing garage, qualifying, race and finish flow. The [driving plan](harbour-racing.md) covers all five former backlog items, the timing colours and flags, and the decision to keep penalties deferred. Cross-checked the R44–R53 sequence against the roadmap. Documentation only.

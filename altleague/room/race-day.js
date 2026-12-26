@@ -44,7 +44,7 @@
     return {...s.player,elapsed:s.elapsed,pitch:s.player.rpm/60,passed:place===1,podium:place>0 && place<=3};
   }
   function syncRadio(position){
-    const session=s.targets && phase==="drive"?"solo":phase;
+    const session=phase==="qualified" && s.drawnSlot?"draw":s.targets && phase==="drive"?"solo":phase;
     const now=performance.now()/1000;
     const {times,contact,rearContact,impact,off}=s.player;
     const call=nextCall({phase:session,position,lap:times.length+1,enabled:radioOn,
@@ -103,7 +103,7 @@
     $("gpResume").hidden=phase!=="pause";
     $("gpRace").hidden=phase!=="qualified";
     $("gpRestart").textContent=phase==="pause" && !s.targets?"Restart race":
-      phase==="flag"?"New qualifying":"Retry qualifying";
+      s.drawnSlot?"Back to setup":phase==="flag"?"New qualifying":"Retry qualifying";
     sound.update(phase,audio());
     syncRadio(position??gp.order(s).indexOf(s.player)+1);
     last=null;
@@ -128,9 +128,12 @@
     $("gpPole").textContent=time(s.targets[0]);
     $("gpPace").textContent=presets[difficulty].pace;
     const weekend=dialog.dataset.route==="weekend";
+    $("gpDraw").hidden=weekend;
     $("gpStart").textContent=needsPrep()?"Ready · Qualifying ▶":"Start qualifying ▶";
-    $("gpStage").textContent=weekend?"WEEKEND  /  CAR SETUP":"QUALIFYING  /  NIGHT RACE";
-    $("gpSession").textContent=(weekend?"RACE WEEKEND":"HARBOUR CIRCUIT")+" / "+levelName();
+    $("gpFormat").textContent=weekend?"One solo lap sets your grid spot. Seven rivals. Three laps.":
+      "Three laps. Seven rivals. Draw a grid spot or earn it in one lap.";
+    $("gpStage").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+"  /  "+levelName().toUpperCase();
+    $("gpSession").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+" / "+levelName();
     $("meetEngineer").textContent=weekend?"Replay briefing ↻":"Meet engineer ↗";
     $("gpDriver").setAttribute("aria-pressed",driver);
     $("gpOverhead").setAttribute("aria-pressed",!driver);
@@ -163,14 +166,21 @@
       (paddles?"Q downshifts and E upshifts.":"The gearbox shifts automatically.")+"</p>";
     $("gpResume").focus();
   }
-  function startingGrid(lapTime){
-    s=gp.grid(tyre,dialog.dataset.view,lapTime,settings());
+  function startingGrid(lapTime,drawnSlot){
+    s=gp.grid(tyre,dialog.dataset.view,lapTime,{...settings(),drawnSlot});
     s.player.manual=paddles;
     lights=3;carry=0;
     const slot=s.cars.indexOf(s.player)+1;
     showPhase("qualified",slot);
-    $("gpStatus").textContent=slot===1?"Pole position · P1":"Qualified P"+slot;
-    $("gpSummary").innerHTML="<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+
+    $("gpStatus").textContent=s.drawnSlot?"Starting P"+slot:slot===1?"Pole position · P1":"Qualified P"+slot;
+    $("gpSummary").innerHTML=s.drawnSlot?
+      `<p>Random draw · ${tyre} tyres · 3 laps</p>
+       <ol class="drawGrid" aria-label="Starting grid">${s.cars.map((c,i)=>
+         `<li class="${c===s.player?"you":""}" style="--paint:${c.color}">
+           <b>P${i+1}</b><strong>${c.name}</strong>
+           <abbr class="${c.tyre}" title="${c.tyre} tyres">${c.tyre[0].toUpperCase()}</abbr>
+         </li>`).join("")}</ol>`:
+      "<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+
       "<small>"+levelName()+" · Starting grid · Three laps</small><ol>"+s.cars.map(c=>
         '<li class="'+(c===s.player?"you":"")+'" style="color:'+c.color+'">'+c.name+
         '<span>'+time(c.qualifyingTime)+'</span></li>').join("")+"</ol>";
@@ -409,7 +419,7 @@
     const intro=route==="weekend";
     grid(intro?"briefing":"grid");
     if(intro)openBriefing(true);
-    else $("gpStart").focus({preventScroll:true});
+    else $("gpDraw").focus({preventScroll:true});
   }
   $("enterGP").onclick=()=>enter("quick");
   $("enterWeekend").onclick=()=>enter("weekend");
@@ -478,6 +488,9 @@
     sound.visor(shot.seal);
     frame=requestAnimationFrame(prepareTick);
   }
+  $("gpDraw").onclick=()=>{
+    if(phase==="grid" && dialog.dataset.route==="quick")startingGrid(null);
+  };
   $("gpStart").onclick=()=>{
     if(phase!=="grid")return;
     if(!needsPrep() || reduced())return launch();
@@ -495,9 +508,10 @@
   };
   $("gpPause").onclick=pause;
   $("gpRestart").onclick=()=>{
-    if(phase==="pause" && !s.targets)return startingGrid(s.player.qualifyingTime);
+    if(phase==="pause" && !s.targets)return startingGrid(s.player.qualifyingTime,s.drawnSlot);
     grid();
-    $("gpStart").focus({preventScroll:true});
+    $("gpGrid").scrollTop=0;
+    $($("gpDraw").hidden?"gpStart":"gpDraw").focus({preventScroll:true});
   };
   $("gpExit").onclick=$("gpQuit").onclick=()=>dialog.close();
   dialog.oncancel=e=>{
