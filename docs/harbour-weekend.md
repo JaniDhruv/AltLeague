@@ -1,0 +1,85 @@
+# Harbour Circuit · A race weekend with a crew
+
+**Plan R34 · Next task R35.** The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion. This page defines what each task must demonstrate. The scenes below are planned work.
+
+Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
+
+## What the player sees
+
+| Moment | Picture and sound | Player action |
+| --- | --- | --- |
+| Arrival | Floodlights come on over the harbour. A camera move follows the lime car into the bay. A mechanic rolls a front wheel past the lens. | Enter the garage or skip to setup. |
+| Briefing | The engineer looks up from a timing screen, turns to the driver and speaks over the low sound of tools. | Choose tyres, difficulty, steering help, gearbox and view. |
+| Preparation | A mechanic clears the front jack. The driver tightens a glove, clicks the visor shut and settles behind the wheel. The sound narrows inside the helmet. | Confirm readiness. The selected camera takes over before the lights. |
+| Qualifying | The existing solo lap determines the grid. The engineer reacts to the actual slot. | Retry qualifying or start the race. |
+| Race | Short radio calls leave room for the motor, braking cues and the player. | Race seven rivals. Pause and restart as today. |
+| Flag | The team reacts to the result. P1 gets the biggest ceremony, P2–P3 get the podium, and P4–P8 get a quiet debrief. | Inspect the timing sheet, projected gaps and race points. |
+| Interview | A presenter asks about the drive. The player chooses an answer and the presenter responds. | Leave, replay or start another weekend. |
+
+## First scene to judge
+
+**R35–R36 deliver one finished exchange.** Start with the hardest shot, a speaking face at arm's length. Use the same original engineer, garage lighting and voice in the weekend. A proposed eight-second take follows.
+
+| Time | Direction |
+| --- | --- |
+| 0–2 s | A cool overhead strip reflects in the visor on the bench. The engineer lowers a tablet and makes eye contact. |
+| 2–6 s | “Radio check. One clean lap. Give yourself room into turn one.” The engineer taps the earpiece, pauses and gestures down the pit lane. |
+| 6–8 s | The engineer listens for a reply. The car comes into focus. **Ready** and **Replay briefing** are available. |
+
+Aim for grounded, stylised 3D. Give the face a readable silhouette, a warm work light and a cool rim from the open garage. Use a rigged head and hands, eye focus, blinks and facial poses timed to the recording. The mouth rests during pauses. Check the shot at normal speed, muted with captions and on a phone. If it looks like a still portrait with a moving mouth, revise the performance before adding characters.
+
+## Build order and acceptance checks
+
+### Milestone 1 · A speaking engineer
+
+**R35 — Garage performance prototype.** Build a local preview of the first shot with one original rigged engineer, a headset, a tablet, a lit bay and the team car. Block the camera, gaze shift and hand movement. Compare the preview against the current Race Room build for size, startup and frame time. Start with a small locally bundled renderer and an exported rigged model. Check whether the existing build can embed the assets before choosing dependencies.
+
+**Done when** the preview opens offline, plays and resets the motion without accumulating canvases or event handlers, and a desktop and phone recording show the face, eyes and gesture clearly. Record asset sources, tool versions, measured costs and the rendering choice. A static mock-up does not pass this check.
+
+**R36 — Voice, expression and subtitles.** Record or generate an original performance for the line above. Store the clip, transcript, speaker, mouth poses and cue times together. Drive lip movement, blinks and captions from the same playback clock. Use the existing sound preference and let players replay or skip.
+
+**Done when** the actor visibly speaks the line in sync, including pauses. Pause, resume, mute, replay and skip leave no stale caption or audio. With audio blocked, the line remains readable and the scene can finish. Save a short capture with sound for human review.
+
+### Milestone 2 · Garage to lights out
+
+**R37 — Weekend flow and quick entry.** Add an optional **Race weekend** route alongside the existing direct game entry. Connect scenes to the race controller. Keep one source of truth for setup and earned grid position. Use a simple scene transition test before adding further art.
+
+**Done when** a full and a skipped route reach the same starting state for identical choices. A scene cannot start the clock, carry a held key into a launch, change the grid or award points. Exiting and reopening starts cleanly.
+
+**R38 — Arrival and working garage.** Add the short harbour establishing shot, mechanic, wheel and jack movement. Stage the R36 briefing with the player's actual setup visible on the tablet. Let the player change settings before committing.
+
+**Done when** the chosen tyre matches the car and setup screen, the engineer's cues remain accurate after a change, and captions and controls remain reachable in portrait and landscape. Skip goes directly to setup.
+
+**R39 — Driver preparation and camera handoff.** Animate the driver's gloves, helmet and visor, the crew clearing the car and the transition into the selected view. Use a short cut for reduced motion.
+
+**Done when** **Ready** leads to exactly one qualifying countdown. Overhead stays overhead, cockpit stays cockpit. Qualifying retries bypass the long introduction. Verify steering, pedals, shifts and ERS after handoff. This is the first playable garage-to-track demo.
+
+### Milestone 3 · A team that follows the race
+
+**R40 — Engineer radio.** Use recorded lines for the actual qualifying slot, race start, selected position changes, final lap and finish. Queue by priority, cancel stale calls, leave space between messages and briefly lower other sounds during speech. Caption each call. Keep radio optional.
+
+**Done when** a scripted race with a pass, immediate repass, pause and restart produces no overlapping or outdated calls. No radio after exit. The same driving inputs produce the same lap times and points with radio on or off.
+
+**R41 — Finish and team reactions.** Use the R31 classification and R32 celebration rules. Stage the top three with animated drivers, team reactions and a trophy lift for the winner. For P4–P8, cut to a calm garage reaction and the results. Keep the timing board one action away.
+
+**Done when** P1, P2, P3, P4 and P8 checks confirm the correct driver order, points, estimated labels and reaction. P4–P8 have no confetti, trophy or victory sound. Skipping or replaying the ceremony cannot recalculate the result.
+
+**R42 — Interview.** Add one original speaking presenter, a camera operator and a player response. Choose a question from the frozen grid and finish positions. Offer two or three short answers, each with a matching spoken follow-up. Keep choices local to this interview.
+
+**Done when** a P7-to-P2 recovery, a pole-to-win and a loss of positions receive different, factually correct questions. Avoid guessing the cause of a result. Every answer and skip route reaches replay or exit without changing the classification.
+
+### Milestone 4 · Full weekend review
+
+**R43 — Rehearse and polish.** Run the entire weekend and quick route offline. Review shot transitions, lip sync, speech clarity, frame pacing, loading, memory after repeated restarts and the fallback for unsupported 3D or missing media. Compare against R35 on the same hardware. Keep driving responsive by stopping scene rendering during laps.
+
+**Done when** both routes pass desktop, portrait and landscape checks with keyboard and touch, captions, mute, reduced motion, focus loss and recovery. Capture one podium and one quiet finish. Record actual measurements, any untested hardware and remaining issues. Update the [Race Room guide](race-room.md#harbour-circuit) and README with the verified experience.
+
+## Implementation and evidence
+
+- Keep the historical 2025 archive, championship calculations and fictional weekend separate. Preserve the current handling, difficulty, scoring and three-lap format throughout this work.
+- Use original characters, performances and team graphics. Track asset authorship, permissions, source files and export settings. Keep voice clips local at runtime. No impersonations, broadcast rips or external services during play.
+- Keep scene rendering and media timing separate from `altleague/room/grand-prix.js`. Integrate through `race-day.js`, `trackside.js` and the existing `altleague/race_room.py` build. Preserve the standalone offline entry. On a rendering or media failure, offer the captioned briefing and direct drive route.
+- Follow the [task commit rules](2025-roadmap.md#task-commits). For each behaviour, run the failing example first, implement, then rerun and refactor. For visual or audio assets, add shot and listening checks alongside automated tests. Record results in [the task log](task-log.md), tick the roadmap only after acceptance, and make one focused local commit per task. Keep generated HTML and local captures out of Git.
+- Suggested new checks are `scripts/tests/weekend.test.mjs` for transitions and cue selection, and `scripts/check-weekend.mjs` for offline playback, controls and recovery. Rebuild with `python -m altleague.race_room`. Reuse the existing cockpit, overhead, GP, finish and drive browser checks. Run `python -m unittest` and `node --test scripts/tests/*.test.mjs` at integration checkpoints.
+
+Practice, extra circuits, strategy, a persistent career, rivalries, a new driving renderer and model training remain separate work. Revisit them after the first complete weekend.

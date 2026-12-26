@@ -1,5 +1,9 @@
 # Task completion log
 
+## R34 — Cinematic race weekend plan
+
+Mapped the proposed scenes to the existing R28–R33 race flow, offline builder, timing, scoring and podium rules. Checked the R35–R43 queue against the acceptance checks in [the weekend plan](harbour-weekend.md). Kept practice and strategy in the deferred backlog. Documentation only. No new characters, audio, runtime dependencies or game behaviour shipped in this task.
+
 ## R33 — Overhead camera
 
 Red on the missing bend cue. Rebuilt with python -m altleague.race_room. Chrome check-overhead verified the approach to the first right bend at four viewport sizes and the cockpit handoff. Reviewed data/normalized/overhead-1440.png, overhead-390.png and overhead-844.png. Chrome check-gp, check-cockpit and check-drive passed, including a full assisted race. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 56. The camera check uses a staged pack to compare layouts.

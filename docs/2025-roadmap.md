@@ -161,12 +161,27 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R33 — Overhead camera.** Look ahead through corners and show turn distances, braking boards, racing-line arrows and upright rival positions.
 
+### Cinematic race weekend
+
+The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene direction, build order and acceptance checks. Keep quick entry available throughout.
+
+- [x] **R34 — Plan.** Scope one fictional team and one connected weekend around the existing game.
+- [ ] **R35 — Garage performance prototype.** Prove one lit, animated engineer shot offline.
+- [ ] **R36 — Voice, expression and subtitles.** Finish and review the first spoken exchange.
+- [ ] **R37 — Weekend flow and quick entry.** Connect the optional route to the existing race controller.
+- [ ] **R38 — Arrival and working garage.** Stage the crew and show the selected setup.
+- [ ] **R39 — Driver preparation and camera handoff.** Take the player from the garage to qualifying.
+- [ ] **R40 — Engineer radio.** Trigger original calls from real game events.
+- [ ] **R41 — Finish and team reactions.** Stage the podium or a quiet debrief according to the result.
+- [ ] **R42 — Interview.** Ask about the actual drive and respond to the player's choice.
+- [ ] **R43 — Rehearse and polish.** Verify both routes, accessibility, media and performance.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.
 
-- [ ] **Race weekends** — add practice and expand the R28 qualifying and race sequence into a full weekend.
-- [ ] **Pit wall** — engineer radio, strategy calls and tyre changes.
+- [ ] **Practice** — add a practice session before R28 qualifying.
+- [ ] **Pit wall** — extend R40 radio with strategy calls and tyre changes.
 - [ ] **Race control** — safety cars, flags and penalties.
 - [ ] **Dynamic conditions** — rain, track temperature and evolving grip.
 - [ ] **Full 3D simulation** — detailed circuits, vehicle physics and environmental lighting.
@@ -223,4 +238,4 @@ Accounts, payments, 3D race reconstruction and other sports remain outside this 
 
 ## Next work queue
 
-Follow the first open task in dependency order. Report completed task IDs, evidence paths, checks run and remaining blockers.
+Start with the first unchecked task in [Cinematic race weekend](#cinematic-race-weekend). After R43, resume Stage G. Report completed task IDs, evidence paths, checks run and remaining blockers.
