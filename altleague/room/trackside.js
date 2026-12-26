@@ -1,7 +1,7 @@
 "use strict";
 
 // Procedural engine harmonics, passing air and a filtered stand roar. No samples.
-function trackside() {
+function trackside(button=$("soundDash")) {
   let ctx, motor, wind, crowd, harmonics, gate, enabled=false, cheer;
   function channel(level) {
     const gain=ctx.createGain();
@@ -42,7 +42,7 @@ function trackside() {
     if(!enabled) return;
     const now=ctx.currentTime;
     const driving=phase==="drive", playing=driving||phase==="lights";
-    const pitch=driving ? 2.65*s.speed+(s.deployed?27:0)+Math.sin(s.elapsed*18)*1.2 : 99;
+    const pitch=driving ? (s.pitch??(2.65*s.speed+(s.deployed?27:0)))+Math.sin(s.elapsed*18)*1.2 : 99;
     for(const {tone,ratio} of harmonics) tone.frequency.setTargetAtTime(pitch*ratio,now,.055);
     motor.gain.setTargetAtTime(playing ? driving?.14:.066 : 0,now,.07);
     wind.setTargetAtTime(driving ? s.off?.43:s.deployed?.26:.11 : 0,now,.09);
@@ -61,12 +61,12 @@ function trackside() {
       await ctx.resume();
       enabled=!enabled;
       gate.gain.setTargetAtTime(enabled?.75:0,ctx.currentTime,.04);
-      $("soundDash").textContent=enabled?"Sound on":"Sound off";
-      $("soundDash").setAttribute("aria-pressed",enabled);
+      button.textContent=enabled?"Sound on":"Sound off";
+      button.setAttribute("aria-pressed",enabled);
       update(phase,s);
     } catch {
-      $("soundDash").textContent="Unavailable";
-      $("soundDash").disabled=true;
+      button.textContent="Unavailable";
+      button.disabled=true;
     }
   }
   return {update,toggle};

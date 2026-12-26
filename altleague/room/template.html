@@ -40,6 +40,7 @@
         <h1 id="hook"></h1>
         <p id="context"></p>
         <button class="primary" id="startDash">Take the wheel &nbsp; ▶</button>
+        <button class="ghost" id="enterGP">Race 3 laps ↗</button>
         <small>Fictional sprint · Real championship points rules</small>
       </div>
       <div id="episode">
@@ -344,6 +345,57 @@
   <div id="answers"></div>
   <p id="explain" aria-live="polite"></p>
   <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>
+</dialog>
+<dialog id="gp" aria-label="Harbour Circuit race">
+  <canvas id="gpTrack" aria-label="Chase view of the fictional Harbour Circuit"></canvas>
+  <div id="gpTools">
+    <button id="gpSound" aria-pressed="false">Sound off</button>
+    <button id="gpPause" aria-label="Pause circuit race">Ⅱ</button>
+    <button id="gpExit" aria-label="Close circuit race">×</button>
+  </div>
+  <section id="gpGrid" class="gpPanel">
+    <div class="kicker"><i></i> NIGHT RACE &nbsp; / &nbsp; P6 START</div>
+    <h1>Harbour<br><em>Circuit</em></h1>
+    <p>Three laps. Seven rivals. Fight through the field under the floodlights.</p>
+    <div class="gpChoices">
+      <button id="gpSoft" aria-pressed="false"><b>Soft</b>Fast start · Fades</button>
+      <button id="gpMedium" aria-pressed="true"><b>Medium</b>Steady grip</button>
+    </div>
+    <p>Hold <b>W</b> to accelerate. Brake with <b>S</b> when the line turns red. The car follows the bends. Use <b>A / D</b> to pick your line.</p>
+    <small>Arrow keys or touch also work · Fictional 2.3 km course</small>
+    <button class="primary" id="gpStart">Start race &nbsp; ▶</button>
+  </section>
+  <section id="gpHud" hidden>
+    <div id="gpBoard">
+      <div id="gpPlace"></div><span id="gpLap"></span>
+      <div id="gpOrder"></div>
+    </div>
+    <canvas id="gpMap" width="340" height="212" aria-label="Track map and car positions"></canvas>
+    <div id="gpCoach"></div>
+    <div id="gpClock"></div>
+    <div id="gpDash">
+      <small id="gpTyre"></small>
+      <div><b id="gpSpeed">0</b> km/h <b id="gpGear"></b></div>
+      <span id="gpTarget"></span>
+    </div>
+    <div id="gpPad">
+      <button data-gp="left" aria-label="Move left">◀</button>
+      <button data-gp="right" aria-label="Move right">▶</button>
+      <button data-gp="brake" id="gpBrake">Brake</button>
+      <button data-gp="gas" id="gpGas">Gas</button>
+    </div>
+    <div id="gpLights" aria-label="Start lights"><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <section id="gpResult" class="gpPanel" hidden>
+    <div class="kicker">HARBOUR CIRCUIT</div>
+    <h2 id="gpStatus"></h2>
+    <div id="gpSummary"></div>
+    <div class="actions">
+      <button id="gpResume" class="primary">Resume</button>
+      <button id="gpRestart" class="ghost">Back to grid</button>
+      <button id="gpQuit" class="ghost">Exit</button>
+    </div>
+  </section>
 </dialog>
 <dialog id="driverPass" aria-labelledby="passName">
   <form method="dialog"><button aria-label="Close driver pass">×</button></form>

@@ -1,0 +1,82 @@
+#enterGP {margin-left:8px;padding:16px 20px;font-size:16px;background:#101623bb;border-color:#ffffff70}
+body:has(#gp[open]) {overflow:hidden}
+#gp {position:fixed;width:100%;height:100dvh;max-height:none;max-width:none;margin:0;border:0;padding:0;border-radius:0;
+  background:#09111d;isolation:isolate;overflow:hidden;user-select:none}
+#gpTrack,#gp:before {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#gp:before {content:"";z-index:-1;background:radial-gradient(ellipse,#080f1c00 36%,#03061788 98%);pointer-events:none}
+#gp[data-phase=grid]:before {background:linear-gradient(90deg,#070b14fa,#070b14da 30%,transparent 68%)}
+#gpTools,#gpPad {display:flex;position:absolute;gap:10px;z-index:2}
+#gpTools {right:3%;top:3%}
+#gpTools button,#gpPad button {border:1px solid #ffffff57;background:#0a0c17ce;border-radius:10px;min-width:44px;height:44px;font-weight:bold;touch-action:none}
+#gpTools button:hover {border-color:var(--lime)}
+#gpSound {font-size:13px;padding:0 12px}
+#gpPause,#gpExit {font-size:22px}
+.gpPanel {position:absolute;left:6%;top:50%;transform:translateY(-50%);width:min(430px,88%);max-height:90dvh;overflow:auto}
+.gpPanel h1 {font-size:clamp(40px,6vw,78px);line-height:.92;margin:25px 0}
+.gpPanel em {color:var(--lime)}
+.gpPanel p {font-size:16px;color:#e4e6ed;white-space:normal}
+.gpPanel small {display:block;color:#a4b3ca}
+.gpChoices {display:flex;gap:10px;margin:21px 0}
+.gpChoices button {flex:1;padding:14px;border-radius:10px;background:#151e2a;border:1px solid #ffffff38;text-align:left;font-size:13px}
+.gpChoices b {display:block;font-size:18px;margin-bottom:5px}
+.gpChoices b:before {content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid #ffcb4b;margin-right:8px}
+#gpSoft b:before {border-color:#ff545a}
+.gpChoices button[aria-pressed=true] {border-color:var(--lime);background:#232f2a}
+#gpStart {margin-top:22px;min-width:168px;font-size:16px}
+#gpBoard,#gpDash,#gpClock,#gpCoach,#gpLights {position:absolute;border:1px solid #ffffff30;background:#0a0c17e8;
+  font:700 14px var(--mono);border-radius:10px;padding:14px 16px}
+#gpBoard {left:3%;top:3%;min-width:178px}
+#gpPlace,#gpSpeed,#gpStatus {font:italic 1000 34px/1 Arial;letter-spacing:-.06em}
+#gpLap {color:var(--lime);display:block;margin:7px 0 14px}
+#gpOrder div {border-left:3px solid var(--paint);margin:6px 0;padding-left:8px}
+#gpOrder span {float:right;color:#b8c5dd}
+#gpMap {position:absolute;right:3%;top:calc(3% + 52px);width:min(180px,29%);background:#070c1a99;border-radius:10px}
+#gpCoach {top:11%;left:50%;transform:translateX(-50%);color:var(--lime);font:italic 1000 20px Arial;white-space:nowrap}
+#gpCoach.warning {color:white;background:#df2f47}
+#gpClock {top:3%;left:50%;transform:translateX(-50%);font-size:18px}
+#gpDash {left:3%;bottom:16%;line-height:1.7}
+#gpDash small {color:var(--lime);text-transform:uppercase}
+#gpDash div {margin:6px 0}
+#gpLights {top:31%;display:flex;left:50%;transform:translateX(-50%);gap:10px}
+#gpLights i {background:#341621;width:clamp(22px,3.5vw,48px);aspect-ratio:1;border-radius:50%}
+#gpLights .red {background:#ff293b;box-shadow:0 0 18px #ff293b}
+#gpPad {bottom:max(4%,env(safe-area-inset-bottom));left:3%;right:3%;touch-action:none}
+#gpPad button {width:clamp(55px,10vw,95px);height:clamp(54px,9vh,76px);font-size:17px;text-transform:uppercase}
+#gpPad #gpBrake {margin-left:auto;color:white;background:#b9233ee6}
+#gpPad #gpGas {background:var(--lime);color:#080d16}
+#gpPad button:active {transform:scale(.93);filter:brightness(1.4)}
+#gpResult {background:#101521f7;box-shadow:0 0 0 150vmax #040919ad;left:50%;transform:translate(-50%,-50%);padding:25px;border-radius:18px}
+#gpStatus {margin-top:14px}
+#gpSummary div {display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--edge)}
+#gpSummary b {color:var(--lime)}
+#gpSummary ol {font:700 13px/1.65 var(--mono);padding-left:24px}
+#gpSummary li span {float:right;color:#cad1dc}
+#gpGear {color:var(--lime);font-size:14px}
+#gp[data-phase=flag] #gpTools,#gp[data-phase=pause] #gpTools {display:none}
+@media(max-width:810px){
+  #enterGP {font-size:13px;padding:12px 9px;margin-left:4px}
+  #startDash {font-size:14px}
+  #gpGrid {background:#0a1020e8;border:1px solid #ffffff33;border-radius:14px;padding:18px;max-height:78dvh;top:53%}
+  #gpGrid .kicker {font-size:11px}
+  #gpGrid p {font-size:14px;line-height:1.4}
+  #gpGrid h1,.gpChoices {margin:14px 0}
+  .gpChoices button {padding:8px;font-size:11px}
+  #gpBoard {font-size:11px;min-width:118px;padding:10px}
+  #gpPlace,#gpSpeed {font-size:22px}
+  #gpDash {font-size:11px;padding:9px;bottom:14%}
+  #gpClock {top:calc(3% + 132px);left:3%;transform:none;font-size:13px;padding:7px 10px}
+  #gpCoach {font-size:13px;top:calc(3% + 168px);left:3%;transform:none;padding:8px 10px}
+  #gpTools {gap:5px}
+  #gpPad {gap:6px}
+  #gpPad button {font-size:14px}
+}
+@media(max-height:570px){
+  #gpGrid {top:60%;max-height:76dvh;background:#0a1020ed;padding:15px}
+  #gpCoach {top:18%;left:50%;transform:translateX(-50%);font-size:14px;padding:8px 12px}
+  #gpClock {top:3%;left:50%;transform:translateX(-50%);font-size:12px;padding:8px}
+  #gpDash {bottom:24%;font-size:11px;padding:8px}
+  #gpDash small,#gpOrder {display:none}
+  #gpBoard {min-width:0;font-size:11px;padding:8px}
+  #gpPlace,#gpSpeed {font-size:18px}
+  #gpMap {width:106px}
+}

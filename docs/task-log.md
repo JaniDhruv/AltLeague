@@ -1,5 +1,9 @@
 # Task completion log
 
+## R21 — Harbour Circuit
+
+Red in Chrome on missing enterGP and later on missing gpGear. Built with python -m altleague.race_room. Ran node scripts/check-gp.mjs through an accelerated three-lap browser race, checking the grid, manual controls, restart, sound toggle, results and return. Reviewed desktop and mobile screenshots. Sound quality was not assessed in headless Chrome. Ran check-drive, check-fans, check-room and check-paddock browser regressions. Passed python -m unittest and node --test scripts/tests/*.test.mjs (60 Python and 40 Node), plus replay, Core build and verify-season.mjs.
+
 ## R20 — Circuit race simulation
 
 Red on missing grand-prix.js. Ran node --test scripts/tests/grand-prix.test.mjs. Six checks passed including the three-lap classification, steering, off-track drag, contact, slipstream, tyre grip and a controlled race against full throttle. This simplified simulation uses no historical timing.

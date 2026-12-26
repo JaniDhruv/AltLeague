@@ -93,6 +93,7 @@ const grandPrix=(()=>{
     }
     const excess=Math.max(0,c.speed-speedLimit);
     c.sliding=excess>3;
+    c.braking=!!brake;
     c.off=Math.abs(c.lane)>6;
     const lateral=steer*Math.min(7.8,c.speed*.36)-Math.sign(trackHere.curve)*Math.min(11,excess*.75);
     c.lateral+=(lateral-c.lateral)*Math.min(1,dt*7);

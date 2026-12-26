@@ -134,6 +134,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R20 — Circuit race simulation.** Model a grid start, cornering, tyre compounds, opponents and timed laps on an original course.
 
+- [x] **R21 — Harbour Circuit.** Add a separate playable three-lap night race with keyboard and touch controls, lap times and local records.
+
 Additional work requiring separate evidence or infrastructure
 
 - [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.

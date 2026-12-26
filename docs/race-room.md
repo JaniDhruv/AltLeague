@@ -80,6 +80,25 @@ Run `node scripts/check-drive.mjs` after rebuilding for a complete browser playt
 
 Final Straight synthesizes engine, wind and crowd effects as you drive. Use **Sound on/off** to toggle. It starts muted. The opening preview can be paused and honours reduced motion. The game runs only after a deliberate start and pauses when the window loses focus. Its handling is fictional, including the advantage given to the leading car once a pass is complete.
 
+## Harbour Circuit
+
+On Discover, **Race 3 laps** opens a separate night race. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
+
+Pick soft tyres for extra grip early or mediums for a steadier three laps. You start sixth in the lime car. Hold the throttle through the lights to launch when they go out.
+
+| Control | Keyboard | Touch |
+| --- | --- | --- |
+| Accelerate | W or ↑ | Gas |
+| Brake | S or ↓ | Brake |
+| Move across the track | A / D or ← / → | Left / right buttons |
+| Pause | Escape | Pause button |
+
+The steering assist follows the bends and the gearbox shifts automatically. Choose a lane to draft or pass. Follow the dashed line ahead and the target speed. Green means accelerate, amber means ease off and red means brake. Carrying too much speed into a bend pushes you wide. Contact slows the trailing car and the runoff costs speed.
+
+The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, review the three lap times, personal fastest lap and running order at the instant you finished. The best total time for each compound is saved locally where browser storage is available. Handling, tyre wear and the racing line are simplified game mechanics.
+
+After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-gp.mjs` on the rebuilt Race Room file. The browser drives a complete race on an accelerated clock using the displayed target speed.
+
 ## Paddock studio
 
 The catalogue joins 2025 season entrant records to chassis, engines, drivers and countries in the same pinned F1DB archive as Core. The driver number and constructor for each round come from the race entry. No additional download is required.

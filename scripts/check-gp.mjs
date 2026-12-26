@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import {pathToFileURL} from "node:url";
+import {chromium} from "playwright-core";
+
+const browser=await chromium.launch(process.env.CHROME_PATH?
+  {executablePath:process.env.CHROME_PATH}:{channel:"chrome"});
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce",hasTouch:true});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("request",r=>{if(r.url().startsWith("http"))errors.push(r.url());});
+  page.setDefaultTimeout(4500);
+  await page.goto(pathToFileURL("data/normalized/race-room.html").href);
+  const el=id=>page.locator("#"+id);
+  const click=id=>el(id).click();
+  const phase=name=>page.locator('#gp[data-phase="'+name+'"]').waitFor();
+  async function shot(name,width,height){
+    await page.setViewportSize({width,height});
+    await page.waitForTimeout(120);
+    assert(await el("gp").evaluate(d=>d.scrollWidth<=d.clientWidth));
+    await page.screenshot({path:"data/normalized/"+name+width+".png"});
+  }
+  assert(await el("startDash").isVisible());
+  await click("enterGP");
+  await phase("grid");
+  await click("gpSound");
+  assert.equal(await el("gpSound").getAttribute("aria-pressed"),"true");
+  await click("gpSound");
+  for(const w of [320,390,1440]) await shot("gp-grid",w,850);
+  await click("gpSoft");
+  assert.equal(await el("gpSoft").getAttribute("aria-pressed"),"true");
+  await click("gpStart");
+  await phase("lights");
+  await page.keyboard.down("KeyW");
+  await phase("drive");
+  await page.waitForFunction(()=>parseInt(document.getElementById("gpSpeed").textContent)>45);
+  await shot("gp-drive",1440,900);
+  assert.match(await el("gpGear").innerText(),/G[1-8]/);
+  await page.keyboard.up("KeyW");
+  await page.keyboard.press("Escape");
+  await phase("pause");
+  await click("gpResume");
+  await shot("gp-drive",390,844);
+  await el("gpBrake").tap();
+  await click("gpPause");
+  await click("gpRestart");
+  await phase("grid");
+  await click("gpStart");
+  await phase("lights");
+  await click("gpPause");
+  await click("gpQuit");
+  assert(await el("gp").isHidden());
+  assert(await el("startDash").isVisible());
+  // Drive a complete race using the visible target, on an accelerated animation
+  // clock. The production physics and finish logic still run every 1/60 second.
+  await click("enterGP");
+  await click("gpMedium");
+  await page.evaluate(()=>{
+    const raf=window.requestAnimationFrame.bind(window);
+    let t=performance.now();
+    window.requestAnimationFrame=fn=>raf(()=>fn(t+=140));
+  });
+  await click("gpStart");
+  await page.evaluate(()=>{
+    const held=new Set();
+    function control(){
+      const get=id=>document.getElementById(id);
+      const phase=get("gp").dataset.phase;
+      if(phase==="flag")return;
+      const speed=Number(get("gpSpeed").textContent);
+      const goal=Number(get("gpTarget").textContent.split(" ")[1]);
+      for(const [code,on] of [["KeyW",speed<=goal],["KeyS",speed>goal+3]]){
+        if(held.has(code)===on)continue;
+        if(on)held.add(code);else held.delete(code);
+        get("gp").dispatchEvent(new KeyboardEvent(on?"keydown":"keyup",{code,bubbles:true}));
+      }
+      requestAnimationFrame(control);
+    }
+    control();
+  });
+  await page.locator('#gp[data-phase="flag"]').waitFor({timeout:120000});
+  assert.equal(await page.locator("#gpSummary .lapRow").count(),3);
+  assert.equal(await page.locator("#gpSummary li").count(),8);
+  assert.match(await el("gpSummary").innerText(),/YOU/);
+  assert.match(await el("gpSummary").innerText(),/Fastest/);
+  await shot("gp-finish",390,844);
+  await click("gpQuit");
+  assert.deepEqual(errors,[]);
+  console.log("Circuit race grid, sound, controls, pause, restart, touch, three laps and flag order passed");
+} finally {await browser.close();}

@@ -120,7 +120,7 @@
     $("retry").focus({preventScroll:true});
   }
   function schedule() {
-    if(!handle && !document.hidden && onscreen && (active() || phase==="intro" && animating)) handle=requestAnimationFrame(tick);
+    if(!handle && !document.hidden && !$("gp").open && onscreen && (active() || phase==="intro" && animating)) handle=requestAnimationFrame(tick);
   }
   function tick(now) {
     handle=null;
@@ -170,6 +170,7 @@
   $("continueDash").onclick=()=>{setPhase(count>0?"lights":"drive");$("holdDash").focus({preventScroll:true});};
   document.addEventListener("visibilitychange",()=>document.hidden?pauseRace():schedule());
   window.addEventListener("blur",pauseRace);
+  $("gp").addEventListener("close",schedule);
   motionQuery.onchange=()=>{animating=!motionQuery.matches;if(phase==="intro") intro(index);};
   new ResizeObserver(()=>{if(stage.clientWidth){renderer.resize();paint();}}).observe(stage);
   new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;schedule();}).observe(stage);
