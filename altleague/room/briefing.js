@@ -29,6 +29,7 @@
   uniform mat4 joint;
   uniform vec4 camera;
   uniform float blink;
+  uniform vec2 mouth;
   out vec3 N, point, albedo;
   out vec2 local;
   flat out int style;
@@ -36,9 +37,35 @@
     style=int(material);
     vec3 v=position;
     local=v.xy;
-    if(style==4 || style==6){
-      v.y=mix(v.y,-.025,blink);
-      v.z+=blink*.022;
+    if(style>=7 && style<=9){
+      float s=v.x/.314;
+      float arch=max(0.,1.-s*s);
+      float edge=style==7?1.:0.;
+      if(style==9){
+        edge=clamp(.5+(v.y+.607-.041*s*s)/.017,0.,1.);
+        local=vec2(s,edge);
+      }
+      v.x*=1.-mouth.y*.32;
+      v.y+=mouth.x*arch*mix(-.151,.029,edge);
+      // Follow the curvature of the face as the corners come in.
+      v.z+=mouth.y*(.044+.095*s*s)-mouth.x*arch*(1.-edge)*.03;
+    }else if(style==1 && v.z>.38){
+      float jaw=(1.-smoothstep(-1.,-.57,v.y))*mouth.x;
+      v.y-=jaw*.096;
+      v.z-=jaw*.017;
+    }
+    if(style==4 || style==6 || style==10){
+      // Keep the lash thickness and let the lid slide over a round iris.
+      float s=(abs(v.x)-.343)/.231;
+      float arch=pow(max(0.,1.-s*s),.74);
+      float closed=.013+s*.018-.035*arch;
+      if(style==4){
+        v.y=mix(v.y,closed,blink);
+        local.y=v.y;
+      }else{
+        v.y+=blink*arch*(style==10?-.145:.04);
+        v.z+=blink*(style==10?.052:.018);
+      }
     }
     point=(joint*vec4(v,1.)).xyz;
     N=transpose(inverse(mat3(joint)))*normal;
@@ -52,6 +79,7 @@
   in vec2 local;
   flat in int style;
   uniform vec2 gaze;
+  uniform vec2 mouth;
   out vec4 outColor;
   void main(){
     vec3 eye=normalize(vec3(-point.xy,12.-point.z));
@@ -73,6 +101,12 @@
     c+=vec3(1.,.93,.85)*pow(spec,style==2?44.:24.)*(style==2?.32:style==1?.079:.035);
     if(style==5)c+=vec3(.12,.08,.08)*pow(max(0.,dot(n,normalize(vec3(-.4,.87,.6)))),10.);
     if(style==3)c=albedo;
+    if(style==9){
+      float teeth=smoothstep(.15,.45,mouth.x)*smoothstep(.65,.72,local.y)
+        *(1.-smoothstep(.54,.8,abs(local.x)));
+      c=mix(vec3(.16,.043,.058),vec3(.81,.69,.58),teeth);
+      c+=vec3(.23,.086,.082)*(1.-smoothstep(.06,.32,local.y))*mouth.x;
+    }
     if(style==4){
       vec2 delta=local-vec2(sign(local.x)*.329,.025)-gaze;
       float d=length(delta);
@@ -142,10 +176,10 @@
     });
     const loc=name=>gl.getUniformLocation(actor,name);
     const joint=loc("joint"),camera=loc("camera"),gaze=loc("gaze"),blink=loc("blink");
-    const framing=gl.getUniformLocation(stage,"framing");
+    const mouth=loc("mouth"),framing=gl.getUniformLocation(stage,"framing");
     gl.enable(gl.DEPTH_TEST);
-    return seconds=>{
-      const p=engineer.pose(seconds),w=canvas.clientWidth,h=canvas.clientHeight;
+    return p=>{
+      const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w || !h)return;
       const ratio=Math.min(devicePixelRatio,2,1920/w,1440/h);
       if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
@@ -163,6 +197,7 @@
       gl.uniform4fv(camera,engineer.framing(aspect,p));
       gl.uniform2f(gaze,p.glance,p.gaze);
       gl.uniform1f(blink,p.blink);
+      gl.uniform2f(mouth,p.open,p.round);
       for(const part of parts){
         gl.bindVertexArray(part.vao);
         gl.uniformMatrix4fv(joint,false,part.matrix(p));
@@ -172,39 +207,84 @@
   }
 
   const dialog=$("briefing"),canvas=$("engineerScene"),seek=$("briefTime");
-  let draw,frame,start;
+  const voice=$("briefVoice"),sound=$("briefSound"),caption=$("briefCaption");
+  const {speaker,lines,clip}=engineer.briefing;
+  $("briefName").textContent=speaker;
+  let draw,frame,playback;
+  function syncSound(){
+    const control=$("gpSound");
+    voice.muted=control.getAttribute("aria-pressed")!=="true";
+    sound.setAttribute("aria-pressed",String(!voice.muted));
+    sound.disabled=control.disabled || !!playback?.silent;
+    sound.textContent=playback?.silent?"Captions only":control.textContent;
+  }
+  sound.onclick=async()=>{
+    await $("gpSound").onclick();
+    syncSound();
+  };
   function paint(ms){
     seek.value=Math.min(8000,ms);
     seek.style.setProperty("--progress",seek.value/80+"%");
     $("briefReadout").textContent="0:0"+Math.floor(seek.value/1000)+" / 0:08";
-    draw(seek.value/1000);
+    const p=engineer.pose(seek.value/1000);
+    if(caption.textContent!==p.caption)caption.textContent=p.caption;
+    draw(p);
   }
   function stop(state="paused"){
     cancelAnimationFrame(frame);
+    playback=null;
+    voice.pause();
+    syncSound();
     dialog.dataset.state=state;
     $("briefPause").textContent="Play";
+    if(state==="closed" || state==="unavailable")caption.textContent="";
+  }
+  // The recording includes the lead-in and listening beat. Fall back to a
+  // monotonic clock from the last displayed frame if playback is denied or stalls.
+  function captionsOnly(run){
+    if(playback!==run || run.silent)return;
+    voice.pause();
+    run.silent=true;
+    run.start=performance.now()-Number(seek.value);
+    syncSound();
   }
   function tick(now){
-    if(!dialog.open)return;
-    const elapsed=now-start;
+    const run=playback;
+    if(!dialog.open || !run)return;
+    if(!run.silent){
+      if(voice.currentTime!==run.last){
+        run.last=voice.currentTime;
+        run.progress=now;
+      }else if(now-run.progress>800 || voice.error)captionsOnly(run);
+    }
+    const elapsed=run.silent?now-run.start:voice.ended?8000:voice.currentTime*1000;
     paint(Math.max(0,elapsed));
     if(elapsed>=8000)stop("ended");
     else frame=requestAnimationFrame(tick);
   }
   function play(ms){
-    cancelAnimationFrame(frame);
-    start=performance.now()-ms;
+    stop();
+    const run=playback={progress:performance.now(),silent:false};
     dialog.dataset.state="playing";
     $("briefPause").textContent="Pause";
-    tick(start+ms);
+    paint(ms);
+    try{
+      if(!voice.hasAttribute("src"))voice.src=clip;
+      voice.currentTime=ms/1000;
+      voice.play().catch(()=>captionsOnly(run));
+    }catch{captionsOnly(run);}
+    frame=requestAnimationFrame(tick);
   }
   function unavailable(){
     stop("unavailable");
+    $("briefError").textContent="3D preview unavailable. "+speaker+" — "+lines.map(l=>l.text).join(" ");
     $("briefError").hidden=false;
     $("briefTransport").hidden=true;
+    sound.hidden=true;
   }
   $("meetEngineer").onclick=()=>{
     dialog.showModal();
+    syncSound();
     try{
       draw??=renderer(canvas);
       if(reduced()){stop();paint(1900);}
@@ -212,17 +292,18 @@
     }catch(error){console.warn(error);unavailable();}
   };
   $("briefBack").onclick=()=>dialog.close();
-  dialog.onclose=()=>stop("closed");
+  dialog.onclose=()=>{if(!dialog.open)stop("closed");};
   $("briefReplay").onclick=()=>play(0);
   $("briefPause").onclick=()=>{
     if(dialog.dataset.state==="playing")stop();
     else play(+seek.value===8000?0:+seek.value);
   };
-  seek.oninput=()=>{stop();paint(+seek.value);};
+  seek.oninput=()=>{stop();voice.currentTime=seek.value/1000;paint(+seek.value);};
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();draw=null;unavailable();});
   canvas.addEventListener("webglcontextrestored",()=>{
     $("briefError").hidden=true;
     $("briefTransport").hidden=false;
+    sound.hidden=false;
     if(dialog.open){draw=renderer(canvas);stop();paint(+seek.value);}
   });
   document.addEventListener("visibilitychange",()=>{

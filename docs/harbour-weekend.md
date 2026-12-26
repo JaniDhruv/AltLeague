@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R35 preview available · Next task R36.** Try the silent garage shot in [Race Room](race-room.md#harbour-circuit). The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R36 briefing available · Next task R37.** Hear Rio in [Race Room](race-room.md#harbour-circuit) by turning on sound and choosing **Meet engineer**. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -38,7 +38,7 @@ Aim for grounded, stylised 3D. Give the face a readable silhouette, a warm work 
 
 #### R35 recording and measurements
 
-Run `python -m altleague.race_room` and open `data/normalized/race-room.html`. Choose **Discover → Cockpit race → Meet engineer**. Check the glance up at 1.9 s, headset tap at 3.2 s and open hand at 5.1 s. The final focus shift brings the car into view. Speech and mouth cues follow in R36.
+Run `python -m altleague.race_room` and open `data/normalized/race-room.html`. Choose **Discover → Cockpit race → Meet engineer**. Check the glance up at 1.9 s, headset tap at 3.2 s and open hand at 5.1 s. The final focus shift brings the car into view.
 
 Rio Vega is an original AltLeague character. On first open, `altleague/room/engineer.js` builds the rig and exports indexed triangles in each joint's local coordinates directly to the WebGL 2 renderer in `briefing.js`. This keeps the model editable in source and avoids a separate model loader. The renderer lights the moving figure against a fixed background composed once from the existing `pit-bay.png` and a lime concept car drawn by `showcar.js`. The garage cannot be explored. No extra package, remote asset or downloaded character is required.
 
@@ -52,11 +52,19 @@ Rio Vega is an original AltLeague character. On first open, `altleague/room/engi
 
 Measured at 1440 × 900 in headless Chrome 159.0.8154.113 on Windows with Intel Iris Xe, Python 3.14.7, Node 22.18.0 and Playwright Core 1.56.1. Frame intervals use two seconds of animation callbacks. GPU work can continue after a callback. The page load samples include cache and startup variation, so the lower median alone cannot establish a speedup.
 
-`node scripts/check-weekend.mjs` writes local screenshots and `weekend-preview.json` under `data/normalized/`. Add `--record` for silent canvas captures at 30 fps in VP8 WebM, `engineer-1280.webm` (1280 × 720) and `engineer-390.webm` (390 × 844). The phone size is a simulated viewport. To reproduce the baseline, run the same script with `--baseline` against HTML built from `b2bf283` before rebuilding the preview. Keep these outputs local.
+The R35 check at `bd231ec` saved silent canvas captures at 30 fps in VP8 WebM, `engineer-1280.webm` (1280 × 720) and `engineer-390.webm` (390 × 844). The phone size is a simulated viewport. To reproduce the baseline, run `node scripts/check-weekend.mjs --baseline` against HTML built from `b2bf283` before rebuilding the preview. Keep these outputs local.
 
 **R36 — Voice, expression and subtitles.** Record or generate an original performance for the line above. Store the clip, transcript, speaker, mouth poses and cue times together. Drive lip movement, blinks and captions from the same playback clock. Use the existing sound preference and let players replay or skip.
 
 **Done when** the actor visibly speaks the line in sync, including pauses. Pause, resume, mute, replay and skip leave no stale caption or audio. With audio blocked, the line remains readable and the scene can finish. Save a short capture with sound for human review.
+
+#### R36 recording and review
+
+Rio's performance uses an original script and a synthetic voice from Sound's VoiceCaster catalog. For future Rio lines reuse `voice_vc_e73ffe29789c_b7d3cf6038ae478e9d3b73c3bb04b40f`. FFmpeg 7.1 converted the 4.8 s recording to mono at 48 kHz, raised the level by 16.5 dB and faded the quiet edges. The eight-second track includes a 1.8 s lead-in and silence after the last word. Only the finished `altleague/room/rio-briefing.mp3` ships with the game.
+
+The builder embeds the clip in `engineer.briefing` beside the speaker, transcript and hand-timed mouth poses. The audio position drives the face, gesture and captions even when muted. A blocked or stalled player continues silently from the last frame. Try pausing at 2.16 s on “Radio”, 3.77 s on “lap” and 5.02 s on “room”. At 5.23 s the lips meet and stay closed through the pause before “into turn one”.
+
+After rebuilding, run `node scripts/check-weekend.mjs --record`. Open `data/normalized/briefing-1280.webm` or `briefing-390.webm` to review the WebGL picture with sound. The captures use VP8 and Opus at desktop and simulated phone sizes. The HTML captions and controls appear in the live scene and the accompanying PNG screenshots. The script also saves `weekend-preview.json` with timing samples. The standalone build measured 4,910,165 bytes, up 104,236 bytes from R35.
 
 ### Milestone 2 · Garage to lights out
 

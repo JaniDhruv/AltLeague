@@ -1,5 +1,11 @@
 # Task completion log
 
+## R36 — Voice, expression and subtitles
+
+The first `node --test scripts/tests/engineer.test.mjs` run failed on missing speech data. Chrome timed out looking for the briefing sound control. Further tests exposed a clickable blocked-audio indicator and a shared lid material that collapsed the lashes during a blink. After fixes, all five engineer tests passed. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 61.
+
+Rebuilt with `python -m altleague.race_room`. `node scripts/check-weekend.mjs --record` passed sound preference, pause, seek, resume, mute, replay, exit, blocked playback, reduced motion and transcript fallback. Chrome checks `check-gp.mjs` and `check-cockpit.mjs` passed. Inspected captions and face poses across three viewport sizes. Direct capture of the audio element put sound ahead of the recorded picture. Switched the recording harness to Web Audio output and checked both [review videos](harbour-weekend.md#r36-recording-and-review). The first syllable crossed the detection threshold at 2.11 s on desktop and 2.10 s at simulated phone size. Listened through the final word in both. Physical mobile devices and other browser engines remain untested.
+
 ## R35 — Garage performance prototype
 
 First ran `node scripts/check-weekend.mjs --baseline` against R34. The browser check without that flag failed on the missing Meet engineer button. `node --test scripts/tests/engineer.test.mjs` failed on the absent rig, then caught a residual blink at the start. The first portrait capture clipped the gesture. A regression test reproduced the crop at 4.8 s before the framing fix and now passes at six aspect ratios.

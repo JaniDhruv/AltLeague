@@ -4,6 +4,41 @@
 const engineer=(()=>{
   const {sin,cos,PI,sqrt,exp}=Math;
   const clamp=n=>Math.min(1,Math.max(0,n));
+  // Times in shot seconds, including the lead-in on the embedded recording.
+  // Each key is [time, jaw opening, lip rounding]. Negative rounding spreads the lips.
+  const briefing={
+    speaker:"Rio Vega",clip:"/* rio-briefing.mp3 */",
+    lines:[
+      {start:2,end:3.12,text:"Radio check.",keys:[
+        [2,0,0],[2.08,.22,.45],[2.16,.64,-.37],[2.25,.19,-.42],
+        [2.32,.35,-.61],[2.39,.49,.83],[2.47,.12,.32],[2.55,.23,.21],
+        [2.6,.67,-.47],[2.69,.21,-.2],[2.76,0,0]
+      ]},
+      {start:3.15,end:4.32,text:"One clean lap.",keys:[
+        [3.15,0,0],[3.22,.27,.78],[3.3,.65,.12],[3.42,.11,-.1],
+        [3.51,.24,-.33],[3.57,.41,-.83],[3.68,.15,-.31],[3.77,.88,-.37],
+        [3.86,.34,-.12],[3.92,0,0]
+      ]},
+      {start:4.36,end:6.69,text:"Give yourself room into turn one.",keys:[
+        [4.36,0,0],[4.45,.33,-.44],[4.5,.1,-.14],[4.57,.41,.56],
+        [4.64,.17,-.27],[4.74,.65,-.47],[4.85,.12,-.18],
+        [4.93,.24,.65],[5.02,.43,1],[5.12,.29,.79],[5.21,0,0],
+        [5.49,0,0],[5.58,.36,-.6],[5.65,.12,-.12],[5.7,.26,.73],
+        [5.78,.13,.08],[5.88,.51,.23],[5.98,.2,.38],[6.03,.23,.83],
+        [6.11,.63,.08],[6.22,.13,-.06],[6.28,0,0]
+      ]}
+    ]
+  };
+  function speech(t){
+    const line=briefing.lines.find(l=>t>=l.start && t<l.end);
+    const rest={caption:line?.text??"",open:0,round:0};
+    if(!line)return rest;
+    const i=line.keys.findIndex(key=>key[0]>t);
+    if(i<=0)return rest;
+    const [a,open,round]=line.keys[i-1],[b,nextOpen,nextRound]=line.keys[i];
+    const f=(t-a)/(b-a),mix=f*f*(3-2*f);
+    return {caption:line.text,open:open+(nextOpen-open)*mix,round:round+(nextRound-round)*mix};
+  }
   function pose(seconds){
     const t=8*clamp(seconds/8);
     const ease=(a,b)=>{
@@ -14,14 +49,15 @@ const engineer=(()=>{
     const tap=pulse(2.06,2.91,3.43,4.2),point=pulse(4.05,4.95,5.48,6.62);
     const look=ease(.63,1.61),focus=ease(6.2,8);
     const blink=Math.max(...[.84,3.78,5.86,7.53].map(x=>exp(-(((t-x)/.062)**2))));
-    return {t,tap,point,focus,lift:pulse(1.96,2.9,5.51,6.66),blink:blink<.001?0:blink,
+    return {t,...speech(t),tap,point,focus,lift:pulse(1.96,2.9,5.51,6.66),blink:blink<.001?0:blink,
       pitch:.38*(1-look)+.025*sin(t*3)+.067*pulse(3,3.18,3.3,3.68)-.05*point,
       yaw:-.19*(1-look)+.06*sin(t*1.8)+.41*point-.09*tap,
       roll:-.035+.081*tap-.052*point+.028*sin(t*1.4),
       gaze:-.066*(1-ease(.51,1.16))+.009*point,
       glance:.06*pulse(4,4.3,5.24,5.93)-.014*(1-look),
       tablet:-1.26-.94*ease(.52,2)-.05*point+.02*sin(3*t),
-      breath:.026*sin(2.45*t),push:ease(0,2.9),brow:.059*pulse(1,1.5,1.9,2.4)+.026*tap};
+      breath:.026*sin(2.45*t),push:ease(0,2.9),
+      brow:.059*pulse(1,1.5,1.9,2.4)+.026*tap+.04*pulse(3.42,3.55,3.76,4.1)+.031*pulse(4.8,5,5.15,5.45)};
   }
 
   function framing(aspect,p){
@@ -162,16 +198,16 @@ const engineer=(()=>{
       }
       oval(skin,side*.814,-.105,-.014,.163,.28,.138,1);
     }
-    // Resting lips with a slightly raised corner.
-    for(const side of [-1,1])patch(side>0?"#854239":"#b05d51",1,40,6,(u,v)=>{
+    // Materials 7 and 8 separate the lip rims. Material 9 bridges them.
+    for(const side of [-1,1])patch(side>0?"#854239":"#b05d51",side>0?7:8,40,6,(u,v)=>{
       const s=u*2-1,x=s*.314;
       const y=-.607+.041*s*s+side*(1-s*s)*v*(side>0?.055-.023*exp(-s*s*56):.061);
       return [x,y,front(x,y)+.014+.045*(1-s*s)*(1-v*v)];
     });
-    tube("#3d2023",t=>{
-      const x=(t-.5)*.64,y=-.606+.041*(2*t-1)**2;
-      return [x,y,front(x,y)+.021+.043*(1-(2*t-1)**2)];
-    },.011);
+    patch("#30151b",9,40,8,(u,v)=>{
+      const s=2*u-1,x=s*.314,y=-.607+.041*s*s+(v-.5)*.017;
+      return [x,y,front(x,y)+.018+.047*(1-s*s)];
+    });
     for(const side of [-1,1]){
       tube("#452527",t=>{
         const x=side*(.016+.321*t),y=-.495-.084*t*t;
@@ -219,7 +255,7 @@ const engineer=(()=>{
         return [x,y,front(x,y)+.016+.07*f*(1-(v-.5)**2)];
       };
       patch(white,4,28,10,lid);
-      tube("#301b22",u=>lid(u,1),u=>.012+.012*sin(PI*u),6);
+      tube("#301b22",u=>lid(u,1),u=>.012+.012*sin(PI*u),10);
       tube("#834034",u=>lid(u,0),.009,6);
     }
 
@@ -281,6 +317,6 @@ const engineer=(()=>{
     sleeve();
     return groups;
   }
-  return {pose,model,framing};
+  return {pose,model,framing,briefing};
 })();
 if(typeof module!=="undefined")module.exports=engineer;

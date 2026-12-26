@@ -172,6 +172,8 @@ def render(data):
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))
             .replace("/* pit-bay */", base64.b64encode((folder / "pit-bay.png").read_bytes()).decode("ascii"))
             .replace("/* js */", "\n".join(map(read, scripts)))
+            .replace("/* rio-briefing.mp3 */", "data:audio/mpeg;base64," +
+                     base64.b64encode((folder / "rio-briefing.mp3").read_bytes()).decode("ascii"))
             .replace("/* evidence */", payload))
 
 

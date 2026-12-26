@@ -94,7 +94,7 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 On Discover, **Cockpit race** opens Harbour Circuit. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
 
-Choose **Meet engineer** beside **Start qualifying** to meet Rio Vega in Garage 01. This optional eight-second preview is silent. Pause, drag the timeline or replay the shot. **Back to setup** or Escape returns to your selections. With reduced motion enabled, the shot waits for you to press Play. The preview uses WebGL 2. Qualifying stays available if your browser cannot render it.
+Choose **Meet engineer** beside **Start qualifying** for an eight-second briefing from Rio Vega in Garage 01. Select **Sound off** to turn on the voice. The briefing and the race share that setting. Captions stay on even when muted or when the browser blocks audio. Pause, drag the timeline or replay the shot. **Back to setup** or Escape returns to your selections. With reduced motion enabled, press Play to begin. If WebGL 2 is unavailable, you can read the transcript and return to qualifying.
 
 Choose the opposition before qualifying. **Medium** is the initial setting. The pole target updates with each tier. All eight cars use the same grip, steering, gear changes and collision physics.
 

@@ -395,11 +395,17 @@
       <button class="ghost" id="meetEngineer">Meet engineer ↗</button>
     </div>
   </section>
-  <dialog id="briefing" aria-label="Garage preview">
+  <dialog id="briefing" aria-label="Garage briefing">
+    <audio id="briefVoice" preload="none" muted></audio>
     <canvas id="engineerScene" aria-label="Race engineer Rio Vega lowers a tablet, looks up, touches the headset and gestures down the pit lane."></canvas>
-    <div class="baySlate"><span>HARBOUR &nbsp; / &nbsp; GARAGE 01</span><button id="briefBack">Back to setup ×</button></div>
+    <div class="baySlate">
+      <span>HARBOUR &nbsp; / &nbsp; GARAGE 01</span>
+      <button id="briefSound" aria-pressed="false">Sound off</button>
+      <button id="briefBack">Back to setup ×</button>
+    </div>
     <div class="bayControls">
-      <div class="crewCredit"><strong>Rio Vega</strong>Race engineer</div>
+      <div class="crewCredit"><strong id="briefName"></strong>Race engineer</div>
+      <div id="briefCaption" role="status" aria-atomic="true"></div>
       <p id="briefError" hidden>3D preview unavailable. Return to setup to drive.</p>
       <div id="briefTransport">
         <button id="briefPause">Pause</button>
