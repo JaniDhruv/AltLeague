@@ -189,6 +189,23 @@ The first playable [driving checkpoint](harbour-racing.md) is complete through R
 - [x] **R47 — Live sector timing.** Track splits, field and personal bests, colour cues and lap summaries.
 - [x] **R48 — Signals and track status.** Show start lights, incident cautions, green and chequered flags.
 
+### Harbour broadcast
+
+- [x] **R48.1 — Grid introduction.** Reveal four rows with starting positions, driver colours and actual tyres.
+- [ ] **R48.2 — Timing tower.** Keep all eight cars visible with estimated gaps to the leader.
+- [ ] **R48.3 — Fastest lap.** Announce new outright race bests in purple.
+- [ ] **R48.4 — Overtakes.** Show settled position gains with a green arrow.
+- [ ] **R48.5 — Final lap.** Announce the last lap and count down to the flag.
+- [ ] **R48.6 — Driver of the Day.** Recognise gains, pace and consistency on the results sheet.
+
+### Replayability (deferred)
+
+- [ ] **Personal driver profile** — keep career wins, podiums, poles, fastest laps and points locally.
+- [ ] **Achievements** — Last to First, Clean Race, Grand Slam and Hard Mode Winner.
+- [ ] **Ghost car** — chase the best personal practice lap.
+- [ ] **Shareable race poster** — download a graphic of the race result.
+- [ ] **Race rating** — score pace, consistency, overtaking and car control after the race.
+
 ### Driving extensions (deferred during modelling)
 
 - [ ] **R49 — Pit wall.** Add strategy calls, pit entry, tyre changes and safe rejoining.

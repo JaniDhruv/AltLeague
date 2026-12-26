@@ -1,5 +1,9 @@
 # Task completion log
 
+## R48.1 — reveal the starting lineup row by row
+
+`node scripts/check-race-tv.mjs` failed with zero lineup rows. Rebuilt the offline room and passed the check for random and earned grids, eight starting positions, driver colours, compound badges, lap times and reduced motion. Reviewed the grid capture. The five replayability items are deferred in the roadmap.
+
 ## R48 — Track status and first driving checkpoint
 
 `node --test scripts/tests/flags.test.mjs` failed on the missing caution API and `node scripts/check-signals.mjs` timed out waiting for the flag. Implemented sector warnings from real simulation incidents and a 1.5-second recovery hold on the driving clock. Red lights, green running, yellow cautions and the chequered finish have distinct visual cues. There are no new penalties, race rules or difficulty changes.

@@ -181,17 +181,23 @@
     const slot=s.cars.indexOf(s.player)+1;
     showPhase("qualified",slot);
     $("gpStatus").textContent=s.drawnSlot?"Starting P"+slot:slot===1?"Pole position · P1":"Qualified P"+slot;
-    $("gpSummary").innerHTML=s.drawnSlot?
-      `<p>Random draw · ${tyre} tyres · 3 laps</p>
-       <ol class="drawGrid" aria-label="Starting grid">${s.cars.map((c,i)=>
-         `<li class="${c===s.player?"you":""}" style="--paint:${c.color}">
-           <b>P${i+1}</b><strong>${c.name}</strong>
-           <abbr class="${c.tyre}" title="${c.tyre} tyres">${c.tyre[0].toUpperCase()}</abbr>
-         </li>`).join("")}</ol>`:
-      "<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+splitRow(qualifyingSplits)+
-      "<small>"+levelName()+" · Starting grid · Three laps</small><ol>"+s.cars.map(c=>
-        '<li class="'+(c===s.player?"you":"")+'" style="color:'+c.color+'">'+c.name+
-        '<span>'+time(c.qualifyingTime)+'</span></li>').join("")+"</ol>";
+    const intro=s.drawnSlot?"Random draw": "Your lap · <b>"+time(lapTime)+"</b>";
+    $("gpSummary").innerHTML=`<p>${intro} · ${tyre} tyres · 3 laps</p>
+      ${s.drawnSlot?"":splitRow(qualifyingSplits)}
+      <header class="gridTitle">Starting grid <small>${levelName()} / Harbour</small></header>
+      <ol class="lineup" aria-label="Starting grid">${s.cars.map((c,i)=>
+        `<li class="${c===s.player?"you":""}" style="--paint:${c.color};--row:${Math.floor(i/2)}">
+          <b>P${i+1}</b>
+          <svg aria-hidden="true" viewBox="0 0 36 76">
+            <path stroke="#030610" stroke-width="10" stroke-dasharray="13 28" d="M6 12v55M30 12v55"/>
+            <path stroke="#95a0b4" stroke-width="2" d="M6 20h24M6 59h24"/>
+            <path fill="currentColor" d="M3 2h30v6H21l1 19 8 5-3 15-5 9v11h10v7H4v-7h10V56L9 47 6 32l8-5 1-19H3Z"/>
+            <path fill="#111728" d="M12 31l6-6 6 6-2 15-4 9-4-9Z"/>
+            <circle cx="18" cy="35" r="4" fill="white"/>
+          </svg>
+          <strong>${c.name}${s.drawnSlot?"":"<time>"+time(c.qualifyingTime)+"</time>"}</strong>
+          <abbr class="${c.tyre}" title="${c.tyre} tyres">${c.tyre[0].toUpperCase()}</abbr>
+        </li>`).join("")}</ol>`;
     draw(s,false);
     $("gpRace").focus({preventScroll:true});
     $("gpResult").scrollTop=0;

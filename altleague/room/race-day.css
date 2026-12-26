@@ -178,34 +178,49 @@ body:has(#gp[open]) {overflow:hidden}
 #gpSummary li span {float:right;color:#cad1dc}
 #gpGear {color:var(--lime);font-size:14px}
 #gp[data-phase=flag] #gpTools,#gp[data-phase=pause] #gpTools,#gp[data-phase=qualified] #gpTools {display:none}
-#gp[data-phase=qualified] #gpSummary ol {padding:0;list-style:none;counter-reset:slot}
-#gp[data-phase=qualified] #gpSummary li {counter-increment:slot;padding:4px 10px;border-left:3px solid var(--paint,currentColor);margin:3px 0;background:#090e19}
-#gp[data-phase=qualified] #gpSummary ol:not(.drawGrid) li:before {content:"P" counter(slot);color:#c2cde0;margin-right:16px}
-#gp[data-phase=qualified] #gpSummary li.you {background:#bcff3817;outline:1px solid var(--lime)}
-#gp[data-phase=qualified] #gpSummary .drawGrid {display:grid;grid-template-columns:1fr 1fr;
-  column-gap:4%;padding:12px 0 17px;position:relative;
-  background:linear-gradient(90deg,transparent 49.7%,#394455 49.7% 50.3%,transparent 50.3%)}
-.drawGrid:before {content:"";position:absolute;top:0;width:100%;height:8px;
+#gp[data-phase=qualified] #gpResult {width:min(620px,95%);padding:clamp(14px,3vw,25px);
+  background:radial-gradient(ellipse at 100% 0,#202b45,transparent 60%),#0b101ef7}
+.gridTitle {display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  padding-bottom:7px;border:0;text-transform:uppercase;font:italic 900 17px Arial}
+.gridTitle small {font:700 11px var(--mono);letter-spacing:.06em}
+#gpSummary .lineup {display:grid;grid-template-columns:1fr 1fr;gap:6px 5%;
+  list-style:none;margin:0;padding:15px 0 17px;position:relative;
+  background:linear-gradient(90deg,transparent 49.7%,#384362 49.7% 50.3%,transparent 50.3%)}
+.lineup:before {content:"";position:absolute;top:0;width:100%;height:8px;
   background:repeating-conic-gradient(#aebcd4 0 25%,transparent 0 50%) 0 0/8px 8px}
-#gp[data-phase=qualified] #gpSummary .drawGrid li {display:flex;align-items:center;gap:8px;
-  border-radius:2px 8px 2px 2px;padding:10px 7px;font-size:14px}
-.drawGrid li:nth-child(even) {transform:translateY(17px)}
-#gpSummary .drawGrid b {color:var(--paint);font:italic 1000 18px Arial}
-.drawGrid abbr {margin-left:auto;border-radius:50%;border:2px solid;color:#ffcf42;
+.lineup li {display:flex;align-items:center;gap:clamp(5px,1.5vw,13px);color:var(--paint);
+  padding:6px 10px;border-left:4px solid;border-radius:2px 10px 2px 2px;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--paint) 18%,#0a0e19),#141c2b 75%)}
+.lineup li.you {outline:1px solid var(--paint);box-shadow:0 0 20px #c1ff4322}
+.lineup li:nth-child(even) {transform:translateY(17px);--side:16px}
+#gpSummary .lineup b {color:inherit;font:italic 1000 22px Arial}
+.lineup svg {height:46px;filter:drop-shadow(2px 3px 3px #0009)}
+.lineup strong {font:italic 900 17px Arial;color:#fff}
+.lineup time {display:block;font:12px var(--mono);color:#c1cfe3;margin-top:3px}
+.lineup abbr {margin-left:auto;border-radius:50%;border:2px solid;color:#ffcf42;
   width:21px;height:21px;text-align:center;font:800 12px/17px var(--mono);text-decoration:none}
-.drawGrid abbr.soft {color:#ff6668}
-@media(max-width:390px){
-  #gp[data-phase=qualified] #gpResult {padding:16px;width:95%}
-  #gp[data-phase=qualified] #gpSummary .drawGrid li {gap:5px;font-size:12px}
+.lineup abbr.soft {color:#ff6668}
+@media(prefers-reduced-motion:no-preference){
+  .lineup li {animation:gridArrival .5s cubic-bezier(.18,.72,.17,1) calc(var(--row)*.37s) both}
+  .lineup svg {animation:gridCar .72s ease-out calc(var(--row)*.37s) both}
+}
+@keyframes gridArrival {from{opacity:0;translate:var(--side,-16px) 0;filter:brightness(2)}}
+@keyframes gridCar {from{translate:0 16px;opacity:0}}
+@media(max-width:540px){
+  .lineup li {padding:6px 4px;gap:4px}
+  #gpSummary .lineup b {font-size:16px}
+  .lineup strong {font-size:13px}
+  .lineup time {font-size:10px}
+  .lineup svg {height:32px}
 }
 #gp[data-phase=qualified] .actions {gap:8px;margin-top:16px}
 @media(max-height:570px){
-  #gp[data-phase=qualified] #gpResult:has(.drawGrid) {padding:12px 18px;max-height:96dvh}
-  #gp[data-phase=qualified] #gpSummary .drawGrid li {padding:4px 8px;margin:2px 0}
-  #gpResult:has(.drawGrid) #gpStatus {font-size:25px;margin-top:5px}
-  #gpResult:has(.drawGrid) #gpSummary p {margin:6px 0;font-size:14px}
-  #gpResult:has(.drawGrid) .drawGrid {margin:6px 0}
-  #gp[data-phase=qualified] #gpResult:has(.drawGrid) .actions {margin-top:8px}
+  #gp[data-phase=qualified] #gpResult {padding:10px 16px;max-height:96dvh}
+  .lineup li {padding:2px 7px}
+  .lineup svg {height:27px}
+  #gp[data-phase=qualified] #gpStatus {font-size:24px;margin-top:4px}
+  #gp[data-phase=qualified] #gpSummary p {margin:4px 0;font-size:13px}
+  #gp[data-phase=qualified] .actions,.gridTitle {margin-top:6px}
 }
 #gpRace {flex:1 0 auto}
 #gp[data-phase=flag] #gpResult {width:min(820px,94%);padding:clamp(14px,3vw,28px);background:#0d121e}
