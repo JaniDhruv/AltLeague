@@ -202,6 +202,17 @@
     const target=gp.sample(p.distance).target*gp.grip(p);
     $("gpSpeed").textContent=Math.round(p.speed*3.6);
     $("gpGear").textContent="G"+p.gear;
+    $("gpBend").hidden=driver;
+    if(!driver){
+      const d=(p.distance%gp.length+gp.length)%gp.length;
+      const next=gp.corners.find(turn=>turn>=d)??gp.length+gp.corners[0];
+      const finish=p.distance+next-d>=s.laps*gp.length;
+      const right=gp.sample(next).curve>0;
+      const label=finish?"Flag":right?"↱ Right":"↰ Left";
+      const metres=finish?s.laps*gp.length-p.distance:next-d;
+      $("gpBend").textContent=label+" · "+Math.max(0,Math.ceil(metres))+" m";
+      $("gpBend").classList.toggle("near",metres<80);
+    }
     $("gpEnergy").value=p.energy;
     $("gpDeploy").classList.toggle("using",p.deployed);
     $("gpClock").textContent=time(p.finish===null?s.elapsed-p.lastLine:p.times.at(-1));

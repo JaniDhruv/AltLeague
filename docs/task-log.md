@@ -1,5 +1,9 @@
 # Task completion log
 
+## R33 — Overhead camera
+
+Red on the missing bend cue. Rebuilt with python -m altleague.race_room. Chrome check-overhead verified the approach to the first right bend at four viewport sizes and the cockpit handoff. Reviewed data/normalized/overhead-1440.png, overhead-390.png and overhead-844.png. Chrome check-gp, check-cockpit and check-drive passed, including a full assisted race. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 56. The camera check uses a staged pack to compare layouts.
+
 ## R32 — Podium ceremony
 
 The browser first found zero of three podium steps. Rebuilt Race Room and passed check-finish for P1, P2, P3, P4 and P8, including reduced motion and resets. Inspected data/normalized/flag-p1-390.png. The sound gate uses the same placing cut-off. Audio loudness was not assessed.

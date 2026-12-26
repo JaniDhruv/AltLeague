@@ -38,10 +38,8 @@ function driverView(canvas){
     halo.addColorStop(0,"#ffffffd0");halo.addColorStop(.15,"#99ddff55");halo.addColorStop(1,"#6eacff00");
     fill(g,halo,0,0,160,160);
   });
-  const corners=gp.track.flatMap((p,i)=>Math.abs(p.curve)>.009 &&
-    Math.abs(gp.sample(i*2-2).curve)<=.009?[i*2]:[]);
   const signs=new Map();
-  for(const turn of corners)for(const metres of [150,100,50]){
+  for(const turn of gp.corners)for(const metres of [150,100,50]){
     const d=(turn+gp.length-metres)%gp.length;
     signs.set(d,{metres,side:Math.sign(gp.sample(turn).curve)});
   }

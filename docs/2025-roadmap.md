@@ -159,6 +159,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R32 — Podium ceremony.** Show the top three, give P1 a trophy and keep P4–P8 quiet.
 
+- [x] **R33 — Overhead camera.** Look ahead through corners and show turn distances, braking boards, racing-line arrows and upright rival positions.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.

@@ -34,7 +34,7 @@ Verstappen takes the title by one point without scoring another point himself. M
 | [Drivers](docs/race-room.md#rivalries-and-teams) | Compare rivals across all 30 scoring sessions, see who contributed each team’s points and save a season recap. |
 | [Multiverse](docs/race-room.md#timeline-tree) | Hunt for the five title changes, fork a timeline or try double points at Abu Dhabi. |
 | [Final Straight](docs/race-room.md#final-straight) | Draft, steer and boost past a rival at Zandvoort, Imola or Monaco. Take your arcade finish into a what-if. |
-| [Harbour Circuit](docs/race-room.md#harbour-circuit) | Select **Cockpit race** on Discover. Choose Easy, Medium or Hard in either camera, qualify for your grid spot and race seven rivals under the floodlights. Try Easy with full steering help for a first cockpit run. |
+| [Harbour Circuit](docs/race-room.md#harbour-circuit) | Select **Cockpit race** on Discover. Choose Easy, Medium or Hard, qualify for your grid spot and race seven rivals under the floodlights. Try the overhead view for turn cues, then check your time, points and final gaps. |
 | [Daily grid](docs/race-room.md#daily-grid) and [Predict the past](docs/race-room.md#predict-the-past) | Solve three daily puzzles or call which driver will be ahead five laps later. |
 
 <details>

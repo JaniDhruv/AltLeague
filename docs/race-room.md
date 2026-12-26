@@ -121,15 +121,17 @@ Seven simulated rivals each set a solo time under the same start procedure. Time
 
 The wheel shows gear, speed, lap, rev lights and stored energy. Braking recovers energy. Hold ERS with the throttle on a straight for extra acceleration. Check the mirrors and the orange markers for nearby cars. With sound enabled, listen for gear changes, tyre scrub and kerb vibration. A standard browser gamepad can steer with the left stick, brake and accelerate with the triggers, shift with the bumpers and deploy with the bottom face button.
 
-Choose a lane to draft or pass. Both cameras use a dashed speed guide. Green means accelerate, amber means ease off and red means brake. Contact slows the trailing car and the runoff costs speed.
+Choose a lane to draft or pass. Green means accelerate, amber means ease off and red means brake. Contact slows the trailing car and the runoff costs speed.
+
+Overhead looks into bends and pulls back at speed. Follow the coloured chevrons and check the next turn below the map. Trackside boards mark 150, 100 and 50 metres before turn entry. The marker behind your car turns blue when ERS is active. Rival labels show their race positions.
 
 The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, the winner gets a total time and the rest get gaps in seconds. Rows marked **Est.** are projected by simulating the remaining cars to the line in a copy of the race. If a rival is still running after four extra simulated minutes, the game uses its qualifying pace for the remaining distance. Finishes already recorded stay fixed.
 
 P1 through P8 earn 25, 18, 15, 12, 10, 8, 6 and 4 points respectively for this fictional race. Personal bests are shared across cameras and grouped by difficulty, steering assist, gearbox and tyre. Previous camera-specific records remain in local storage and are excluded from these comparisons. Handling, tyre wear, mirrors and the racing line are simplified game mechanics.
 
-After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls, responsive layout and first corner. Run `node scripts/check-gp.mjs` for a complete assisted race on an accelerated clock.
-
 P1–P3 get a podium with all three drivers. P1 also gets the trophy, a longer confetti shower and a louder cheer when sound is enabled. P4–P8 show the timing and points board without a celebration. Reduced motion keeps the podium still.
+
+After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
 
 ## Paddock studio
 

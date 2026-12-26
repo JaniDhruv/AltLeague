@@ -44,6 +44,11 @@ body:has(#gp[open]) {overflow:hidden}
 #gpOrder div {border-left:3px solid var(--paint);margin:6px 0;padding-left:8px}
 #gpOrder span {float:right;color:#b8c5dd}
 #gpMap {position:absolute;right:3%;top:calc(3% + 52px);width:min(180px,29%);background:#070c1a99;border-radius:10px}
+#gpBend {position:absolute;right:3%;top:calc(3% + 58px + min(112.3px,18.1vw));border-radius:7px;
+  padding:9px 12px;background:#08101cec;color:white;font:700 14px var(--mono);border-right:3px solid var(--lime)}
+#gpBend.near {color:#ffda81;border-color:#ffba39}
+@media(max-width:810px){#gpBend {font-size:11px;padding:7px}}
+@media(max-height:570px){#gpBend {top:calc(3% + 124px);font-size:11px;padding:6px}}
 #gpCoach {top:11%;left:50%;transform:translateX(-50%);color:var(--lime);font:italic 1000 20px Arial;white-space:nowrap}
 #gpCoach.warning {color:white;background:#df2f47}
 #gpClock {top:3%;left:50%;transform:translateX(-50%);font-size:18px}

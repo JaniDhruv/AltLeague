@@ -51,6 +51,8 @@ const grandPrix=(()=>{
   }
   const track=makeTrack(),length=track.length*spacing;
   const sample=d=>track[wrap(Math.floor(d/spacing),track.length)];
+  const corners=track.flatMap((p,i)=>Math.abs(p.curve)>.009 &&
+    Math.abs(sample((i-1)*spacing).curve)<=.009?[i*spacing]:[]);
   function pose(d,lane=0){
     const p=sample(d),q=sample(d+spacing),t=wrap(d,spacing)/spacing;
     return {x:p.x+(q.x-p.x)*t-p.dy*lane,y:p.y+(q.y-p.y)*t+p.dx*lane,dx:p.dx,dy:p.dy};
@@ -242,6 +244,6 @@ const grandPrix=(()=>{
       estimated:projected.includes(c),points:points[i]
     }));
   }
-  return {grid,qualifying,step,shift,sample,pose,gap,grip,order,classify,track,length,laps,spacing};
+  return {grid,qualifying,step,shift,sample,pose,gap,grip,order,classify,track,corners,length,laps,spacing};
 })();
 if(typeof module!=="undefined") module.exports=grandPrix;
