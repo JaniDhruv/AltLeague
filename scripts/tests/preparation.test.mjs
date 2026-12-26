@@ -27,6 +27,19 @@ test("grasp articulates all four fingers with constant lengths and an opposing t
   assert.ok(closed.thumb.at(-1)[0]<0);
   assert.notDeepEqual(closed.thumb,open.thumb);
 });
+test("both gloves turn in behind the rim with the knuckles on the outside",()=>{
+  for(const side of [-1,1])for(const wheel of [-1,0,1])for(const shiftSide of [-1,1]){
+    const h=hands.grip({...idle,wheel,shiftSide,shiftTime:.05,acceleration:-16},side,1.4);
+    // Local x points outboard. The handle ends at x=31 in the wheel frame.
+    for(const [base,first,second,tip] of h.fingers){
+      assert.ok(base[0]>=24 && base[0]<=36);
+      assert.ok(first[0]<=base[0]+4 && first[2]<-23,"first bend turns away from the camera");
+      assert.ok(second[0]<first[0] && tip[0]<second[0] && tip[0]<0);
+      assert.ok(tip[2]<-25 && second[2]<-25);
+    }
+    assert.ok(h.thumb[2][0]<-30);
+  }
+});
 test("ERS, paddle pull and braking affect the relevant hand joints",()=>{
   const right=hands.grip(idle,1,0);
   const deploy={...idle,deployed:true};

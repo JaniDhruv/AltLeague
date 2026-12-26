@@ -1,5 +1,9 @@
 # Task completion log
 
+## R39.1 — Correct the cockpit grip
+
+After correcting a test syntax error, `node --test scripts/tests/preparation.test.mjs` failed on the outboard knuckle placement. Reoriented each finger to bend away from the driver first and then inward behind the handle. Reworked the dorsal padding and joined the thumb silhouette. The five preparation tests passed. Rebuilt Race Room and ran `node scripts/check-cockpit.mjs` and `node scripts/check-preparation.mjs` successfully. Reviewed the strap pull, straight, corner and manual driving shots and refreshed the guide image. Hardware testing remains outstanding.
+
 ## R41 — Finish and team reactions
 
 `node --test scripts/tests/ceremony.test.mjs` first failed on the missing module and `node scripts/check-finish.mjs` failed on the missing victory scene. The first visual pass revealed that the raised cup obscured the helmet, the portrait camera cropped the crew and a glove missed the tablet. Added failing checks for clearance, framing and shared grips. Adjusted the lift, camera distance and arm targets. A further portrait check caught the end of the floor behind the buttons, so the quay now extends beyond the camera.
