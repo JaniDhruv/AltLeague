@@ -1,5 +1,9 @@
 # Task completion log
 
+## R29 — Race balance
+
+Four new checks failed on missing tier selection, AI gears, camera parity and steering help. After unifying handling, all 19 tests in difficulty, grand-prix and cockpit passed. The P6 test now explicitly changes lanes to pass and compares against staying in traffic. Simulated pole times were 62.65, 55.36 and 52.74 seconds. An automated Hard race on mediums with ERS and a passing line won from P4. These probes measure the game, not human difficulty.
+
 ## R28 — Qualifying and race
 
 Red on the fixed P6 grid, missing solo session and old Start race button. Tested all eight slots, ties, fresh race state and lap pace in Node. The first browser run exposed a missing session reference on the steering wheel. After the fix and rebuild with python -m altleague.race_room, check-cockpit and check-gp passed in Chrome, including qualifying, a restart from the same grid and a three-lap finish. Checked the phone layout in data/normalized/gp-qualified390.png. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 49. The seven fictional rivals set deterministic solo benchmarks. Practice remains deferred.

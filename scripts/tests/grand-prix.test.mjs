@@ -122,20 +122,22 @@ test("contact costs speed and a clear lane permits a pass",()=>{
 });
 
 test("braking for the apex beats holding the throttle and the field can be beaten",()=>{
-  function finish(flat){
+  function finish(flat,pass){
     // Keep the original midfield overtaking challenge, now earned by time.
     const s=gp.grid("medium","assisted",gp.qualifying().targets[4]),p=s.player;
     assert.equal(s.cars.indexOf(p),5);
     for(let i=0;i<60*300 && !s.finished;i++){
       const target=gp.sample(p.distance).target*gp.grip(p);
-      gp.step(s,{gas:flat||p.speed<=target,brake:!flat&&p.speed>target+1},dt);
+      const traffic=s.cars.some(c=>c!==p && gp.gap(p,c)>-6 && gp.gap(p,c)<30);
+      gp.step(s,{gas:flat||p.speed<=target,brake:!flat&&p.speed>target+1,right:pass&&traffic},dt);
     }
     assert(s.finished);
     return {time:p.finish,rank:gp.order(s).indexOf(p)+1};
   }
-  const clean=finish(false),flat=finish(true);
+  const clean=finish(false,true),flat=finish(true,true),blocked=finish(false,false);
   assert(clean.time<flat.time);
   assert.equal(clean.rank,1);
+  assert(blocked.rank>clean.rank,"a clean pass should beat staying behind traffic");
   assert(flat.rank>clean.rank);
 });
 test("laps, classification and finish are stable even if a rival is lapped",()=>{

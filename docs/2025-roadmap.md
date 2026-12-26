@@ -151,6 +151,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R28 — Qualifying and race.** Run a solo timed lap in either view, rank all eight cars and start the three-lap race from the earned position.
 
+- [x] **R29 — Race balance.** Share grip, gear changes, steering and collision physics across the field. Set rival pace, line defence and early lifts for Easy, Medium and Hard.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.

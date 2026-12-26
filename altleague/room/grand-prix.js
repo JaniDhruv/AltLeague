@@ -57,45 +57,45 @@ const grandPrix=(()=>{
   }
   function car(name,color,tyre,pace){
     return {name,color,tyre,pace,distance:0,lane:0,speed:0,lateral:0,contact:0,
-      times:[],lastLine:0,finish:null};
+      times:[],lastLine:0,finish:null,heading:0,wheel:0,gear:1,manual:false,rpm:4000,
+      shiftTime:0,energy:.68,deployed:false,impact:0,cornerForce:0,acceleration:0};
   }
-  function playerCar(tyre,mode){
-    const player=car("YOU","#bcff38",tyre,1);
-    if(mode==="driver") Object.assign(player,{heading:0,wheel:0,gear:1,manual:false,rpm:4000,
-      shiftTime:0,energy:.68,deployed:false,impact:0,cornerForce:0,acceleration:0});
-    return player;
-  }
-  function solo(player,mode){
-    return {player,cars:[player],mode,elapsed:0,finished:false,laps:1};
+  const tiers={
+    easy:{pace:.83,defend:0,error:.13},
+    medium:{pace:1,defend:1.4,error:.07},
+    hard:{pace:1.065,defend:2.5,error:.025}
+  };
+  function solo(player,mode,difficulty){
+    return {player,cars:[player],mode,difficulty,elapsed:0,finished:false,laps:1};
   }
   // Simulate one traffic-free standing start per rival. Rank at HUD precision.
   const hundredths=t=>Math.round(t*100)/100;
-  let rivals;
-  function benchmarks(){
-    return rivals??=[
+  const rivals={};
+  function benchmarks(difficulty){
+    return rivals[difficulty]??=[
       car("SOL","#ff6746","medium",.945), car("VALE","#42e3ef","soft",.931),
       car("JIN","#b586ff","medium",.917), car("LUX","#ffca44","soft",.903),
       car("REY","#f969ac","medium",.889), car("FOX","#35f5a4","medium",.861),
       car("KAI","#64a7ff","soft",.847)
     ].map(entry=>{
-      const trial=solo({...entry,times:[]},"computer");
+      const trial=solo({...entry,times:[]},"computer",difficulty);
       while(!trial.finished && trial.elapsed<180) step(trial,{},1/60);
       if(!trial.finished) throw new Error("Rival failed to qualify");
       return {...entry,qualifyingTime:hundredths(trial.player.finish)};
     }).sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
   }
-  function qualifying(tyre="medium",mode="assisted"){
-    const targets=benchmarks().map(c=>c.qualifyingTime);
-    return {...solo(playerCar(tyre,mode),mode),targets};
+  function qualifying(tyre="medium",mode="assisted",{difficulty="medium",assist=mode==="driver"?"off":"full"}={}){
+    const targets=benchmarks(difficulty).map(c=>c.qualifyingTime);
+    return {...solo(car("YOU","#bcff38",tyre,1),mode,difficulty),targets,assist};
   }
-  function grid(tyre="medium",mode="assisted",lapTime=Infinity){
-    const player=playerCar(tyre,mode);
+  function grid(tyre="medium",mode="assisted",lapTime=Infinity,{difficulty="medium",assist=mode==="driver"?"off":"full"}={}){
+    const player=car("YOU","#bcff38",tyre,1);
     player.qualifyingTime=hundredths(lapTime);
-    const cars=benchmarks().map(c=>({...c,times:[]}));
+    const cars=benchmarks(difficulty).map(c=>({...c,times:[]}));
     cars.push(player);
     cars.sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
     cars.forEach((c,i)=>{c.distance=-7*i;c.lane=i%2?2.25:-2.25;});
-    return {cars,player,elapsed:0,finished:false,mode,laps};
+    return {cars,player,elapsed:0,finished:false,mode,laps,difficulty,assist};
   }
   const grip=c=>c.tyre==="soft"?1.055-.041*Math.max(0,c.distance/length):1-.009*Math.max(0,c.distance/length);
   const gap=(a,b)=>wrap(b.distance-a.distance+length/2,length)-length/2;
@@ -108,7 +108,7 @@ const grandPrix=(()=>{
     c.gear=next;
     c.shiftTime=.085;
   }
-  // Driver mode integrates heading relative to the road tangent. Tyres share
+  // All cars integrate heading relative to the road tangent. Tyres share
   // their available grip between cornering and longitudinal acceleration.
   function pilot(c,input,dt,curve,traction){
     const steer=input.steer??(Number(!!input.right)-Number(!!input.left));
@@ -153,44 +153,50 @@ const grandPrix=(()=>{
       c.heading=-Math.sign(c.lane)*.1;
     }
   }
+  // Steering help and AI only request wheel angle. Neither can bypass tyre grip.
+  function aim(c,lane){
+    const curve=sample(c.distance+5).curve;
+    return clamp(curve*c.speed**2/28+(lane-c.lane)*.15-c.heading*2,-1,1);
+  }
+  function assisted(c,input,level){
+    if(level==="off")return input;
+    const wheel=input.steer??(Number(!!input.right)-Number(!!input.left));
+    const steer=level==="full"?aim(c,wheel*4.3):.74*aim(c,0)+wheel*.8;
+    return {...input,steer};
+  }
+  function opponent(s,c,ahead,nearest,threat){
+    const tier=tiers[s.difficulty];
+    const bend=sample(c.distance+12).curve;
+    let lane=clamp(bend*85,-2.3,2.3);
+    // Occasional early lifts are repeatable for a given car and track position.
+    const lift=Math.max(0,Math.sin(c.distance*.006+c.pace*200)-.8)*5;
+    let target=sample(c.distance).target*grip(c)*c.pace*tier.pace*(1-tier.error*lift);
+    if(ahead && nearest<25){
+      lane=ahead.lane>0?ahead.lane-3.6:ahead.lane+3.6;
+      if(nearest<9)target=Math.min(target,ahead.speed);
+    }else if(threat && Math.abs(bend)<.002){
+      lane=Math.sign(sample(c.distance+65).curve)*tier.defend;
+    }
+    return {steer:aim(c,lane),gas:c.speed<target,brake:c.speed>target+1,
+      deploy:s.difficulty==="hard" && Math.abs(bend)<.002 && c.speed>35};
+  }
   function advance(s,c,input,dt){
     const trackHere=sample(c.distance),traction=grip(c),human=c===s.player && s.mode!=="computer";
-    const speedLimit=trackHere.limit*traction;
-    let steer=Number(!!input.right)-Number(!!input.left),gas=input.gas,brake=input.brake;
-    let ahead=null,nearest=46;
+    let ahead=null,nearest=46,threat=false;
     for(const other of s.cars){
       if(c===other || other.finish!==null) continue;
       const delta=gap(c,other);
+      if(delta< -6 && delta> -24)threat=true;
       if(delta>0 && delta<nearest && Math.abs(other.lane-c.lane)<2.2){
         nearest=delta;ahead=other;
       }
     }
     c.drafting=!!ahead && nearest>5 && c.speed>26;
-    if(!human){
-      let target=trackHere.target*traction*c.pace;
-      const bend=sample(c.distance+12).curve;
-      let lane=clamp(bend*175,-3.6,3.6)+.35*Math.sin(c.distance*.017+c.pace*40);
-      if(ahead && nearest<20){
-        lane=ahead.lane>0?ahead.lane-3.3:ahead.lane+3.3;
-        if(nearest<9) target=Math.min(target,ahead.speed);
-      }
-      steer=clamp((lane-c.lane)*.85,-1,1);
-      gas=c.speed<target;brake=c.speed>target+1;
-    }
-    const excess=Math.max(0,c.speed-speedLimit);
-    c.sliding=excess>3;
-    c.braking=!!brake;
+    const controls=human?assisted(c,input,s.assist):opponent(s,c,ahead,nearest,threat);
+    c.braking=!!controls.brake;
     c.off=Math.abs(c.lane)>6;
     c.contact=Math.max(0,c.contact-dt);
-    if(human && s.mode==="driver") return pilot(c,input,dt,trackHere.curve,traction);
-    const lateral=steer*Math.min(7.8,c.speed*.36)-Math.sign(trackHere.curve)*Math.min(11,excess*.75);
-    c.lateral+=(lateral-c.lateral)*Math.min(1,dt*7);
-    c.lane=clamp(c.lane+c.lateral*dt,-8,8);
-    const drive=gas && !c.contact ? 14*traction*(human?1:c.pace):0;
-    const acceleration=brake ? -26*traction:drive-1.15-.0018*c.speed*c.speed+(c.drafting?2.5:0);
-    const loss=(c.off?Math.max(0,c.speed-14)*1.4:0)+Math.min(35,excess*2.5);
-    c.speed=clamp(c.speed+(acceleration-loss)*dt,0,88);
-    c.distance+=c.speed*dt;
+    pilot(c,controls,dt,trackHere.curve,traction);
   }
   function step(s,input,dt){
     if(s.finished || dt<=0) return;
