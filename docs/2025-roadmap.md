@@ -136,6 +136,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R21 — Harbour Circuit.** Add a separate playable three-lap night race with keyboard and touch controls, lap times and local records.
 
+- [x] **R22 — Driver handling.** Integrate steering, combined grip, energy recovery and optional paddle shifts.
+
 Additional work requiring separate evidence or infrastructure
 
 - [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.

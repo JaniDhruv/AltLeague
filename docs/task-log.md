@@ -1,5 +1,9 @@
 # Task completion log
 
+## R22 — Driver handling
+
+Five new tests failed before implementation. The first pass exposed an upshift lock at high starting speed. After the fix, node --test scripts/tests/*.test.mjs passed 45 tests. A three-lap steering probe completed all laps without a barrier impact. The overhead game keeps its existing assisted controls.
+
 ## R21 — Harbour Circuit
 
 Red in Chrome on missing enterGP and later on missing gpGear. Built with python -m altleague.race_room. Ran node scripts/check-gp.mjs through an accelerated three-lap browser race, checking the grid, manual controls, restart, sound toggle, results and return. Reviewed desktop and mobile screenshots. Sound quality was not assessed in headless Chrome. Ran check-drive, check-fans, check-room and check-paddock browser regressions. Passed python -m unittest and node --test scripts/tests/*.test.mjs (60 Python and 40 Node), plus replay, Core build and verify-season.mjs.

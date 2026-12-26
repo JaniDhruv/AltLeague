@@ -55,18 +55,72 @@ const grandPrix=(()=>{
     const p=sample(d),q=sample(d+spacing),t=wrap(d,spacing)/spacing;
     return {x:p.x+(q.x-p.x)*t-p.dy*lane,y:p.y+(q.y-p.y)*t+p.dx*lane,dx:p.dx,dy:p.dy};
   }
-  function grid(tyre="medium"){
+  function grid(tyre="medium",mode="assisted"){
     const cars=["SOL","VALE","JIN","LUX","REY","YOU","FOX","KAI"].map((name,i)=>({
       name,color:["#ff6746","#42e3ef","#b586ff","#ffca44","#f969ac","#bcff38","#35f5a4","#64a7ff"][i],
       tyre:i===5?tyre:i%2?"soft":"medium",distance:-i*7,lane:i%2?2.25:-2.25,
       pace:.945-i*.014,speed:0,lateral:0,contact:0,times:[],lastLine:0,finish:null
     }));
-    return {cars,player:cars[5],elapsed:0,finished:false};
+    if(mode==="driver") Object.assign(cars[5],{heading:0,wheel:0,gear:1,manual:false,rpm:4000,
+      shiftTime:0,energy:.68,deployed:false,impact:0,cornerForce:0,acceleration:0});
+    return {cars,player:cars[5],elapsed:0,finished:false,mode};
   }
   const grip=c=>c.tyre==="soft"?1.055-.041*Math.max(0,c.distance/length):1-.009*Math.max(0,c.distance/length);
   const gap=(a,b)=>wrap(b.distance-a.distance+length/2,length)-length/2;
   const order=s=>[...s.cars].sort((a,b)=>
     a.finish!==null || b.finish!==null ? (a.finish??Infinity)-(b.finish??Infinity):b.distance-a.distance);
+  const redline=[0,22,31,40,49,58,67,77,90];
+  function shift(c,direction){
+    const next=c.gear+direction;
+    if(c.shiftTime>0 || next<1 || next>8 || (direction<0 && c.speed>redline[next])) return;
+    c.gear=next;
+    c.shiftTime=.085;
+  }
+  // Driver mode integrates heading relative to the road tangent. Tyres share
+  // their available grip between cornering and longitudinal acceleration.
+  function pilot(c,input,dt,curve,traction){
+    const steer=input.steer??(Number(!!input.right)-Number(!!input.left));
+    const brake=clamp(Number(input.brake||0),0,1);
+    const gas=brake?0:clamp(Number(input.gas||0),0,1);
+    const v=c.speed;
+    c.wheel+=(clamp(steer,-1,1)-c.wheel)*Math.min(1,dt*9);
+    c.impact=Math.max(0,c.impact-dt);
+    c.shiftTime=Math.max(0,c.shiftTime-dt);
+    if(!c.manual){
+      if(v>redline[c.gear]*.978) shift(c,1);
+      else if(v<redline[c.gear-1]*.88) shift(c,-1);
+    }
+    const ratio=v/redline[c.gear];
+    c.rpm=Math.round(clamp(12500*ratio,3800+gas*1150,12500));
+    c.deployed=!!input.deploy && c.energy>0 && gas>.5 && v>16 && !c.off &&
+      ratio<1 && !c.shiftTime && !c.contact;
+    c.energy=clamp(c.energy+dt*(brake*Math.min(1,v/34)*.098-(c.deployed?.14:0)),0,1);
+    const gripLimit=(19+Math.min(16,v*v*.0048))*traction*(c.off?.6:1);
+    const drive=ratio>=1 || c.shiftTime || c.contact?0:gas*(14.5+(c.deployed?5:0))*
+      clamp(.55+ratio,.55,1);
+    const force=clamp(drive-brake*29,-gripLimit*.91,gripLimit*.91);
+    const available=Math.sqrt(gripLimit**2-force**2);
+    const demand=c.wheel*Math.min(v*v*.066,gripLimit*1.13);
+    c.cornerForce=clamp(demand,-available,available);
+    c.sliding=Math.abs(demand)>available+1 || Math.abs(curve)*v*v>gripLimit*1.12;
+    // Stability damping softens digital inputs. The wheel still has to supply
+    // the yaw rate for the turn. Outside lines cover more ground per lap.
+    const progress=v*Math.cos(c.heading)/Math.max(.65,1-c.lane*curve);
+    c.heading=clamp(c.heading+dt*(c.cornerForce/Math.max(v,1)-curve*progress-
+      c.heading*Math.min(2.25,v*.13)),-.56,.56);
+    c.lateral=v*Math.sin(c.heading);
+    c.lane+=dt*c.lateral;
+    c.acceleration=force-.00182*v*v-(gas?.7:2.4)+(c.drafting?2.6:0)
+      -(c.off?Math.max(0,v-15)*.95:0)-(c.sliding?2:0);
+    c.speed=clamp(v+dt*c.acceleration,0,92);
+    c.distance+=dt*progress;
+    if(Math.abs(c.lane)>8){
+      c.lane=Math.sign(c.lane)*8;
+      if(!c.impact)c.speed*=.57;
+      c.impact=.65;
+      c.heading=-Math.sign(c.lane)*.1;
+    }
+  }
   function advance(s,c,input,dt){
     const trackHere=sample(c.distance),traction=grip(c),human=c===s.player;
     const speedLimit=trackHere.limit*traction;
@@ -95,10 +149,11 @@ const grandPrix=(()=>{
     c.sliding=excess>3;
     c.braking=!!brake;
     c.off=Math.abs(c.lane)>6;
+    c.contact=Math.max(0,c.contact-dt);
+    if(human && s.mode==="driver") return pilot(c,input,dt,trackHere.curve,traction);
     const lateral=steer*Math.min(7.8,c.speed*.36)-Math.sign(trackHere.curve)*Math.min(11,excess*.75);
     c.lateral+=(lateral-c.lateral)*Math.min(1,dt*7);
     c.lane=clamp(c.lane+c.lateral*dt,-8,8);
-    c.contact=Math.max(0,c.contact-dt);
     const drive=gas && !c.contact ? 14*traction*(human?1:c.pace):0;
     const acceleration=brake ? -26*traction:drive-1.15-.0018*c.speed*c.speed+(c.drafting?2.5:0);
     const loss=(c.off?Math.max(0,c.speed-14)*1.4:0)+Math.min(35,excess*2.5);
@@ -123,13 +178,13 @@ const grandPrix=(()=>{
     for(const c of s.cars){
       const line=(c.times.length+1)*length;
       if(c.finish!==null || c.distance<line) continue;
-      const crossing=s.elapsed-(c.distance-line)/c.speed;
+      const crossing=s.elapsed-Math.min(dt,(c.distance-line)/Math.max(.001,c.speed));
       c.times.push(crossing-c.lastLine);
       c.lastLine=crossing;
       if(c.times.length===laps) c.finish=crossing;
     }
     s.finished=s.player.finish!==null;
   }
-  return {grid,step,sample,pose,gap,grip,order,track,length,laps,spacing};
+  return {grid,step,shift,sample,pose,gap,grip,order,track,length,laps,spacing};
 })();
 if(typeof module!=="undefined") module.exports=grandPrix;
