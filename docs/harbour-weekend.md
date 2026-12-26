@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**Plan R34 · Next task R35.** The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion. This page defines what each task must demonstrate. The scenes below are planned work.
+**R35 preview available · Next task R36.** Try the silent garage shot in [Race Room](race-room.md#harbour-circuit). The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -35,6 +35,24 @@ Aim for grounded, stylised 3D. Give the face a readable silhouette, a warm work 
 **R35 — Garage performance prototype.** Build a local preview of the first shot with one original rigged engineer, a headset, a tablet, a lit bay and the team car. Block the camera, gaze shift and hand movement. Compare the preview against the current Race Room build for size, startup and frame time. Start with a small locally bundled renderer and an exported rigged model. Check whether the existing build can embed the assets before choosing dependencies.
 
 **Done when** the preview opens offline, plays and resets the motion without accumulating canvases or event handlers, and a desktop and phone recording show the face, eyes and gesture clearly. Record asset sources, tool versions, measured costs and the rendering choice. A static mock-up does not pass this check.
+
+#### R35 recording and measurements
+
+Run `python -m altleague.race_room` and open `data/normalized/race-room.html`. Choose **Discover → Cockpit race → Meet engineer**. Check the glance up at 1.9 s, headset tap at 3.2 s and open hand at 5.1 s. The final focus shift brings the car into view. Speech and mouth cues follow in R36.
+
+Rio Vega is an original AltLeague character. On first open, `altleague/room/engineer.js` builds the rig and exports indexed triangles in each joint's local coordinates directly to the WebGL 2 renderer in `briefing.js`. This keeps the model editable in source and avoids a separate model loader. The renderer lights the moving figure against a fixed background composed once from the existing `pit-bay.png` and a lime concept car drawn by `showcar.js`. The garage cannot be explored. No extra package, remote asset or downloaded character is required.
+
+| Local desktop measurement | R34 baseline | R35 |
+| --- | ---: | ---: |
+| Standalone HTML size | 4,779,899 bytes | 4,805,929 bytes |
+| Median page load, three navigations | 292.2 ms | 245.4 ms |
+| Discover frame interval, median / 95th percentile | 16.7 / 16.9 ms | 16.7 / 16.9 ms |
+| First preview click to visible canvas in playing state | — | 605 ms |
+| Playing frame interval, median / 95th percentile | — | 16.7 / 16.8 ms |
+
+Measured at 1440 × 900 in headless Chrome 159.0.8154.113 on Windows with Intel Iris Xe, Python 3.14.7, Node 22.18.0 and Playwright Core 1.56.1. Frame intervals use two seconds of animation callbacks. GPU work can continue after a callback. The page load samples include cache and startup variation, so the lower median alone cannot establish a speedup.
+
+`node scripts/check-weekend.mjs` writes local screenshots and `weekend-preview.json` under `data/normalized/`. Add `--record` for silent canvas captures at 30 fps in VP8 WebM, `engineer-1280.webm` (1280 × 720) and `engineer-390.webm` (390 × 844). The phone size is a simulated viewport. To reproduce the baseline, run the same script with `--baseline` against HTML built from `b2bf283` before rebuilding the preview. Keep these outputs local.
 
 **R36 — Voice, expression and subtitles.** Record or generate an original performance for the line above. Store the clip, transcript, speaker, mouth poses and cue times together. Drive lip movement, blinks and captions from the same playback clock. Use the existing sound preference and let players replay or skip.
 

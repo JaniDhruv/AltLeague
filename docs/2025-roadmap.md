@@ -166,7 +166,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene direction, build order and acceptance checks. Keep quick entry available throughout.
 
 - [x] **R34 — Plan.** Scope one fictional team and one connected weekend around the existing game.
-- [ ] **R35 — Garage performance prototype.** Prove one lit, animated engineer shot offline.
+- [x] **R35 — Garage performance prototype.** Prove one lit, animated engineer shot offline.
 - [ ] **R36 — Voice, expression and subtitles.** Finish and review the first spoken exchange.
 - [ ] **R37 — Weekend flow and quick entry.** Connect the optional route to the existing race controller.
 - [ ] **R38 — Arrival and working garage.** Stage the crew and show the selected setup.

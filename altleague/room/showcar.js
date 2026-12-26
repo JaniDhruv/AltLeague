@@ -188,10 +188,10 @@ function garageMaterial(color,rubber) {
 }
 
 // Fit the actual projected silhouette to the view, including the wing tips.
-function drawShowCar(canvas,{mesh,vertices,decal,ink},yaw,tilt,moving,{label,controls,overhead}) {
-  const ratio=Math.min(moving?1:Math.max(2,devicePixelRatio),(moving?960:2560)/canvas.clientWidth);
-  const w=canvas.width=Math.round(canvas.clientWidth*ratio);
-  const h=canvas.height=Math.round(canvas.clientHeight*ratio);
+function drawShowCar(canvas,{mesh,vertices,decal,ink},yaw,tilt,moving,{label,controls,overhead},size=canvas) {
+  const ratio=Math.min(moving?1:Math.max(2,devicePixelRatio),(moving?960:2560)/size.clientWidth);
+  const w=canvas.width=Math.round(size.clientWidth*ratio);
+  const h=canvas.height=Math.round(size.clientHeight*ratio);
   const ctx=canvas.getContext("2d"), frame=ctx.createImageData(w,h);
   const pixels=new Uint32Array(frame.data.buffer);
   const depth=new Float32Array(w*h).fill(-Infinity);
@@ -212,7 +212,7 @@ function drawShowCar(canvas,{mesh,vertices,decal,ink},yaw,tilt,moving,{label,con
     left=Math.min(left,v.px);right=Math.max(right,v.px);
     top=Math.min(top,v.py);bottom=Math.max(bottom,v.py);
   }
-  const narrow=canvas.clientWidth<650;
+  const narrow=size.clientWidth<650;
   // The rear wing moves directly under the title at end-on angles. Reserve
   // the measured sign height as the car swings into the centre of the frame.
   const endOn=Math.max(0,1-1.5*Math.abs(cos));

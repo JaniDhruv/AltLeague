@@ -1,5 +1,13 @@
 # Task completion log
 
+## R35 — Garage performance prototype
+
+First ran `node scripts/check-weekend.mjs --baseline` against R34. The browser check without that flag failed on the missing Meet engineer button. `node --test scripts/tests/engineer.test.mjs` failed on the absent rig, then caught a residual blink at the start. The first portrait capture clipped the gesture. A regression test reproduced the crop at 4.8 s before the framing fix and now passes at six aspect ratios.
+
+Rebuilt with `python -m altleague.race_room`. `node scripts/check-weekend.mjs --record` passed offline playback, seeking, replay, three reopens with stable canvas and handler counts, setup retention, reduced motion and the WebGL 2 fallback. Checked the face, headset tap and pit lane gesture in desktop and simulated phone views. Both WebM captures decoded at their target sizes. See [measurements and sources](harbour-weekend.md#r35-recording-and-measurements). The scene is silent and uses a fixed garage background. Physical phone performance remains untested.
+
+`python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 59. Chrome checks `check-cockpit.mjs`, `check-gp.mjs` and `check-paddock.mjs` passed, including a complete race. Reviewed setup at 320 and 390 pixels wide.
+
 ## R34 — Cinematic race weekend plan
 
 Mapped the proposed scenes to the existing R28–R33 race flow, offline builder, timing, scoring and podium rules. Checked the R35–R43 queue against the acceptance checks in [the weekend plan](harbour-weekend.md). Kept practice and strategy in the deferred backlog. Documentation only. No new characters, audio, runtime dependencies or game behaviour shipped in this task.

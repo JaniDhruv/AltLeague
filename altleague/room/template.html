@@ -390,8 +390,25 @@
     </div>
     <p id="gpHelp"></p>
     <small>W / S pedals · A / D steer · Space ERS · Arrows or touch</small>
-    <button class="primary" id="gpStart">Start qualifying &nbsp; ▶</button>
+    <div id="gpLaunch">
+      <button class="primary" id="gpStart">Start qualifying &nbsp; ▶</button>
+      <button class="ghost" id="meetEngineer">Meet engineer ↗</button>
+    </div>
   </section>
+  <dialog id="briefing" aria-label="Garage preview">
+    <canvas id="engineerScene" aria-label="Race engineer Rio Vega lowers a tablet, looks up, touches the headset and gestures down the pit lane."></canvas>
+    <div class="baySlate"><span>HARBOUR &nbsp; / &nbsp; GARAGE 01</span><button id="briefBack">Back to setup ×</button></div>
+    <div class="bayControls">
+      <div class="crewCredit"><strong>Rio Vega</strong>Race engineer</div>
+      <p id="briefError" hidden>3D preview unavailable. Return to setup to drive.</p>
+      <div id="briefTransport">
+        <button id="briefPause">Pause</button>
+        <input id="briefTime" aria-label="Garage preview time in milliseconds" type="range" min="0" max="8000" step="1" value="0">
+        <output id="briefReadout" for="briefTime">0:00 / 0:08</output>
+        <button id="briefReplay">↻ Replay</button>
+      </div>
+    </div>
+  </dialog>
   <section id="gpHud" hidden>
       <div id="gpDriverTools">
         <meter id="gpEnergy" min="0" max="1" aria-label="Stored energy"></meter>

@@ -165,8 +165,10 @@ def render(data):
                "branch.js", "quiz.js", "studio.js", "tree.js", "atlas.js", "rivals.js", "daily.js", "motion.js",
                "dash.js", "circuit.js", "trackside.js", "drive.js",
                "showcar.js", "passes.js", "garage.js", "grand-prix.js", "harbour.js",
-               "cockpit.js", "visor.js", "race-day.js", "recap.js"]
-    styles = ["style.css", "fan.css", "studio.css", "drive.css", "garage.css", "race-day.css", "recap.css"]
+               "cockpit.js", "visor.js", "race-day.js", "recap.js",
+               "engineer.js", "briefing.js"]
+    styles = ["style.css", "fan.css", "studio.css", "drive.css", "garage.css", "race-day.css", "recap.css",
+              "briefing.css"]
     return (read("template.html").replace("/* css */", "\n".join(map(read, styles)))
             .replace("/* pit-bay */", base64.b64encode((folder / "pit-bay.png").read_bytes()).decode("ascii"))
             .replace("/* js */", "\n".join(map(read, scripts)))
