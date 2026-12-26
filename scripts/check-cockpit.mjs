@@ -67,7 +67,7 @@ try {
   await click("gpOverhead");
   assert.equal(await el("gp").getAttribute("data-view"),"assisted");
   await click("gpStart");
-  assert(await el("gpDeploy").isHidden());
+  assert(await el("gpDeploy").isVisible());
   await click("gpPause");
   await click("gpQuit");
   assert.deepEqual(errors,[]);

@@ -94,6 +94,16 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 On Discover, **Cockpit race** opens Harbour Circuit. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
 
+Choose the opposition before qualifying. **Medium** is the initial setting. The pole target updates with each tier. All eight cars use the same grip, steering, gear changes and collision physics.
+
+| Difficulty | Rival behaviour | Initial steering assist |
+| --- | --- | --- |
+| Easy | Lower corner speeds, earlier lifts and no defensive moves | Full |
+| Medium | Faster pace, occasional early lifts and moderate defence | Light |
+| Hard | Strong defence, fewer early lifts and ERS deployment on straights | Off |
+
+Choosing a tier sets its steering preset. Change **Steering assist** independently afterwards. Full follows the bends and lets you choose a passing line. Light helps turn the wheel and correct drift. Off leaves steering to you. You control the pedals at every level. The game remembers your tier and assist locally when storage is available.
+
 Pick soft tyres for extra grip early or mediums for a steadier three laps. Both views open with **Start qualifying**. Hold the throttle through the lights to launch when they go out. Drive one timed solo lap from a standing start. The board shows the time to beat for pole.
 
 Seven simulated rivals each set a solo time under the same start procedure. Times are ranked to the displayed hundredth of a second. An existing time wins a tie. Check your highlighted grid slot from P1 to P8, then choose **Start race** or **Retry qualifying**. The three-lap race starts on fresh tyres of your selected compound with the same controls and a reset clock. Restarting a paused race keeps the grid. After the finish, **New qualifying** begins a fresh attempt.
@@ -103,17 +113,17 @@ Seven simulated rivals each set a solo time under the same start procedure. Time
 | Accelerate | W or ↑ | Gas |
 | Brake | S or ↓ | Brake |
 | Steer | A / D or ← / → | Left / right buttons |
-| Deploy energy in the cockpit | Hold Space | Hold ERS |
+| Deploy energy | Hold Space | Hold ERS |
 | Shift down / up with manual gears | Q / E | − / + |
 | Pause | Escape | Pause button |
 
-**Cockpit · Driver** starts with automatic gears. Tap the gearbox button on the grid for manual shifts. Brake in a straight line before the turn, ease off the brake as you turn in and unwind the steering on exit. Holding the steering key builds wheel angle. Tyres have a shared grip limit for braking and turning. If you miss the corner, steer back towards the track and accelerate gently. The stability assist damps steering and keeps the car facing generally forward. Wall strikes cost speed.
+**Cockpit** and **Overhead** have the same controls. Tap the gearbox button on the grid for manual shifts. Brake in a straight line before the turn, ease off the brake as you turn in and unwind the steering on exit. Holding the steering key builds wheel angle. Tyres have a shared grip limit for braking and turning. If you miss the corner, steer back towards the track and accelerate gently. The stability assist damps steering and keeps the car facing generally forward. Wall strikes cost speed.
 
 The wheel shows gear, speed, lap, rev lights and stored energy. Braking recovers energy. Hold ERS with the throttle on a straight for extra acceleration. Check the mirrors and the orange markers for nearby cars. With sound enabled, listen for gear changes, tyre scrub and kerb vibration. A standard browser gamepad can steer with the left stick, brake and accelerate with the triggers, shift with the bumpers and deploy with the bottom face button.
 
-**Overhead · Assisted** follows the bends automatically and uses automatic gears. Choose a lane to draft or pass. Both modes use a dashed speed guide. Green means accelerate, amber means ease off and red means brake. Contact slows the trailing car and the runoff costs speed.
+Choose a lane to draft or pass. Both cameras use a dashed speed guide. Green means accelerate, amber means ease off and red means brake. Contact slows the trailing car and the runoff costs speed.
 
-The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, review the three lap times, personal fastest lap and running order at the instant you finished. Each mode and tyre compound has a separate local best where browser storage is available. Handling, tyre wear, mirrors and the racing line are simplified game mechanics.
+The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, review the three lap times, personal fastest lap and running order at the instant you finished. Personal bests are shared across cameras and grouped by difficulty, steering assist, gearbox and tyre. Previous camera-specific records remain in local storage and are excluded from these comparisons. Handling, tyre wear, mirrors and the racing line are simplified game mechanics.
 
 After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls, responsive layout and first corner. Run `node scripts/check-gp.mjs` for a complete assisted race on an accelerated clock.
 

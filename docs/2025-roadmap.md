@@ -153,6 +153,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R29 — Race balance.** Share grip, gear changes, steering and collision physics across the field. Set rival pace, line defence and early lifts for Easy, Medium and Hard.
 
+- [x] **R30 — Difficulty and assists.** Choose Easy, Medium or Hard before qualifying. Let players adjust steering, gearbox and camera separately and compare times by setup.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.

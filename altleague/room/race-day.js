@@ -6,6 +6,17 @@
     KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right"};
   let tyre="medium",s,phase,overhead,visor,last,frame,lights,carry;
   let driver=true,paddles=false,previousButtons=[];
+  const presets={
+    easy:{assist:"full",pace:"Slower rivals leave room and lift earlier."},
+    medium:{assist:"light",pace:"Rivals defend their line and occasionally lift early."},
+    hard:{assist:"off",pace:"Faster rivals defend and use ERS on straights."}
+  };
+  const stored=readLocal("harbour.setup",null);
+  let difficulty=Object.hasOwn(presets,stored?.difficulty)?stored.difficulty:"medium";
+  const assist=$("gpAssist");
+  assist.value=["full","light","off"].includes(stored?.assist)?stored.assist:presets[difficulty].assist;
+  const settings=()=>({difficulty,assist:assist.value});
+  const levelName=()=>difficulty[0].toUpperCase()+difficulty.slice(1);
   function draw(state,preview){
     if(!driver)return overhead(state,preview);
     visor(state,preview);
@@ -16,11 +27,8 @@
     const ticks=Math.round(n*100);
     return Math.floor(ticks/6000)+":"+pad(Math.floor(ticks/100)%60)+"."+pad(ticks%100);
   }
-  const shifts=[22,31,40,49,58,67,77,90];
-  const gear=()=>driver?s.player.gear-1:shifts.findIndex(limit=>s.player.speed<limit);
   function audio(){
-    const revs=s.player.speed/shifts[gear()];
-    return {...s.player,elapsed:s.elapsed,pitch:driver?s.player.rpm/60:78+158*revs,passed:!s.targets && gp.order(s)[0]===s.player};
+    return {...s.player,elapsed:s.elapsed,pitch:s.player.rpm/60,passed:!s.targets && gp.order(s)[0]===s.player};
   }
   function showPhase(next){
     phase=dialog.dataset.phase=next;
@@ -45,17 +53,23 @@
   }
   function grid(){
     dialog.dataset.view=driver?"driver":"assisted";
-    s=gp.qualifying(tyre,dialog.dataset.view);
-    s.player.manual=driver && paddles;
+    s=gp.qualifying(tyre,dialog.dataset.view,settings());
+    s.player.manual=paddles;
+    for(const button of $("gpDifficulty").children)
+      button.setAttribute("aria-pressed",button.dataset.level===difficulty);
+    $("gpPole").textContent=time(s.targets[0]);
+    $("gpPace").textContent=presets[difficulty].pace;
+    $("gpSession").textContent="HARBOUR CIRCUIT / "+levelName();
     $("gpDriver").setAttribute("aria-pressed",driver);
     $("gpOverhead").setAttribute("aria-pressed",!driver);
-    $("gpPaddles").hidden=$("gpDriverTools").hidden=!driver;
     $("gpShift").hidden=!paddles;
-    $("gpPaddles").textContent=paddles?"Manual · Q down / E up":"Gearbox · Automatic";
+    $("gpPaddles").textContent=paddles?"Manual · Q / E":"Automatic";
     $("gpPaddles").setAttribute("aria-pressed",paddles);
-    $("gpHelp").textContent=driver?
-      "W throttle · S brake · A / D steer. Turn into every bend. Hold Space on the straights to deploy energy. Brake to recharge.":
-      "Hold W to accelerate. Brake with S on red. The car follows the bends. Use A / D to pick your line.";
+    $("gpHelp").textContent={
+      full:"The car follows bends. Brake on red and steer to pass.",
+      light:"Steer into bends with a little help. Brake on red.",
+      off:"You control every turn. Brake before steering."
+    }[s.assist];
     lights=3;carry=0;
     showPhase("grid");
     $("gpSoft").setAttribute("aria-pressed",tyre==="soft");
@@ -66,21 +80,21 @@
     if(!active())return;
     showPhase("pause");
     $("gpStatus").textContent=s.targets?"Qualifying paused":"Race paused";
-    $("gpSummary").innerHTML="<p>W / ↑ gas · S / ↓ brake · A / D or ← / → to steer</p><p>Match the target speed. Brake on red, ease off on amber and accelerate on green. "+
+    $("gpSummary").innerHTML="<p>"+levelName()+" · Steering assist "+s.assist+"</p><p>W / ↑ gas · S / ↓ brake · A / D or ← / → to steer</p><p>Match the target speed. Brake on red, ease off on amber and accelerate on green. "+
       (s.targets?"Beat "+time(s.targets[0])+" for pole.":"Follow a rival to draft, then pull alongside before contact.")+"</p>";
-    if(driver)$("gpSummary").innerHTML+="<p>Space deploys ERS on throttle. Brake to recharge. "+
+    $("gpSummary").innerHTML+="<p>Space deploys ERS on throttle. Brake to recharge. "+
       (paddles?"Q downshifts and E upshifts.":"The gearbox shifts automatically.")+"</p>";
     $("gpResume").focus();
   }
   function startingGrid(lapTime){
-    s=gp.grid(tyre,dialog.dataset.view,lapTime);
-    s.player.manual=driver && paddles;
+    s=gp.grid(tyre,dialog.dataset.view,lapTime,settings());
+    s.player.manual=paddles;
     lights=3;carry=0;
     showPhase("qualified");
     const slot=s.cars.indexOf(s.player)+1;
     $("gpStatus").textContent=slot===1?"Pole position · P1":"Qualified P"+slot;
     $("gpSummary").innerHTML="<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+
-      "<small>Starting grid · Three laps</small><ol>"+s.cars.map(c=>
+      "<small>"+levelName()+" · Starting grid · Three laps</small><ol>"+s.cars.map(c=>
         '<li class="'+(c===s.player?"you":"")+'" style="color:'+c.color+'">'+c.name+
         '<span>'+time(c.qualifyingTime)+'</span></li>').join("")+"</ol>";
     draw(s,false);
@@ -90,7 +104,7 @@
   function finish(){
     if(s.targets)return startingGrid(s.player.finish);
     const p=s.player,position=gp.order(s).indexOf(p)+1,fast=Math.min(...p.times);
-    const key=(driver?"cockpit.":"harbour.")+tyre;
+    const key=["harbour",s.difficulty,s.assist,p.manual?"manual":"auto",tyre].join(".");
     const best=readLocal(key,null);
     showPhase("flag");
     $("gpStatus").textContent=position===1?"Race win!":"Finished P"+position;
@@ -102,7 +116,7 @@
         c===field[0]?time(c.finish):"+"+(c.finish-field[0].finish).toFixed(2)+" s";
       return '<li style="color:'+c.color+'">'+c.name+'<span>'+gap+'</span></li>';
     }).join("");
-    $("gpSummary").innerHTML="<p>Started P"+(s.cars.indexOf(p)+1)+" · "+time(p.finish)+" · "+tyre+" tyres</p>"+
+    $("gpSummary").innerHTML="<p>"+levelName()+" · Started P"+(s.cars.indexOf(p)+1)+" · "+time(p.finish)+" · "+tyre+" tyres</p>"+
       p.times.map((t,i)=>'<div class="lapRow">Lap '+(i+1)+" <b>"+time(t)+(t===fast?" · Fastest":"")+"</b></div>").join("")+
       "<p>"+(record?"New personal best on "+tyre+" tyres":"Personal best · "+time(best))+"</p>"+
       "<small>Order when you crossed the line</small><ol>"+runningOrder+"</ol>";
@@ -135,11 +149,9 @@
     }else raceBoard();
     const target=gp.sample(p.distance).target*gp.grip(p);
     $("gpSpeed").textContent=Math.round(p.speed*3.6);
-    $("gpGear").textContent="G"+(gear()+1);
-    if(driver){
-      $("gpEnergy").value=p.energy;
-      $("gpDeploy").classList.toggle("using",p.deployed);
-    }
+    $("gpGear").textContent="G"+p.gear;
+    $("gpEnergy").value=p.energy;
+    $("gpDeploy").classList.toggle("using",p.deployed);
     $("gpClock").textContent=time(p.finish===null?s.elapsed-p.lastLine:p.times.at(-1));
     $("gpTarget").textContent="Target "+Math.round(target*3.6)+" km/h";
     $("gpTyre").textContent=tyre+" · Grip "+Math.round(gp.grip(p)*100)+"%";
@@ -147,7 +159,7 @@
     const brake=p.speed>target+1;
     coach.textContent=phase==="lights"?"Hold gas for launch":p.off?"Return to track":p.contact?"Contact":brake?"BRAKE":
       p.drafting?"Slipstream":p.speed>target-4?"Lift":p.speed<5?"Hold gas":"Accelerate";
-    if(driver && phase==="drive"){
+    if(phase==="drive"){
       const beside=s.cars.find(c=>c!==p && c.finish===null && Math.abs(gp.gap(p,c))<5 && Math.abs(p.lane-c.lane)<4.5);
       if(p.impact)coach.textContent="Wall contact";
       else if(!brake && !p.off && !p.contact){
@@ -167,19 +179,17 @@
     carry+=last===null?0:Math.min(.15,(now-last)/1000);
     last=now;
     const input={gas:keys.has("gas"),brake:keys.has("brake"),left:keys.has("left"),right:keys.has("right")};
-    if(driver){
-      input.deploy=keys.has("deploy");
-      const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
-      if(pad){
-        const buttons=pad.buttons.map(b=>b.pressed),axis=pad.axes[0];
-        if(Math.abs(axis)>.1) input.steer=Math.sign(axis)*(Math.abs(axis)-.1)/.9;
-        input.gas||=pad.buttons[7].value;
-        input.brake||=pad.buttons[6].value;
-        input.deploy||=buttons[0];
-        if(buttons[4] && !previousButtons[4]) changeGear(-1);
-        if(buttons[5] && !previousButtons[5]) changeGear(1);
-        previousButtons=buttons;
-      }
+    input.deploy=keys.has("deploy");
+    const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
+    if(pad){
+      const buttons=pad.buttons.map(b=>b.pressed),axis=pad.axes[0];
+      if(Math.abs(axis)>.1) input.steer=Math.sign(axis)*(Math.abs(axis)-.1)/.9;
+      input.gas||=pad.buttons[7].value;
+      input.brake||=pad.buttons[6].value;
+      input.deploy||=buttons[0];
+      if(buttons[4] && !previousButtons[4]) changeGear(-1);
+      if(buttons[5] && !previousButtons[5]) changeGear(1);
+      previousButtons=buttons;
     }
     while(carry>=1/60){
       carry-=1/60;
@@ -201,6 +211,16 @@
     grid();
     $("gpStart").focus({preventScroll:true});
   };
+  function applySettings(){
+    saveLocal("harbour.setup",settings());
+    grid();
+  }
+  for(const button of $("gpDifficulty").children) button.onclick=()=>{
+    difficulty=button.dataset.level;
+    assist.value=presets[difficulty].assist;
+    applySettings();
+  };
+  assist.onchange=applySettings;
   $("gpMedium").onclick=()=>{tyre="medium";grid();};
   $("gpSoft").onclick=()=>{tyre="soft";grid();};
   $("gpDriver").onclick=()=>{driver=true;grid();};

@@ -96,7 +96,7 @@ function harbourView(canvas,map) {
   }
   function car(c,player){
     ctx.save();place(ctx,c.distance,c.lane);
-    ctx.rotate(Math.atan2(c.lateral,Math.max(18,c.speed))*.65);
+    ctx.rotate(c.heading);
     const paint=c.color;
     ctx.fillStyle="#05071588";ctx.beginPath();ctx.ellipse(-.2,.1,3.2,1.46,0,0,Math.PI*2);ctx.fill();
     rect(ctx,"#151923",-2.2,-.72,3.15,1.44);

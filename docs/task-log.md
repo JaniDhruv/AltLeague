@@ -1,5 +1,9 @@
 # Task completion log
 
+## R30 — Difficulty and assists
+
+The browser check timed out on the missing difficulty selector before implementation. Rebuilt with python -m altleague.race_room. Chrome checks check-gp and check-cockpit passed, including all three pole targets, camera and assist selection, an Easy qualifying lap, grid restart, three-lap finish and local best. Reviewed data/normalized/cockpit-setup.png and gp-grid320.png. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 53. Hardware gamepad and human difficulty ratings remain untested.
+
 ## R29 — Race balance
 
 Four new checks failed on missing tier selection, AI gears, camera parity and steering help. After unifying handling, all 19 tests in difficulty, grand-prix and cockpit passed. The P6 test now explicitly changes lanes to pass and compares against staying in traffic. Simulated pole times were 62.65, 55.36 and 52.74 seconds. An automated Hard race on mediums with ERS and a passing line won from P4. These probes measure the game, not human difficulty.

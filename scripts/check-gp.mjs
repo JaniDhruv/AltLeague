@@ -24,7 +24,26 @@ try {
   await click("enterGP");
   await phase("grid");
   assert.match(await el("gpStart").innerText(),/qualifying/i);
+  const selected=()=>page.locator('#gpDifficulty [aria-pressed="true"]').getAttribute("data-level");
+  assert.equal(await selected(),"medium");
+  const pole=async()=>{
+    const [min,sec]=(await el("gpPole").innerText()).split(":");
+    return 60*Number(min)+Number(sec);
+  };
+  const medium=await pole();
+  assert.equal(await el("gpAssist").inputValue(),"light");
+  await click("gpHard");
+  assert.equal(await selected(),"hard");
+  assert(await pole()<medium);
+  assert.equal(await el("gpAssist").inputValue(),"off");
+  await el("gpAssist").selectOption("full");
   await click("gpOverhead");
+  assert.equal(await selected(),"hard");
+  assert.equal(await el("gpAssist").inputValue(),"full");
+  await click("gpEasy");
+  assert(await pole()>medium);
+  assert.equal(await el("gpAssist").inputValue(),"full");
+  const easy=await el("gpPole").innerText();
   await click("gpSound");
   assert.equal(await el("gpSound").getAttribute("aria-pressed"),"true");
   await click("gpSound");
@@ -37,6 +56,8 @@ try {
   await phase("drive");
   assert.equal(await el("gpPlace").innerText(),"QUALI");
   assert.match(await el("gpOrder").innerText(),/Pole/);
+  assert((await el("gpOrder").innerText()).includes(easy));
+  assert(await el("gpDeploy").isVisible());
   await page.waitForFunction(()=>parseInt(document.getElementById("gpSpeed").textContent)>45);
   await shot("gp-drive",1440,900);
   assert.match(await el("gpGear").innerText(),/G[1-8]/);
@@ -44,6 +65,7 @@ try {
   await page.keyboard.press("Escape");
   await phase("pause");
   assert.match(await el("gpStatus").innerText(),/Qualifying/);
+  assert.match(await el("gpSummary").innerText(),/Easy/);
   await click("gpResume");
   await shot("gp-drive",390,844);
   await el("gpBrake").tap();
@@ -61,6 +83,7 @@ try {
   await click("enterGP");
   await click("gpOverhead");
   await click("gpMedium");
+  assert.equal(await selected(),"easy");
   await page.evaluate(()=>{
     const raf=window.requestAnimationFrame.bind(window);
     let t=performance.now();
@@ -88,6 +111,7 @@ try {
   await page.locator('#gp[data-phase="qualified"]').waitFor({timeout:90000});
   const grid=await page.locator("#gpSummary li").allInnerTexts();
   assert.equal(grid.length,8);
+  assert.match(await el("gpSummary").innerText(),/Easy/);
   const slot=1+grid.findIndex(t=>t.includes("YOU"));
   assert(slot>0 && slot<6,"clean lap should earn a front grid spot, got "+slot);
   assert.match(await el("gpStatus").innerText(),new RegExp("P"+slot));
@@ -109,6 +133,8 @@ try {
   assert.equal(await page.locator("#gpSummary li").count(),8);
   assert.match(await el("gpSummary").innerText(),/YOU/);
   assert.match(await el("gpSummary").innerText(),/Fastest/);
+  assert.match(await el("gpSummary").innerText(),/Easy/);
+  assert(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.endsWith("harbour.easy.full.auto.medium"))));
   await shot("gp-finish",390,844);
   await click("gpRestart");
   await phase("grid");
