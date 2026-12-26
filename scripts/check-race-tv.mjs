@@ -96,6 +96,20 @@ try{
   assert.equal(await el("gpFlash").getAttribute("data-event"),"pass");
   assert.match(await el("gpFlash").innerText(),/P5.*→.*P4/);
   await shot("pass");
+  await page.evaluate(()=>{
+    const p=testGP.player;
+    p.times=[56,55];p.splits=Array.from({length:6},()=>({ms:18000,delta:null,mark:"base"}));
+    p.lastLine=testGP.elapsed=111;drive(1);
+  });
+  assert.match(await el("gpFlash").innerText(),/final lap/i);
+  assert.match(await el("gpFlash").innerText(),/3 sectors/i);
+  await page.setViewportSize({width:390,height:844});
+  await shot("final");
+  await page.evaluate(()=>{
+    testGP.player.splits.push({ms:18000,delta:0,mark:"equal"});
+    drive(1);
+  });
+  assert.match(await el("gpFlash").innerText(),/2 sectors/i);
   assert.deepEqual(errors,[]);
   console.log("Broadcast checks passed");
 }finally{await browser.close();}

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R48.5 — count down the final lap by sector
+
+`node --test scripts/tests/race-tv.test.mjs` initially missed the final lap after a simultaneous record. The four tests now pass, including a three-sector countdown, hold during the record announcement and cancellation at the flag. Rebuilt the room and verified the mobile final lap banner in `node scripts/check-race-tv.mjs`.
+
 ## R48.4 — show settled overtakes with a green arrow
 
 `node --test scripts/tests/race-tv.test.mjs` returned no event for a P5 to P3 pass. The three tests passed after adding a 0.45-second confirmation and cancelling outdated notices on repasses. `node scripts/check-race-tv.mjs` verified the green P5 to P4 graphic after a staged overtake.

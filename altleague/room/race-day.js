@@ -370,7 +370,10 @@
     if(!event)return;
     bar.dataset.event=event.type;
     const title=document.createElement("strong"),detail=document.createElement("span");
-    if(event.type==="pass"){
+    if(event.type==="final"){
+      title.textContent="Final lap";
+      detail.textContent=event.left===1?"Last sector":event.left+" sectors left";
+    }else if(event.type==="pass"){
       title.textContent="Overtake";
       detail.innerHTML=`P${event.from} <i>→</i> P${event.to}`;
     }else{
@@ -384,7 +387,7 @@
     showEvent(broadcast.update(field));
     if(phase==="drive" && !s.finished)syncRadio(position+1);
     $("gpPlace").textContent="P"+(position+1)+" / 8";
-    $("gpLap").textContent="LAP "+Math.min(p.times.length+1,gp.laps)+" / "+gp.laps;
+    $("gpLap").textContent=p.times.length===gp.laps-1?"FINAL LAP":"LAP "+Math.min(p.times.length+1,gp.laps)+" / "+gp.laps;
     const tower=$("gpOrder"),gaps=broadcast.gaps(field);
     if(tower.dataset.list!=="tower"){
       tower.dataset.list="tower";

@@ -63,6 +63,9 @@ body:has(#gp[open]) {overflow:hidden}
   clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 #gpFlash span {padding:5px 12px 5px 8px;white-space:pre}
 #gpFlash[data-event=pass] {--accent:#45f4a4}
+#gpFlash[data-event=final] {--accent:#fff;color:#fff}
+#gpFlash[data-event=final] span:after {content:"";display:inline-block;width:20px;height:12px;
+  margin-left:7px;transform:skew(-10deg);background:repeating-conic-gradient(white 0 25%,#101829 0 50%) 0 0/8px 8px}
 #gpFlash i {display:inline-block;color:var(--accent);font:900 20px/12px Arial}
 .tvRecord {font:700 13px var(--mono);color:#dfacff;border-left:3px solid #c675ff;
   background:#251c39;padding:8px;margin-top:10px}

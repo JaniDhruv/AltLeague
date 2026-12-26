@@ -3,6 +3,22 @@ import assert from "node:assert/strict";
 import gp from "../../altleague/room/grand-prix.js";
 import tv from "../../altleague/room/race-tv.js";
 
+test("final lap follows a simultaneous record and counts down actual sectors once",()=>{
+  const s=gp.grid(),p=s.player,live=tv.create(s);
+  const time=t=>{s.elapsed=t;return live.update(gp.order(s));};
+  p.times.push(56);time(56);
+  p.times.push(54);p.splits.length=6;
+  assert.equal(time(110).type,"fastest");
+  assert.deepEqual(time(113),{type:"final",left:3});
+  assert.equal(time(117),null);
+  p.splits.length++;
+  assert.deepEqual(time(127),{type:"final",left:2});
+  p.splits.length++;
+  assert.deepEqual(time(144),{type:"final",left:1});
+  s.finished=true;
+  assert.equal(time(145),null);
+});
+
 test("a settled gain displays net positions and disappears after a repass",()=>{
   const s=gp.grid("soft","driver",null,{drawnSlot:5}),live=tv.create(s);
   const move=(t,slot)=>{

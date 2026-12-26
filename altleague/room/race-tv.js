@@ -26,6 +26,7 @@ const raceTV=(()=>{
     }
     const seen=new Map();
     let fastest=null,active=null,until=0;
+    let lastCountdown=4;
     let settled=s.cars.indexOf(s.player)+1,candidate=settled,since=0,pendingPass=null;
     function passing(position){
       if(candidate!==position){
@@ -63,6 +64,14 @@ const raceTV=(()=>{
         if(fastest && ms>=fastest.ms)continue;
         active=fastest={type:"fastest",name,ms,lap};
         until=s.elapsed+2.6;
+      }
+      if(!s.finished && s.player.times.length===s.laps-1){
+        const left=Math.min(3,s.laps*3-s.player.splits.length);
+        if(left>0 && left<lastCountdown && active?.type!=="fastest"){
+          lastCountdown=left;
+          active={type:"final",left};
+          until=s.elapsed+(left===3?2.6:1.6);
+        }
       }
       passing(field.indexOf(s.player)+1);
       return s.finished?null:active;
