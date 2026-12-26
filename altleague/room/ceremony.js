@@ -80,7 +80,7 @@ const ceremony=(()=>{
       [.05,.022],[.104,.058],[.147,.128],[.163,.218],[.175,.232],[.171,.25],
       [.15,.25],[.13,.139],[.098,.076],[0,.032]]);
     const plinth=lathe([[.13,0],[.13,.044],[.115,.048],[0,.048]]);
-    const jacket=lathe([[.16,.84],[.204,.94],[.176,1.065],[.236,1.345],[.227,1.42],[.112,1.495],[.108,1.54]]);
+    const suit=Object.fromEntries(Object.entries(raceSuit.patterns()).map(([part,mesh])=>[part,upload(mesh)]));
     const limb=lathe([[.78,0],[1,.16],[.94,.48],[.73,.95],[.68,1]]);
     function link(m,c,a,b,width,kind=0){
       limb(compose(m,bone(a,b),scale(width,1,width)),c,kind);
@@ -99,59 +99,57 @@ const ceremony=(()=>{
       }
     }
     function helmet(m,color,crew){
-      egg(m,night,0,0,0,.164,.179,.175);
-      egg(m,color,0,.043,0,.17,.157,.18);
-      egg(m,white,0,.087,0,.165,.118,.096);
-      egg(m,night,0,.012,.034,.174,.095,.173);
-      egg(m,"#32819e",0,.016,.048,.166,.073,.166,4);
-      egg(m,blue,0,.043,.069,.145,.007,.142,3);
-      egg(m,color,0,-.083,.067,.156,.069,.153);
-      cuboid(m,night,0,-.081,.219,.09,.021,.008);
+      suit.helmet(m,color,5);
+      suit.visor(m,color,7);
       for(const side of [-1,1]){
-        egg(m,slate,side*.163,.004,0,.02,.044,.04);
+        egg(m,night,side*.146,.002,0,.009,.03,.03);
+        egg(m,steel,side*.151,.002,0,.006,.016,.016);
         if(crew){
-          egg(m,night,side*.172,.009,0,.046,.09,.081);
-          egg(m,lime,side*.201,.009,0,.019,.065,.06);
+          egg(m,night,side*.155,.006,0,.036,.077,.064);
+          egg(m,lime,side*.179,.006,0,.018,.056,.046);
         }
       }
-      if(crew)link(m,night,[-.19,-.04,.01],[-.089,-.089,.222],.011);
+      if(crew){
+        link(m,night,[-.175,-.03,.014],[-.074,-.09,.203],.008);
+        egg(m,night,-.069,-.09,.204,.026,.014,.015);
+      }
     }
-    function glove(m,tip,color){
-      egg(m,night,0,1,0,.07,.18,.064);
-      egg(m,color,0,.98,.037,.072,.112,.037);
-      for(let j=0;j<4;j++)egg(m,tip,(j-1.5)*.031,1.115,0,.019,.088,.051);
-      egg(m,night,-.056,1.025,.027,.033,.104,.04);
+    function glove(m,color){
+      egg(m,night,0,-.061,0,.054,.054,.052);
+      egg(m,slate,0,-.015,0,.059,.076,.05);
+      for(let j=0;j<4;j++){
+        const x=(j-1.5)*.026;
+        egg(m,night,x,.032-.19*Math.abs(x),0,.017,.038,.048);
+        egg(m,color,x,.038-.19*Math.abs(x),.03,.014,.021,.015);
+      }
+      egg(compose(m,rz(-.48)),night,-.041,.004,-.026,.024,.053,.026);
     }
     function person(root,color,{yaw=0,pitch=0,lean=0,crew=false,hands,trophy}){
       // Feet stay planted as the driver bows from the hips or turns to the stand.
       const torso=compose(root,at(0,.94),rx(lean),at(0,-.94));
-      jacket(compose(torso,scale(1,1,.65)),crew?night:color);
-      egg(torso,crew?lime:night,0,1.396,0,.268,.087,.158);
-      egg(torso,slate,0,1.511,0,.122,.062,.113);
-      egg(torso,night,0,1.02,0,.19,.048,.128);
-      cuboid(torso,steel,0,1.019,.129,.085,.045,.019);
-      cuboid(torso,night,0,1.218,.148,.013,.29,.012);
+      suit.body(torso,crew?slate:color,5);
+      cuboid(torso,slate,0,1.043,.132,.102,.041,.01);
+      cuboid(torso,color,0,1.043,.138,.064,.012,.004);
+      cuboid(torso,night,0,1.353,.145,.009,.108,.007);
+      cuboid(torso,slate,0,1.182,.136,.008,.219,.007);
       for(let i=0;i<3;i++){
-        cuboid(compose(torso,at(-.112+i*.031,1.388,.153),rz(-.39)),white,0,0,0,.018,.064,.009);
+        const logo=compose(torso,at(-.112+i*.025,1.357,.128+i*.007),ry(-.29),rz(-.39));
+        cuboid(logo,crew?lime:night,0,0,0,.014,.057,.008);
       }
-      cuboid(torso,white,.104,1.38,.15,.098,.028,.008);
-      helmet(compose(torso,at(0,1.677,0),ry(yaw),rx(pitch)),color,crew);
+      const badge=compose(torso,at(.095,1.357,.132),ry(.31));
+      cuboid(badge,night,0,0,0,.086,.043,.008);
+      cuboid(badge,white,0,.006,.005,.065,.009,.002);
+      cuboid(badge,color,-.013,-.008,.005,.039,.006,.002);
+      helmet(compose(torso,at(0,1.651,0),ry(yaw),rx(pitch)),color,crew);
       for(const side of [-1,1]){
-        const hip=[side*.101,.91,0],knee=[side*.149,.522,.04],ankle=[side*.165,.101,side*.055];
-        link(root,crew?slate:color,hip,knee,.119);
-        egg(root,night,...knee,.094,.093,.103);
-        link(root,crew?night:color,knee,ankle,.094);
-        egg(root,night,ankle[0],.078,ankle[2]+.055,.094,.08,.159);
-        egg(root,color,ankle[0],.092,ankle[2]+.129,.09,.04,.093);
-        egg(root,night,ankle[0],.009,ankle[2],.14,.01,.205);
-        const {shoulder,elbow,hand}=arm(side,trophy??hands(side));
-        egg(torso,color,...shoulder,.101,.1,.102);
-        link(torso,crew?slate:color,shoulder,elbow,.096);
-        egg(torso,night,...elbow,.078,.077,.079);
-        link(torso,crew?night:color,elbow,hand,.083);
-        const forearm=compose(torso,bone(elbow,hand));
-        egg(forearm,white,0,.70,0,.071,.056,.07);
-        glove(compose(forearm,scale(side,1,1)),crew?night:white,color);
+        suit.leg(compose(root,at(0,0,side*.027),scale(side,1,1)),crew?slate:color,5);
+        const foot=compose(root,at(side*.156,0,side*.027),ry(side*.14));
+        suit.boot(foot,color,5);
+        egg(foot,night,0,.004,.051,.104,.006,.183);
+        const [upper,lower]=raceSuit.frames(arm(side,trophy??hands(side)));
+        const forearm=compose(torso,lower);
+        suit.sleeve(compose(torso,upper),crew?slate:color,6,forearm);
+        glove(compose(forearm,at(0,.69),scale(side,1,1)),color);
       }
       if(trophy)cup(torso,trophy);
     }

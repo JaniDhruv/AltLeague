@@ -91,18 +91,26 @@ const arrival=(()=>{
       layout(location=0) in vec3 position;
       layout(location=1) in vec3 normal;
       layout(location=2) in vec3 colour;
-      uniform mat4 model,view;
+      uniform mat4 model,lower,view;
       uniform int kind;
       uniform float aspect;
       uniform vec3 paint,compound;
       out vec3 n,c,world;
       void main(){
-        world=(model*vec4(position,1.)).xyz;
+        mat4 skin=model;
+        // Blend the upper arm and forearm across the fabric at the elbow.
+        if(kind==6){
+          float w=smoothstep(.25,.45,position.y);
+          skin=model*(1.-w)+lower*w;
+        }
+        world=(skin*vec4(position,1.)).xyz;
         vec3 p=(view*vec4(world,1.)).xyz;
         gl_Position=vec4(2.55*p.x/aspect,2.55*p.y,-1.002*p.z-.105,-p.z);
         if(kind==1)gl_Position.z=.99999*gl_Position.w;
-        n=transpose(inverse(mat3(model)))*normal;
-        c=colour.r<0.?compound:colour*paint;
+        n=transpose(inverse(mat3(skin)))*normal;
+        // Racewear encodes team panels with a negative red and a tint in green.
+        if(kind>=5)c=colour.r<0.?paint*colour.g:colour;
+        else c=colour.r<0.?compound:colour*paint;
       }`,`#version 300 es
       precision highp float;
       precision highp int;
@@ -148,11 +156,23 @@ const arrival=(()=>{
           col=c*(.43+.65*key+.39*edge+band)+vec3(.92,.97,1.)*
             (.41*edge+.63*strip+.31*band+pow(abs(r.x),32.));
         }
+        if(kind==5 || kind==6){
+          float rim=max(0.,dot(N,normalize(vec3(.8,.4,-.5))));
+          col=c*(vec3(.48,.49,.59)+.76*key)+vec3(.48,.62,.84)*(.21*edge+.27*rim*rim);
+        }
+        if(kind==7){
+          // Reflect the harbour lights in the curved glass, keeping the seals matte.
+          float band=smoothstep(.03,.09,r.y)-smoothstep(.24,.28,r.y);
+          float glass=step(.15,c.g);
+          vec2 uv=vec2(.44+atan(r.x,-r.z)*.28,.68+asin(clamp(r.y,-1.,1.))*.84);
+          col=c*(.46+.63*key)+glass*(.62*texture(sky,uv).rgb+
+            vec3(.51,.87,1.)*(.24*edge+.68*strip+.32*band));
+        }
         if(kind!=1)col*=.67+.33*power;
         pixel=vec4(col,1.);
       }`);
     const loc=name=>gl.getUniformLocation(shader,name);
-    const uniforms=Object.fromEntries(["model","view","aspect","paint","compound","eye","power","cars","kind"]
+    const uniforms=Object.fromEntries(["model","lower","view","aspect","paint","compound","eye","power","cars","kind"]
       .map(name=>[name,loc(name)]));
     const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
     const sky=gl.createTexture();
@@ -171,8 +191,9 @@ const arrival=(()=>{
         gl.enableVertexAttribArray(i);
         gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12);
       }
-      return (m,color="#ffffff",kind=0)=>{
+      return (m,color="#ffffff",kind=0,lower)=>{
         gl.uniformMatrix4fv(uniforms.model,false,m);
+        if(kind===6)gl.uniformMatrix4fv(uniforms.lower,false,lower);
         gl.uniform3fv(uniforms.paint,rgb(color));
         gl.uniform1i(uniforms.kind,kind);
         gl.bindVertexArray(vao);

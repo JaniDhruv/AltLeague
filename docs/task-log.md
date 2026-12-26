@@ -1,5 +1,11 @@
 # Task completion log
 
+## R41.1 — Race suit fit on the podium and in the debrief
+
+`node --test scripts/tests/race-suit.test.mjs` failed because the new racewear module was missing. Implemented shaped fabric panels, fitted boots, collars and wraparound visors. Both sleeve transforms meet at the elbow and the renderer blends between them as the hands move. All three geometry checks passed. Reviewed the first renders and refined the hip fit, cuffs, cloth lighting and visor reflections.
+
+Rebuilt with `python -m altleague.race_room`. Passed 60 tests with `python -m unittest` and 84 with `node --test scripts/tests/*.test.mjs`. Ran `node scripts/check-finish.mjs` for P1–P4 and P8 and the same check with `--export` for P1 and P4. Checked the desktop, portrait and landscape renders, decoded 348 frames and inspected eight stages of the trophy lift. The silent MP4 stays local. `node scripts/check-arrival.mjs` also passed with the shared shader. The models use procedural geometry and joint animation. The separate pre-race pit crew is unchanged. Physical phones remain untested.
+
 ## R39.1 — Correct the cockpit grip
 
 After correcting a test syntax error, `node --test scripts/tests/preparation.test.mjs` failed on the outboard knuckle placement. Reoriented each finger to bend away from the driver first and then inward behind the handle. Reworked the dorsal padding and joined the thumb silhouette. The five preparation tests passed. Rebuilt Race Room and ran `node scripts/check-cockpit.mjs` and `node scripts/check-preparation.mjs` successfully. Reviewed the strap pull, straight, corner and manual driving shots and refreshed the guide image. Hardware testing remains outstanding.
