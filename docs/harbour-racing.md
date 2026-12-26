@@ -9,7 +9,7 @@ Harbour is an original eight-car night race. The driving game runs offline, sepa
 | Race weekend | Garage and setup → optional practice → preparation and one qualifying lap → earned starting grid | Three laps → podium for P1–P3 or garage → timing sheet and optional interview |
 | Direct GP | Setup → **Skip qualifying** for a random P1–P8 or **Start qualifying** to earn the slot → confirmed grid | Same race, scoring, presentation and interview |
 
-Practice arrives in R46. Preparation should play only once, before the first drive. Keep the existing skip controls and reduced-motion path. The separate arcade sprint stays under Take the wheel.
+Preparation plays once before the first drive, including practice when selected. Keep the existing skip controls and reduced-motion path. The separate arcade sprint stays under Take the wheel.
 
 Both routes feed the same physics, pace, points, assists and results. Make the game feel like a live broadcast through what it shows the player. Use a dark timing tower, bold condensed headings, tabular times, driver colour strips and a clearly outlined player row. Keep the road, hands and touch controls clear. Reserve bright timing colours for meaningful changes. Pair every colour with a label, symbol or pattern.
 
@@ -39,7 +39,7 @@ Both routes feed the same physics, pace, points, assists and results. Make the g
 - Stage red start lights, green at release, a yellow caution with a sector number for an active incident and a chequered finish. Give flags their own icon and text, away from the sector strip. Clear cautions on recovery with a short hold to avoid flicker. Give the finish priority.
 - Use the game's incident state. Keep pause distinct from a stopped race. No random race stoppages, sanctions or changes to lap validity. Verify simultaneous hazards, restart, quiet audio, reduced motion and both cameras.
 
-## Simulation extensions
+## Simulation extensions (deferred during modelling)
 
 ### R49 — Pit wall
 
@@ -63,4 +63,4 @@ Run every path to the classification and interview, including a random start, ea
 
 ## Delivery
 
-Follow the [2025 roadmap](2025-roadmap.md#harbour-driving-upgrade) in order. Write failing examples before production changes, run focused checks, review the offline build and log results. Tick only the completed task in its own local commit. Keep generated HTML and browser captures local.
+Use the [2025 roadmap](2025-roadmap.md#harbour-driving-upgrade) for the active task. The first checkpoint ends at R48. Resume with G1 before revisiting the simulation extensions. Write failing examples before production changes, run focused checks, review the offline build and log results. Tick only the completed task in its own local commit. Keep generated HTML and browser captures local.

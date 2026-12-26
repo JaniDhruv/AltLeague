@@ -26,7 +26,10 @@ try{
   await click("gpStart");
   await phase("lights");
   assert(await el("gpSectors").isVisible(),"timing strip missing");
+  const signal=async word=>assert.match(await el("gpFlag").innerText(),new RegExp(word,"i"));
+  await signal("start");
   await frames(34);
+  await signal("green");
   await page.evaluate(()=>{
     const p=session.player;
     p.distance=grandPrix.length/3-.1;p.speed=30;session.elapsed=5;
@@ -39,6 +42,7 @@ try{
     frames(1);
   });
   await phase("qualified");
+  assert(await el("gpChequered").isVisible());
   assert.equal(await page.locator("#gpSummary .sectorCell").count(),3);
   await click("gpRace");
   await phase("lights");
@@ -52,10 +56,16 @@ try{
   });
   assert.match(await el("gpSectors").innerText(),/PB/);
   assert.match(await el("gpSectors").innerText(),/-0\.99/);
+  await page.evaluate(()=>{
+    session.player.impact=.2;
+    frames(1);
+  });
+  await signal("yellow.*2");
   for(const [width,height] of [[1440,900],[390,844],[320,700],[844,390]]){
     await page.setViewportSize({width,height});
     await page.evaluate(()=>frames(1));
     await page.screenshot({path:"data/normalized/signals-"+width+".png"});
+    assert(await el("gpFlag").evaluate(flag=>flag.scrollWidth<=flag.clientWidth),"flag clipped "+width);
     assert(await el("gpSectors").evaluate(strip=>{
       const a=strip.getBoundingClientRect();
       return a.left>=0 && a.right<=innerWidth && strip.scrollWidth<=strip.clientWidth &&
@@ -65,6 +75,22 @@ try{
         });
     }),"sector strip collision "+width);
   }
+  await frames(25);
+  await signal("green");
+  await click("gpRadio");
+  await page.evaluate(()=>{
+    session.player.contact=.3;
+    frames(1);
+  });
+  await signal("yellow");
+  await click("gpPause");
+  assert(await el("gpFlag").isHidden());
+  assert(await el("gpChequered").isHidden());
+  await click("gpRestart");
+  await click("gpRace");
+  await signal("start");
+  await frames(34);
+  await signal("green");
   assert.deepEqual(errors,[]);
-  console.log("Live sector colours, gaps, qualifying, session reset and four HUD sizes passed");
+  console.log("Sectors, flags, radio independence, restart, qualifying and four HUD sizes passed");
 }finally{await browser.close();}

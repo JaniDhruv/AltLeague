@@ -181,13 +181,16 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 
 ### Harbour driving upgrade
 
-Follow the [driving plan and acceptance checks](harbour-racing.md) one task at a time. R45–R48 form the first playable checkpoint. Keep penalties and official sporting rules deferred.
+The first playable [driving checkpoint](harbour-racing.md) is complete through R48. Keep penalties and official sporting rules deferred.
 
 - [x] **R44 — Plan.** Define the two routes, visual language and simulation stages.
 - [x] **R45 — Race weekend and Direct GP.** Offer qualifying or a random starting slot in Direct GP. Confirm the grid before launch.
 - [x] **R46 — Free practice.** Add an optional repeatable session before weekend qualifying.
 - [x] **R47 — Live sector timing.** Track splits, field and personal bests, colour cues and lap summaries.
-- [ ] **R48 — Signals and track status.** Show start lights, incident cautions, green and chequered flags.
+- [x] **R48 — Signals and track status.** Show start lights, incident cautions, green and chequered flags.
+
+### Driving extensions (deferred during modelling)
+
 - [ ] **R49 — Pit wall.** Add strategy calls, pit entry, tyre changes and safe rejoining.
 - [ ] **R50 — Dynamic conditions.** Simulate rain, track temperature and evolving grip.
 - [ ] **R51 — Race control.** Add safety car, suspension and restart states.
@@ -246,4 +249,4 @@ Accounts, payments, 3D race reconstruction and other sports remain outside this 
 
 ## Next work queue
 
-Start with the first unchecked task in [Harbour driving upgrade](#harbour-driving-upgrade). Review the first playable checkpoint after R48. Resume Stage G after the fan experience. Report completed task IDs, evidence paths, checks run and remaining blockers.
+Monday, December 28, 2026 starts [Stage G](#g-acquire-modelling-evidence) with **G1**. Define the retirement intervention, prediction target and information cutoff before choosing training inputs. Complete G2–G5 before fitting baselines. Keep the fictional Harbour simulation separate from historical training evidence. R49–R53 remain parked for a later driving update.

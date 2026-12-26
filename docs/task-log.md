@@ -1,5 +1,13 @@
 # Task completion log
 
+## R48 — Track status and first driving checkpoint
+
+`node --test scripts/tests/flags.test.mjs` failed on the missing caution API and `node scripts/check-signals.mjs` timed out waiting for the flag. Implemented sector warnings from real simulation incidents and a 1.5-second recovery hold on the driving clock. Red lights, green running, yellow cautions and the chequered finish have distinct visual cues. There are no new penalties, race rules or difficulty changes.
+
+Rebuilt with `python -m altleague.race_room`. All three flag tests passed, including simultaneous sectors, recovery, reset and finish priority. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 101. Chrome passed `node scripts/check-signals.mjs`, `node scripts/check-practice.mjs`, `node scripts/check-direct.mjs` and `node scripts/check-radio.mjs`. Reviewed local HUD captures, including the S2 caution and radio caption at 320 × 700 and 844 × 390. These use emulated viewports, staged incidents and accelerated race inputs. Physical devices and gamepads remain untested.
+
+R48 closes the playable checkpoint. G1 is next on December 28. No historical data changes or training runs were part of this update.
+
 ## R47 — Live sector timing
 
 `node --test scripts/tests/sectors.test.mjs` failed on missing sector state and comparisons. `node scripts/check-signals.mjs` failed on the missing strip and later caught a 390 px clock collision. Fixed the mobile offsets. `node scripts/check-practice.mjs` reproduced a repeated plus sign and passed after the formatting fix. Rebuilt via `python -m altleague.race_room`. Reran `node scripts/check-direct.mjs` against the completed build for three laps and all nine splits. Reviewed the four HUD sizes, practice return and race timing captures. All three Chrome checks passed. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 98.

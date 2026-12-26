@@ -104,6 +104,7 @@
     $("gpResult").hidden=!["pause","flag","qualified"].includes(phase);
     $("gpResume").hidden=phase!=="pause";
     $("gpRace").hidden=phase!=="qualified";
+    $("gpChequered").hidden=phase!=="flag" && !(phase==="qualified" && !s.drawnSlot);
     $("gpRestart").textContent=phase==="pause" && !s.targets?"Restart race":
       s.practice || s.drawnSlot?"Back to setup":phase==="flag"?"New qualifying":"Retry qualifying";
     sound.update(phase,audio());
@@ -139,7 +140,7 @@
       lastPractice?"Practice "+duration(lastPractice)+" · Best "+duration(bestPractice):
       "Practise as often as you like. One qualifying lap sets the grid for three race laps.";
     $("gpStage").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+"  /  "+levelName().toUpperCase();
-    $("gpSession").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+" / "+levelName();
+    $("gpSessionLabel").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+" / "+levelName();
     $("meetEngineer").textContent=weekend?"Replay briefing ↻":"Meet engineer ↗";
     $("gpDriver").setAttribute("aria-pressed",driver);
     $("gpOverhead").setAttribute("aria-pressed",!driver);
@@ -365,8 +366,18 @@
       $("gpOrder").dataset.list=order;
     }
   }
+  function trackStatus(){
+    const flag=$("gpFlag"),sectors=gp.cautions(s);
+    const signal=phase==="lights"?"start":s.finished?"finish":sectors.length?"yellow":"green";
+    const label=signal==="yellow"?"YELLOW  S"+sectors.join("/") :
+      signal==="start"?"START LIGHTS":signal==="finish"?"CHEQUERED":"GREEN FLAG";
+    if(flag.textContent===label)return;
+    flag.dataset.signal=signal;
+    flag.textContent=label;
+  }
   function display(){
     const p=s.player;
+    trackStatus();
     liveSectors(p);
     if(s.targets){
       if(phase==="drive" && !s.finished)syncRadio(1);

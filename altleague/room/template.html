@@ -462,6 +462,7 @@
       </div>
     <div id="gpBoard">
       <div id="gpPlace"></div><span id="gpLap"></span>
+      <output id="gpFlag" aria-live="polite" aria-label="Track status"></output>
       <div id="gpOrder"></div>
       <section id="gpSectors" aria-label="Sector timing" aria-live="polite"></section>
     </div>
@@ -483,7 +484,10 @@
     <div id="gpLights" aria-label="Start lights"><i></i><i></i><i></i><i></i><i></i></div>
   </section>
   <section id="gpResult" class="gpPanel" hidden>
-    <div class="kicker" id="gpSession"></div>
+    <div class="kicker" id="gpSession">
+      <i id="gpChequered" class="chequered" role="img" aria-label="Chequered flag" hidden></i>
+      <span id="gpSessionLabel"></span>
+    </div>
     <h2 id="gpStatus"></h2>
     <div id="gpResultCall" class="gpCall" role="status" aria-atomic="true" hidden></div>
     <div id="gpFinishDetail" hidden></div>

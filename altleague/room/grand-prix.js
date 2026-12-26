@@ -219,6 +219,18 @@ const grandPrix=(()=>{
     if(s.finished || dt<=0) return;
     advanceField(s,input,dt);
     s.finished=s.player.finish!==null;
+    // Local cautions are informational. Only live simulation ticks can
+    // extend them, so pausing and projecting the finish cannot age a flag.
+    for(const c of s.cars){
+      if(c.finish!==null || !(c.off || c.impact || c.contact || c.rearContact))continue;
+      const sector=Math.floor(Math.max(0,c.distance)%length*3/length);
+      s.yellowUntil??=[0,0,0];
+      s.yellowUntil[sector]=s.elapsed+1.5;
+    }
+  }
+  function cautions(s){
+    if(s.finished || !s.yellowUntil)return [];
+    return [1,2,3].filter(n=>s.yellowUntil[n-1]>s.elapsed);
   }
   function sectorMark(ms,personal,field){
     if(ms===personal || ms===field)return "equal";
@@ -294,6 +306,6 @@ const grandPrix=(()=>{
       estimated:projected.includes(c),points:points[i]
     }));
   }
-  return {grid,qualifying,practice,sectorMark,step,shift,sample,pose,gap,grip,order,classify,track,corners,length,laps,spacing};
+  return {grid,qualifying,practice,sectorMark,cautions,step,shift,sample,pose,gap,grip,order,classify,track,corners,length,laps,spacing};
 })();
 if(typeof module!=="undefined") module.exports=grandPrix;

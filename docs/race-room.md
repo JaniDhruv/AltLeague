@@ -137,6 +137,14 @@ The three gates on the mini-map divide Harbour into equal distances. Each split 
 
 Practice compares only completed practice laps from this visit. Qualifying uses the seven simulated rival runs. Race comparisons start fresh and use only actual crossings, even when the timing sheet estimates a rival's finish. Split comparisons use milliseconds and retain the colour earned at the time. Run `node scripts/check-signals.mjs` for the live HUD and `node --test scripts/tests/sectors.test.mjs` for timing checks.
 
+### Track signals
+
+Watch the status strip under the lap counter. Red start lights give way to green at launch. A yellow flag names the affected sector after contact, a wall strike or a trip off track by any active car. Multiple sectors can be yellow together. Each clears 1.5 seconds after the incident ends, measured in driving time. A yellow split still means a slower sector, independently of the flag.
+
+Look for the chequered pattern after a completed lap in practice or qualifying and on the race results. Pausing freezes track status. Starting a new session resets it. Flags work with radio off and carry no penalties or lap deletions.
+
+### Driving controls
+
 | Control | Keyboard | Touch |
 | --- | --- | --- |
 | Accelerate | W or ↑ | Gas |

@@ -100,6 +100,24 @@ body:has(#gp[open]) {overflow:hidden}
 #gpBoard {left:3%;top:3%;min-width:178px}
 #gpPlace,#gpSpeed,#gpStatus {font:italic 1000 34px/1 Arial;letter-spacing:-.06em}
 #gpLap {color:var(--lime);display:block;margin:7px 0 14px}
+#gpSessionLabel {color:inherit}
+#gpSession .chequered,#gpFormat:has(+ #gpPracticeSplits:not([hidden]))::before {
+  display:inline-block;content:"";width:25px;height:14px;transform:skew(-12deg);
+  background:repeating-conic-gradient(#fff 0 25%,#090e18 0 50%) 0 0/9px 9px}
+#gpFormat:has(+ #gpPracticeSplits:not([hidden]))::before {margin-right:8px;vertical-align:middle}
+#gpFlag {display:flex;align-items:center;gap:8px;border-radius:3px;
+  padding:5px 8px;font:900 12px/1.1 var(--mono);letter-spacing:.05em;
+  background:#43f9a2;color:#051510;white-space:nowrap}
+#gpFlag::before {content:"";width:17px;height:13px;background:currentColor;
+  clip-path:polygon(0 0,25% 9%,65% 0,100% 12%,100% 73%,65% 61%,25% 70%,10% 66%,10% 100%,0 100%)}
+#gpFlag[data-signal=yellow] {background:#ffda34;color:#181500}
+#gpFlag[data-signal=start] {background:#541827;color:#ffeded}
+#gpFlag[data-signal=start]::before {clip-path:none;width:30px;height:7px;
+  background:radial-gradient(circle,#ff5964 0 2px,transparent 2.5px) 0 0/6px 7px}
+@media(max-width:810px),(max-height:570px){
+  #gpFlag {padding:3px 4px;gap:4px;font-size:10px;letter-spacing:0}
+  #gpFlag::before {width:14px;height:10px}
+}
 #gpOrder div {border-left:3px solid var(--paint);margin:6px 0;padding-left:8px}
 #gpOrder span {float:right;color:#b8c5dd}
 .sectorRow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:7px 0}
@@ -123,8 +141,8 @@ body:has(#gp[open]) {overflow:hidden}
   #gp .sectorCell {font-size:11px}
 }
 @media(max-width:810px) and (min-height:571px){
-  #gp #gpHud #gpClock {top:calc(3% + 178px)}
-  #gp #gpHud #gpCoach {top:calc(3% + 214px)}
+  #gp #gpHud #gpClock {top:calc(3% + 198px)}
+  #gp #gpHud #gpCoach {top:calc(3% + 234px)}
   #gp #gpHud #gpLights {top:42%}
 }
 @media(max-width:365px){

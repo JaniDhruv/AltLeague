@@ -78,6 +78,7 @@ try{
   await page.keyboard.up("KeyW");
   assert.deepEqual(await page.evaluate(()=>starts),Array(2).fill({solo:false,slot:1,tyre:"soft",gas:false}));
   await el("gpTiming").click();
+  assert(await el("gpChequered").isVisible());
   assert.match(await el("gpPersonal").innerText(),/Started P1/);
   assert.equal(await page.locator(".lapRow").count(),3);
   assert.equal(await page.locator("#gpPersonal .sectorCell").count(),9);
