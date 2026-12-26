@@ -1,5 +1,9 @@
 # Task completion log
 
+## R48.6 — award Driver of the Day on the timing sheet
+
+The two award cases in `node --test scripts/tests/race-tv.test.mjs` failed before the award function existed. The six broadcast tests now pass. The award compares eligible finishers on places gained, fastest recorded lap and spread. Finishing order breaks ties. Estimated finishes are labelled. Reviewed the staged award, the accelerated three-lap race and the narrow layout. `python -m altleague.race_room`, `python -m unittest` (60 passed), `node --test scripts/tests/*.test.mjs` (107 passed), `node scripts/check-race-tv.mjs`, `node scripts/check-direct.mjs` and `node scripts/check-signals.mjs` passed. Chrome checks used emulated screen sizes and controlled inputs. No physical device run.
+
 ## R48.5 — count down the final lap by sector
 
 `node --test scripts/tests/race-tv.test.mjs` initially missed the final lap after a simultaneous record. The four tests now pass, including a three-sector countdown, hold during the record announcement and cancellation at the flag. Rebuilt the room and verified the mobile final lap banner in `node scripts/check-race-tv.mjs`.

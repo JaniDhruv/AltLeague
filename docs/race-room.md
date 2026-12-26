@@ -124,6 +124,20 @@ Pick soft tyres for extra grip early or mediums for a steadier three laps. Hold 
 
 Seven simulated rivals each set a solo time under the same start procedure. Times are ranked to the displayed hundredth of a second. An existing time wins a tie. Check your highlighted grid slot from P1 to P8, then choose **Start race** or **Retry qualifying**. The three-lap race starts on fresh tyres of your selected compound with the same controls and a reset clock. Restarting a paused race keeps the grid. After the finish, **New qualifying** begins a fresh attempt.
 
+### Harbour broadcast
+
+Watch the four rows roll onto the grid after qualifying or a random draw. The cards show driver colours, tyre compounds and any earned lap times. **Start race** works throughout the reveal. Reduced motion shows the entire field immediately.
+
+The tower tracks all eight cars. Estimated gaps show how long ago the front of the race passed each car's current location, using samples along the circuit. The dash clears once the car reaches the start line. Finished cars use their recorded time relative to the winner.
+
+- **Purple** announces a new fastest race lap, timed to the millisecond. The timing sheet retains the record as of your finish.
+- **Green** confirms an overtake when the position holds for 0.45 seconds. A quick repass clears the banner.
+- **Chequered** counts down the remaining sectors on your final lap.
+
+**Driver of the Day** appears on the timing sheet. Drivers with at least two completed laps earn one credit for each competitor they beat in each of three categories. The categories are net places gained, quickest lap and smallest spread between quickest and slowest laps. Finishing order breaks ties. Places use the classification including any estimated finishes. Lap comparisons use recorded times only. The award and lap record have no effect on points.
+
+Run `node --test scripts/tests/race-tv.test.mjs` and `node scripts/check-race-tv.mjs` to check the broadcast.
+
 ### Reading the sectors
 
 The three gates on the mini-map divide Harbour into equal distances. Each split lights up the corresponding section and shows seconds and the gap to your previous best for that sector. Negative means faster. The completed lap stays on the strip until the next S1. The results show all three splits for each lap.
@@ -162,7 +176,7 @@ Choose a lane to draft or pass. Green means accelerate, amber means ease off and
 
 Overhead looks into bends and pulls back at speed. Follow the coloured chevrons and check the next turn below the map. Trackside boards mark 150, 100 and 50 metres before turn entry. The marker behind your car turns blue when ERS is active. Rival labels show their race positions.
 
-The display shows nearby cars’ distance in metres, lap time, gear and grip. At the flag, the winner gets a total time and the rest get gaps in seconds. Rows marked **Est.** are projected by simulating the remaining cars to the line in a copy of the race. If a rival is still running after four extra simulated minutes, the game uses its qualifying pace for the remaining distance. Finishes already recorded stay fixed.
+The display shows time gaps, lap time, gear and grip. At the flag, the winner gets a total time and the rest get gaps in seconds. Rows marked **Est.** are projected by simulating the remaining cars to the line in a copy of the race. If a rival is still running after four extra simulated minutes, the game uses its qualifying pace for the remaining distance. Finishes already recorded stay fixed.
 
 P1 through P8 earn 25, 18, 15, 12, 10, 8, 6 and 4 points respectively for this fictional race. Personal bests are shared across cameras and grouped by difficulty, steering assist, gearbox and tyre. Previous camera-specific records remain in local storage and are excluded from these comparisons. Handling, tyre wear, mirrors and the racing line are simplified game mechanics.
 

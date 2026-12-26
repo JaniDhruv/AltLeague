@@ -78,6 +78,26 @@ const raceTV=(()=>{
     }
     return {gaps,update,fastest:()=>fastest};
   }
-  return {create};
+  function award(s,rows){
+    // The classification supplies positions. Only recorded laps supply pace
+    // and spread, including for a driver whose finishing time was projected.
+    const eligible=[];
+    rows.forEach((row,i)=>{
+      const grid=s.cars.findIndex(c=>c.name===row.name)+1;
+      const car=s.cars[grid-1];
+      if(!car || car.times.length<2)return;
+      const laps=car.times.map(t=>Math.round(t*1000));
+      const best=Math.min(...laps),spread=Math.max(...laps)-best;
+      eligible.push({name:row.name,color:car.color,grid,place:i+1,gain:grid-i-1,
+        estimated:row.estimated,best,spread});
+    });
+    // Equal weight per category, one credit per rival beaten outright.
+    for(const a of eligible){
+      a.score=eligible.reduce((n,b)=>n+Number(a.gain>b.gain)+Number(a.best<b.best)+
+        Number(a.spread<b.spread),0);
+    }
+    return eligible.sort((a,b)=>b.score-a.score || a.place-b.place)[0]??null;
+  }
+  return {create,award};
 })();
 if(typeof module!=="undefined")module.exports=raceTV;

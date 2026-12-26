@@ -3,6 +3,29 @@ import assert from "node:assert/strict";
 import gp from "../../altleague/room/grand-prix.js";
 import tv from "../../altleague/room/race-tv.js";
 
+test("Driver of the Day weighs places, best lap and spread with actual laps only",()=>{
+  const s=gp.grid(),[a,b,c,d]=s.cars;
+  a.times=[53,51,52];b.times=[55,50,54];c.times=[51.4,51.2,51.3];d.times=[45];
+  const rows=[a,c,b,d].map((car,i)=>({name:car.name,estimated:i===1}));
+  const before=structuredClone(s);
+  const pick=tv.award(s,rows);
+  assert.equal(pick.name,c.name);
+  assert.equal(pick.grid,3);
+  assert.equal(pick.place,2);
+  assert.equal(pick.estimated,true);
+  assert.equal(pick.best,51200);
+  assert.equal(pick.spread,200);
+  assert.deepEqual(s,before);
+  assert.equal(tv.award(s,[rows[3]]),null);
+});
+
+test("award ties use finishing order, and either player or rival can win",()=>{
+  const s=gp.grid("soft","driver",null,{drawnSlot:1}),[a,b]=s.cars;
+  a.times=[51,51,51];b.times=a.times.slice();
+  assert.equal(tv.award(s,[a,b]).name,"YOU");
+  assert.equal(tv.award(s,[b,a]).name,b.name);
+});
+
 test("final lap follows a simultaneous record and counts down actual sectors once",()=>{
   const s=gp.grid(),p=s.player,live=tv.create(s);
   const time=t=>{s.elapsed=t;return live.update(gp.order(s));};

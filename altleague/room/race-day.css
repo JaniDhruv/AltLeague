@@ -306,6 +306,14 @@ body:has(#gp[open]) {overflow:hidden}
 #gpClassification .estimated {color:#b9c5da;font:11px Arial;margin-left:6px}
 #gpClassification time,#gpClassification header span:nth-child(n+3),#gpClassification .score {text-align:right}
 #gpSummary #gpClassification .score {color:var(--lime)}
+#gpAward {border-left:4px solid var(--paint);margin-top:14px;padding:10px 13px;
+  background:repeating-linear-gradient(115deg,transparent 0 12px,#ffffff06 13px 14px),
+    linear-gradient(115deg,#1e293d,color-mix(in srgb,var(--paint) 15%,#0d121e));border-radius:2px 12px 3px 2px;
+  font:700 14px var(--mono)}
+#gpAward span {color:#ffda72;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+#gpAward section {display:flex;align-items:center;justify-content:space-between;margin:4px 0}
+#gpAward em {font:italic 1000 23px Arial;color:var(--paint)}
+#gpAward small {color:#ccd8e9;font-size:12px}
 #gp[data-phase=flag] .actions {margin-top:16px}
 /* Show the film on the race canvas. The timing board uses the same dialog. */
 #gp[data-finish] #gpResult {inset:0;width:100%;max-width:none;max-height:none;

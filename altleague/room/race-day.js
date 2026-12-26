@@ -230,6 +230,7 @@
   }
   function timingSheet(rows){
     const winner=rows[0].finish;
+    const pick=raceTV.award(s,rows);
     const list=rows.map((c,i)=>{
       const gap=i?"+"+(c.finish-winner).toFixed(3):duration(winner);
       return `<li class="${c.player?"you":""}" style="--paint:${c.color}">
@@ -241,6 +242,11 @@
       <header><span>Pos</span><span>Driver</span><span>Time / gap</span><span>Pts</span></header>
       <ol>${list}</ol>
       ${rows.some(c=>c.estimated)?"<small>Est. · Projected finish for cars still racing when you crossed.</small>":""}
+      ${pick?`<aside id="gpAward" style="--paint:${pick.color}">
+        <span>★ Driver of the Day</span>
+        <section><em>${pick.name}</em> P${pick.grid} → P${pick.place}${pick.estimated?" Est.":""}</section>
+        <small>Best ${clock(pick.best)} · Spread ${splitTime(pick.spread)} s</small>
+      </aside>`:""}
     </section>`;
   }
   let result,finishTime=0;

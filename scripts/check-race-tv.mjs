@@ -110,6 +110,26 @@ try{
     drive(1);
   });
   assert.match(await el("gpFlash").innerText(),/2 sectors/i);
+  await page.setViewportSize({width:1366,height:768});
+  await page.evaluate(()=>{
+    const s=testGP;
+    s.elapsed=161;
+    for(const [i,c] of s.cars.entries()){
+      c.times=[55+i/10,54];c.lastLine=c.times[0]+54;
+      c.distance=grandPrix.length*3-25-i*12;c.speed=47;
+    }
+    s.player.distance=grandPrix.length*3-.1;
+    drive(1);
+  });
+  await click("gpTiming");
+  assert.match(await el("gpAward").innerText(),/driver of the day/i);
+  assert.match(await el("gpAward").innerText(),/spread/i);
+  assert.match(await el("gpAward").innerText(),/P\d.*→.*P\d/);
+  const award=await el("gpAward").innerText();
+  await shot("award");
+  await click("gpReplayFinish");
+  await click("gpTiming");
+  assert.equal(await el("gpAward").innerText(),award);
   assert.deepEqual(errors,[]);
   console.log("Broadcast checks passed");
 }finally{await browser.close();}
