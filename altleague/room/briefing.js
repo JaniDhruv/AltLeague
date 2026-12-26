@@ -196,8 +196,8 @@ const garageBriefing=(()=>{
     const joint=loc("joint"),camera=loc("camera"),gaze=loc("gaze"),blink=loc("blink");
     const mouth=loc("mouth"),framing=gl.getUniformLocation(stage,"framing");
     gl.enable(gl.DEPTH_TEST);
-    return (p,info,entering)=>{
-      const w=canvas.clientWidth,h=canvas.clientHeight;
+    return (p,info,entering,viewport=canvas)=>{
+      const w=viewport.clientWidth,h=viewport.clientHeight;
       if(!w || !h)return;
       const ratio=Math.min(devicePixelRatio,2,1920/w,1440/h);
       if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
@@ -415,5 +415,12 @@ const garageBriefing=(()=>{
     if(document.hidden && dialog.open && dialog.dataset.state==="playing")stop();
   });
   new ResizeObserver(()=>{if(draw && dialog.open)paint(+seek.value);}).observe(canvas);
-  return {open};
+  function release(screen,p,tyre){
+    if(!draw)return false;
+    draw({...arrival.pose(arrival.duration),...p,release:true,pitch:-Math.asin(p.lift/3.72)},
+      {colour:tyre==="soft"?"#ff495d":"#ffce39"},true,screen);
+    screen.getContext("2d").drawImage(canvas,0,0,screen.width,screen.height);
+    return true;
+  }
+  return {open,release};
 })();

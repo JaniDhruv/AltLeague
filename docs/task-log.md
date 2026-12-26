@@ -1,5 +1,13 @@
 # Task completion log
 
+## R39 — Driver preparation and camera handoff
+
+`node --test scripts/tests/preparation.test.mjs` first failed on the missing hand module. `node scripts/check-routes.mjs` timed out waiting for preparation. A later route check caught the garage viewport parameter shadowing the tablet renderer. Renamed it and made the check report an unavailable briefing immediately. Visual review caught a hidden little finger and a cropped cuff in portrait. A final failing pose assertion prompted a second pass on the strap so the driver presses it down before letting go.
+
+Rebuilt with `python -m altleague.race_room`. All 60 Python tests and 68 Node tests passed with `python -m unittest` and `node --test scripts/tests/*.test.mjs`. Chrome passed `node scripts/check-routes.mjs`, `node scripts/check-cockpit.mjs` and `node scripts/check-gp.mjs --weekend`, including the earned grid and three laps. The route comparison stages the qualifying finish and simulates a gamepad.
+
+`node scripts/check-preparation.mjs --export` exercised the selected camera, one countdown, escape, blur, retry, reduced motion, manual shifts, steering, pedals, ERS and the helmet audio filter. Reviewed the shots at 1280 × 720, 390 × 844 and 844 × 390 and decoded all 146 frames of the silent review MP4. The browser check measures filter frequency. Physical audio output, phones and controllers remain untested. The standalone file is 4,951,173 bytes. Local captures stay out of Git except for the refreshed cockpit screenshot in the guide.
+
 ## R38 — Arrival and working garage
 
 The first `node --test scripts/tests/arrival.test.mjs` and `node scripts/check-arrival.mjs` runs failed on the missing arrival module and scene. Follow-up checks caught the mechanic obscuring the jack, the tablet behind the transport bar and missing sky pixels. Adjusted staging, camera framing and panorama depth. Chrome then reported a shader precision mismatch, fixed by matching the integer precision across stages.

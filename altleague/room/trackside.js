@@ -3,6 +3,7 @@
 // Procedural engine harmonics, passing air and a filtered stand roar. No samples.
 function trackside(button=$("soundDash")) {
   let ctx, motor, wind, crowd, scrub, rumble, harmonics, gate, enabled=false, cheer;
+  let filter,latched=false;
   function channel(level) {
     const gain=ctx.createGain();
     gain.gain.value=level;
@@ -21,7 +22,9 @@ function trackside(button=$("soundDash")) {
     ctx=new AudioContext();
     gate=ctx.createGain();
     gate.gain.value=0;
-    gate.connect(ctx.destination);
+    filter=ctx.createBiquadFilter();
+    filter.type="lowpass";filter.frequency.value=21000;
+    gate.connect(filter).connect(ctx.destination);
     motor=channel(0);
     harmonics=[1,2,3,6].map((ratio,i)=>{
       const tone=ctx.createOscillator(), mix=ctx.createGain();
@@ -40,10 +43,30 @@ function trackside(button=$("soundDash")) {
     scrub=noise(buffer,1650,4.1);
     rumble=noise(buffer,125,1.8);
   }
+  function visor(seal){
+    if(!enabled || latched)return;
+    const t=ctx.currentTime;
+    filter.frequency.setTargetAtTime(19000*(1-seal)**2+780,t,.04);
+    if(seal<1)return;
+    latched=true;
+    // A short double contact at the latch, routed through the mute gate.
+    for(const offset of [0,.042]){
+      const click=ctx.createOscillator(),level=channel(.22);
+      click.type="triangle";
+      click.frequency.setValueAtTime(offset?740:1210,t+offset);
+      click.frequency.exponentialRampToValueAtTime(170,t+offset+.024);
+      level.gain.exponentialRampToValueAtTime(.001,t+offset+.034);
+      click.connect(level);click.start(t+offset);click.stop(t+offset+.035);
+    }
+  }
   function update(phase,s) {
     if(!enabled) return;
     const now=ctx.currentTime;
-    const driving=phase==="drive", playing=driving||phase==="lights";
+    if(phase!=="preparation"){
+      latched=false;
+      filter.frequency.setTargetAtTime(21000,now,.16);
+    }
+    const driving=phase==="drive", playing=driving||phase==="lights"||phase==="preparation";
     const pitch=driving ? (s.pitch??(2.65*s.speed+(s.deployed?27:0)))+Math.sin(s.elapsed*18)*1.2 : 99;
     for(const {tone,ratio} of harmonics) tone.frequency.setTargetAtTime(pitch*ratio,now,.055);
     const shift=s?.shiftTime>0;
@@ -77,5 +100,5 @@ function trackside(button=$("soundDash")) {
       button.disabled=true;
     }
   }
-  return {update,toggle};
+  return {update,toggle,visor};
 }

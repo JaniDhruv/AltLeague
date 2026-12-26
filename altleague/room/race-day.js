@@ -9,6 +9,8 @@
     KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right"};
   let tyre="medium",s,phase,overhead,visor,last,frame,lights,carry;
   let driver=true,paddles=false,previousButtons=[],heldPad=new Set();
+  let prepared=false;
+  const needsPrep=()=>dialog.dataset.route==="weekend" && !prepared;
   const gamepad=()=>Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
   const pressed=button=>button.pressed || button.value>.05;
   const presets={
@@ -45,6 +47,7 @@
     keys.clear();
     $("gpGrid").hidden=phase!=="grid";
     $("gpExit").hidden=phase!=="grid";
+    $("gpSkip").hidden=phase!=="preparation";
     $("gpHud").hidden=$("gpPause").hidden=!active();
     $("gpLights").hidden=phase!=="lights";
     $("gpResult").hidden=!["pause","flag","qualified"].includes(phase);
@@ -75,6 +78,7 @@
     $("gpPole").textContent=time(s.targets[0]);
     $("gpPace").textContent=presets[difficulty].pace;
     const weekend=dialog.dataset.route==="weekend";
+    $("gpStart").textContent=needsPrep()?"Ready · Qualifying ▶":"Start qualifying ▶";
     $("gpStage").textContent=weekend?"WEEKEND  /  CAR SETUP":"QUALIFYING  /  NIGHT RACE";
     $("gpSession").textContent=(weekend?"RACE WEEKEND":"HARBOUR CIRCUIT")+" / "+levelName();
     $("meetEngineer").textContent=weekend?"Replay briefing ↻":"Meet engineer ↗";
@@ -95,6 +99,11 @@
     draw(s,true);
   }
   function pause(){
+    if(phase==="preparation"){
+      grid();
+      $("gpStart").focus({preventScroll:true});
+      return;
+    }
     if(!active())return;
     showPhase("pause");
     $("gpStatus").textContent=s.targets?"Qualifying paused":"Race paused";
@@ -285,6 +294,7 @@
   function enter(route){
     if(dialog.open)return;
     dialog.dataset.route=route;
+    prepared=false;
     dialog.showModal();
     driver=true;tyre="medium";paddles=false;
     overhead??=harbourView($("gpTrack"),$("gpMap"));
@@ -341,11 +351,38 @@
   $("gpDown").onclick=()=>changeGear(-1);
   $("gpUp").onclick=()=>changeGear(1);
   bind.Space="deploy";
-  $("gpStart").onclick=$("gpRace").onclick=$("gpResume").onclick=()=>{
-    if(!["grid","qualified","pause"].includes(phase))return;
+  function launch(){
+    prepared=true;
     showPhase(lights>0?"lights":"drive");
     display();
+  }
+  function prepareTick(now){
+    if(!dialog.open || phase!=="preparation")return;
+    last??=now;
+    const t=(now-last)/1000;
+    if(t>=preparation.duration || reduced())return launch();
+    const shot=preparation.pose(t);
+    try{
+      if(t<1.46){
+        if(!garageBriefing.release($("gpTrack"),shot,tyre))return launch();
+      }else visor(s,false,shot);
+    }catch(error){
+      console.warn("Skipping driver preparation",error);
+      return launch();
+    }
+    sound.visor(shot.seal);
+    frame=requestAnimationFrame(prepareTick);
+  }
+  $("gpStart").onclick=()=>{
+    if(phase!=="grid")return;
+    if(!needsPrep() || reduced())return launch();
+    showPhase("preparation");
+    $("gpSkip").focus({preventScroll:true});
+    frame=requestAnimationFrame(prepareTick);
   };
+  $("gpSkip").onclick=()=>{if(phase==="preparation")launch();};
+  $("gpRace").onclick=()=>{if(phase==="qualified")launch();};
+  $("gpResume").onclick=()=>{if(phase==="pause")launch();};
   $("gpSound").onclick=()=>sound.toggle(phase,audio());
   $("gpPause").onclick=pause;
   $("gpRestart").onclick=()=>{
@@ -354,7 +391,7 @@
     $("gpStart").focus({preventScroll:true});
   };
   $("gpExit").onclick=$("gpQuit").onclick=()=>dialog.close();
-  dialog.oncancel=e=>{if(active()){e.preventDefault();pause();}};
+  dialog.oncancel=e=>{if(active() || phase==="preparation"){e.preventDefault();pause();}};
   dialog.onclose=()=>{
     if(dialog.open)return;
     if(briefing.open)briefing.close();
@@ -377,5 +414,5 @@
   }
   addEventListener("blur",pause);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
-  new ResizeObserver(()=>{if(dialog.open && s)draw(s,phase==="grid");}).observe(dialog);
+  new ResizeObserver(()=>{if(dialog.open && s && phase!=="preparation")draw(s,phase==="grid");}).observe(dialog);
 })();

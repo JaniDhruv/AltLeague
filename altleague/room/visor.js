@@ -44,13 +44,14 @@ function driverView(canvas){
     signs.set(d,{metres,side:Math.sign(gp.sample(turn).curve)});
   }
   const trim=makeCockpit(c);
-  return function render(s,preview){
+  return function render(s,preview,prep){
     const p=s.player,ratio=Math.min(1.65,devicePixelRatio,1820/canvas.clientWidth);
     const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
     if(!w || !h)return;
     if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
     const motion=!reduced() && !preview, shake=motion?(p.off?.007:p.speed*.000012)*Math.sin(p.distance*1.7):0;
-    const horizon=h*((w<h?.46:.414)+shake+(motion?p.acceleration*.00048:0));
+    const dip=prep?.dip??0;
+    const horizon=h*((w<h?.46:.414)+shake+(motion?p.acceleration*.00048:0)-dip*.18);
     const f=Math.min(w*.79,h*1.03)*(1-(motion?p.speed*.00085:0));
     const centre=w*(preview && w/h>1.12?.69:.5);
     const eye=gp.pose(p.distance,p.lane);
@@ -176,6 +177,10 @@ function driverView(canvas){
         }
       }
     }
-    trim(s,w,h,centre,motion,cars);
+    c.save();
+    c.translate(0,-h*dip*.18);
+    trim(s,w,h,centre,motion,cars,prep);
+    c.restore();
+    if(prep)preparation.helmet(c,w,h,prep);
   };
 }

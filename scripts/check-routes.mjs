@@ -66,7 +66,9 @@ try{
       assert(await el("gpHud").isHidden());
       assert.match(await el("briefBack").innerText(),/skip/i);
       if(route==="full"){
-        await page.locator('#briefing[data-scene="briefing"][data-state="ended"]').waitFor({timeout:21000});
+        await page.locator('#briefing:is([data-state="ended"],[data-state="unavailable"])').waitFor({timeout:21000});
+        assert.equal(await el("briefing").getAttribute("data-state"),"ended");
+        assert.equal(await el("briefing").getAttribute("data-scene"),"briefing");
         assert.match(await el("briefBack").innerText(),/setup/i);
         await page.screenshot({path:"data/normalized/weekend-end.png"});
       }
@@ -85,6 +87,12 @@ try{
     if(await el("gpPaddles").getAttribute("aria-pressed")==="false")await click("gpPaddles");
     if(route==="full")await page.screenshot({path:"data/normalized/weekend-setup.png"});
     await click("gpStart");
+    if(route!=="quick"){
+      await phase("preparation");
+      assert(await el("gpLights").isHidden());
+      assert(await el("gpHud").isHidden());
+      if(route==="skip")await click("gpSkip");
+    }
     await phase("lights");
     assert.equal(await el("gpClock").innerText(),"0:00.00");
     if(route!=="quick")await page.keyboard.down("KeyW"); // OS repeat after skipping

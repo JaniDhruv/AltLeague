@@ -300,6 +300,7 @@ const arrival=(()=>{
       rod(chrome,[base,.095,0],hand,.029);
       block(lime,...hand,.054,.053,.48);
       crew(hand[0]-.47,0,.45+2*p.lift,p.jack*2*Math.PI,[hand[0],hand[1]+.037]);
+      if(p.release)return;
       wheel(compose(at(p.wheel,.36,1.88),rz(p.roll)));
       crew(p.wheel+.51,1.88,-.64,Math.PI/2-p.roll*1.91,[p.wheel+.075,.746]);
     }
@@ -307,7 +308,7 @@ const arrival=(()=>{
       const narrow=Math.max(0,Math.min(1,(1.42-aspect)*1.2));
       const yaw=.14+.47*p.push+.28*p.close;
       const d=(10.8-3.92*p.push-.97*p.close)*Math.max(1,1.27/aspect);
-      const targetX=p.x-.42-1.08*p.close,targetY=.58+.76*(1-p.push)+.18*narrow;
+      const targetX=p.x-.42-1.08*p.close-(p.release?1.3-.55*p.jack:0),targetY=.58+.76*(1-p.push)+.18*narrow;
       const angle=.066+.095*p.push-.067*p.close;
       const eye=[targetX-d*Math.sin(yaw),targetY+d*Math.tan(angle),d*Math.cos(yaw)];
       gl.useProgram(shader);

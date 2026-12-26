@@ -37,9 +37,12 @@ function makeCockpit(c){
     }
     c.restore();
   }
-  function rim(s,wheelY,enlarge){
+  const gloves=driverHands.artist(c);
+  let previous,press=0,shiftSide=1;
+  function rim(s,wheelY,enlarge,prep,motion){
     const p=s.player;
-    c.save();c.translate(0,wheelY);c.scale(enlarge,enlarge);c.rotate(p.wheel*.64);
+    c.save();c.translate(0,wheelY);c.scale(enlarge,enlarge);
+    c.save();c.rotate(p.wheel*.64);
     // Flattened yoke, shift LEDs and the steering wheel LCD.
     box(-196,-92,392,209,35,"#070911");
     box(-180,-89,360,197,31,ramp(c,0,-90,0,199,["#576170","#141b24","#0a101d"]));
@@ -71,22 +74,24 @@ function makeCockpit(c){
         line(c,"#acbcce",1.5,80+14*Math.cos(a),79+14*Math.sin(a),80+19*Math.cos(a),79+19*Math.sin(a));
       }
       line(c,"#ffce48",4,80,79,73,61);
-      // Sleeves and gloved fingers wrap around the two grips.
-      const cloth=ramp(c,151,0,115,0,["#0b121c","#444c57","#1a222d","#090f17"]);
-      shape(c,cloth,[171,8,224,2,314,176,348,720,199,720,193,205,159,77]);
-      shape(c,"#b5f140",[167,62,235,31,241,42,174,79]);
-      box(151,-65,78,126,27,cloth);
-      for(let j=0;j<4;j++){
-        box(157,-64+j*23,62+j*2,24,10,ramp(c,0,-64+j*23,0,24,["#555f66","#242f3c","#121820"]));
-        box(164,-61+j*23,28,5,2,"#baff43");
-      }
-      c.translate(151,-8);c.rotate(-.47);box(-10,-22,36,71,15,"#273242");
-      box(-6,-17,21,33,9,"#c7f565");
+      box(161,-81,58,179,24,ramp(c,161,0,58,0,["#090e18","#384655","#111823","#050914"]));
+      for(let j=0;j<10;j++)line(c,"#a2b6cd44",1,172,-60+j*15,207,-62+j*15);
       c.restore();
     }
     c.restore();
+    if(!previous || previous.car!==p)press=0;
+    else if(p.gear!==previous.gear)shiftSide=Math.sign(p.gear-previous.gear);
+    const dt=s.elapsed-(previous?.time??0);
+    press+=(Number(p.deployed)-press)*(motion?Math.min(1,Math.max(0,dt)*16):1);
+    previous={car:p,time:s.elapsed,gear:p.gear};
+    const pose={wheel:p.wheel,acceleration:p.acceleration,shiftTime:p.shiftTime,shiftSide,deployed:press};
+    for(const side of [-1,1]){
+      const reach=prep?.[side<0?"left":"right"]??0;
+      gloves.hand(driverHands.grip(pose,side,motion?s.elapsed:0,reach));
+    }
+    c.restore();
   }
-  return function draw(s,w,h,cx,motion,field){
+  return function draw(s,w,h,cx,motion,field,prep){
     const p=s.player,unit=Math.min(w/1210,h/680);
     const portrait=w/h<1;
     const y=portrait?h*.46:h*.414;
@@ -143,7 +148,7 @@ function makeCockpit(c){
     c.restore();
     label("A L T L E A G U E",0,126,18);
     box(-310,519,620,710,108,"#080b10");
-    rim(s,wheelY,enlarge);
+    rim(s,wheelY,enlarge,prep,motion);
     for(const {r,gap} of field) if(Math.abs(gap)<4.8 && Math.abs(r.lane-p.lane)<5){
       const x=r.lane>p.lane?1:-1;
       shape(c,"#ff9a31",[492*x,310,532*x,340,492*x,370]);

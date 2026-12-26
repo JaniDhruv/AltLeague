@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R38 working garage available · Next task R39.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R39 garage-to-track demo available · Next task R40.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -96,6 +96,14 @@ Run `node --test scripts/tests/arrival.test.mjs` for the motion and tablet check
 **R39 — Driver preparation and camera handoff.** Animate the driver's gloves, helmet and visor, the crew clearing the car and the transition into the selected view. Use a short cut for reduced motion.
 
 **Done when** **Ready** leads to exactly one qualifying countdown. Overhead stays overhead, cockpit stays cockpit. Qualifying retries bypass the long introduction. Verify steering, pedals, shifts and ERS after handoff. This is the first playable garage-to-track demo.
+
+#### R39 driver preparation
+
+**Ready · Qualifying** starts a 4.85-second sequence on the first weekend launch. The mechanic lowers the nose and pulls the jack clear in the existing WebGL garage. The shot cuts to the driver's view of the cuff, visor and wheel. The helmet is seen from inside through the moving lining and lens. With sound enabled, the engine and crowd soften as the latch clicks. The selected gameplay camera takes over for the countdown. Escape or focus loss cancels preparation and preserves the setup. **Skip to lights**, reduced motion, retries, Quick race and an unavailable garage renderer bypass the remaining sequence.
+
+The original gloves in `altleague/room/driver-hands.js` use three connected segments per finger. The renderer projects the joint positions onto the cockpit canvas, hides the tips behind the grip and draws seams, padding and cloth procedurally. The wrists follow the yoke while the forearms aim back toward fixed elbows. Brake load, paddle pulls and right-thumb deployment come from existing car state. The close-up in `preparation.js` uses a separate pinch gesture for the right hand. These are stylized, hand-authored poses with no motion-capture data or external assets.
+
+Run `node --test scripts/tests/preparation.test.mjs` for the finger and shot timing checks. Rebuild Race Room before running `node scripts/check-preparation.mjs`. Add `--export` with FFmpeg on PATH or set `FFMPEG_PATH` to save a silent, fixed-rate canvas review at `data/normalized/harbour-preparation.mp4` (1280 × 720, 30 fps). For live timing and overhead entry run `node scripts/check-routes.mjs`.
 
 ### Milestone 3 · A team that follows the race
 
