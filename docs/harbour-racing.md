@@ -41,6 +41,10 @@ Both routes feed the same physics, pace, points, assists and results. Make the g
 
 ## Simulation extensions (deferred during modelling)
 
+### R48.7 — Live key display
+
+Offer a compact, optional overlay during practice, qualifying and the race. Show the physical key the player pressed. Holding W and ← together lights both keycaps. Holding W and ↑ together and releasing W leaves ↑ active and the throttle engaged. Cover WASD, all four arrows, Space for ERS and Q/E for manual shifts. Clear held inputs on release, pause, loss of focus, restart or exit. Check both cameras at phone and desktop sizes without obscuring the road or radio.
+
 ### R49 — Pit wall
 
 Map a safe entry, speed transition, pit box and exit on the fictional circuit. Preview time loss and available compounds before a stop. Offer an optional engineer suggestion from remaining distance and wear. Commit once at pit entry, fit the selected tyres once, rejoin safely and record actual elapsed service time. Test declining, double input, traffic, last-lap finishes, pause and restart. Preserve a viable no-stop three-lap race.
@@ -51,7 +55,15 @@ Offer a repeatable dry or changing session. Drive track temperature, water and g
 
 ### R51 — Race control
 
-Build a separate opt-in neutralisation sequence for a blocked circuit. Show the safety car, hold the field in order, give a restart cue and return to green. Reserve a red flag for a real session suspension with explicit resume. Cover the leader finishing, pit transitions and recovery without deadlock. **Penalties and official sporting rules stay deferred** until separately requested. None of these tasks adds time penalties.
+Build a separate opt-in neutralisation sequence for a blocked circuit. Show the safety car, hold the field in order, give a restart cue and return to green. Reserve a red flag for a real session suspension with explicit resume. Cover the leader finishing, pit transitions and recovery without deadlock.
+
+### R51.1 — Random race incidents
+
+Let players enable surprise events and replay the same scenario with a saved seed. A spun rival can bring out a local yellow. A blocked circuit can trigger a suspension. The pit wall explains what happened and when racing can resume. Clear the hazard before showing green. Check that every car sees the same track status and that pauses freeze event timing.
+
+### R51.2 — Optional penalties
+
+Keep the current penalty-free mode as the default. In a future rules mode, show the incident, decision and service instructions. Separate a tyre stop, a drive-through and a timed hold. Show what can be served at the next stop and how an outstanding penalty affects classification. Test double service, last-lap decisions and restarts. Define the game rules before tuning penalties.
 
 ### R52 — Full 3D driving
 
@@ -60,6 +72,21 @@ Prototype a single lit Harbour corner with road elevation, barriers, kerbs, movi
 ### R53 — Weekend rehearsal
 
 Run every path to the classification and interview, including a random start, earned pole, practice skip, non-podium finish and rematch. Check keyboard, touch, controller, small landscape screens, unavailable audio, reduced motion, offline loading and repeated starts. Record rates, limitations and reproduction steps in the review.
+
+## R54 — AltLeague F1 team weekend
+
+Follow two fictional teammates through one weekend. Each scene can be skipped without losing session results. Direct GP keeps its short route.
+
+1. **Arrival.** Give both drivers their own arrival shot, then bring them together in the team paddock. Keep their names, numbers, colours and garage bays consistent throughout the weekend.
+2. **Media day.** Run an original head-to-head quiz. Let the player answer before revealing the teammate's response and the score.
+3. **Practice.** Learn braking points in FP1, compare tyre runs in FP2 and rehearse qualifying in FP3. Keep both drivers' times and the player's selected setup between sessions.
+4. **Qualifying and race.** Set each driver's grid position from their qualifying run. Brief the player on the teammate's position, then show both results at the flag.
+5. **Cooldown and celebration.** Show the podium finishers reacting to a decisive moment in the cooldown room before the trophy ceremony. Give drivers outside the top three a garage debrief. Handle a teammate podium and a double podium separately.
+6. **Media duties.** Ask each driver about an event that actually happened. End with both starting positions, finishes and the combined team result.
+
+## R55 — Context-aware engineer radio (far later)
+
+Build on Rio's existing incident calls. Track what the engineer has already said and which instructions the player accepted. A first wall touch might prompt a check-in. A repeat at the same corner could prompt a specific braking suggestion. Cancel stale advice after a pass or a change in track conditions. Give safety calls priority, leave quiet space between messages and preserve captions and mute controls.
 
 ## Delivery
 

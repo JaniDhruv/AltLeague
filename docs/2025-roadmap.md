@@ -208,11 +208,32 @@ The first playable [driving checkpoint](harbour-racing.md) is complete through R
 
 ### Driving extensions (deferred during modelling)
 
-- [ ] **R49 — Pit wall.** Add strategy calls, pit entry, tyre changes and safe rejoining.
+- [ ] **R48.7 — Live key display.** Light up the exact keys held during driving, including simultaneous inputs, in both camera views.
+- [ ] **R49 — Pit wall.** Request a stop, choose tyres, hear strategy calls and rejoin safely.
 - [ ] **R50 — Dynamic conditions.** Simulate rain, track temperature and evolving grip.
 - [ ] **R51 — Race control.** Add safety car, suspension and restart states.
+- [ ] **R51.1 — Random race incidents.** Offer repeatable scenarios with local yellows, red flags for stoppages and green restarts.
+- [ ] **R51.2 — Optional penalties.** Explain decisions, show outstanding penalties at the pit wall and support serving them in the pits.
 - [ ] **R52 — Full 3D driving.** Prototype the circuit, vehicle dynamics and lighting before expanding.
 - [ ] **R53 — Weekend rehearsal.** Verify full sessions, accessibility, offline support and performance.
+
+### AltLeague F1 team weekend (deferred)
+
+Keep Direct GP available. The [weekend plan](harbour-racing.md#r54--altleague-f1-team-weekend) follows the player and their teammate from arrival to the final interview.
+
+- [ ] **R54.1 — Arrival and paddock.** Give the fictional AltLeague F1 team its own paddock and two garages. Show each driver arriving separately at the circuit.
+- [ ] **R54.2 — Media day.** Film a playful teammate quiz inspired by Grill the Grid, with original questions and reactions.
+- [ ] **R54.3 — Practice.** Run FP1, FP2 and FP3 with different objectives, setup changes and teammate comparisons.
+- [ ] **R54.4 — Qualifying and Grand Prix.** Carry both drivers through qualifying, the earned grid, race and team result.
+- [ ] **R54.5 — Cooldown room and celebration.** React to race highlights, then celebrate a podium or return to the garage for a debrief.
+- [ ] **R54.6 — Post-race media.** Give each driver questions based on their race and close the weekend with the team recap.
+
+### Longer-term ideas (deferred)
+
+- [ ] **R55 — Context-aware engineer radio (far later).** Let Rio remember earlier calls, adapt to race situations and respond to the driver's choices.
+- [ ] **R56.1 — Weekend saves.** Resume between sessions with both drivers' progress and setup intact.
+- [ ] **R56.2 — Practice coaching.** Compare braking points and corner exits against the player's best lap.
+- [ ] **R56.3 — Onboard highlights.** Replay key passes and incidents from either teammate's camera in the cooldown room.
 
 ### Additional work requiring separate evidence or infrastructure
 
@@ -266,4 +287,4 @@ Accounts, payments, 3D race reconstruction and other sports remain outside this 
 
 ## Next work queue
 
-Monday, December 28, 2026 starts [Stage G](#g-acquire-modelling-evidence) with **G1**. Define the retirement intervention, prediction target and information cutoff before choosing training inputs. Complete G2–G5 before fitting baselines. Keep the fictional Harbour simulation separate from historical training evidence. R49–R53 remain parked for a later driving update.
+Monday, December 28, 2026 starts [Stage G](#g-acquire-modelling-evidence) with **G1**. Define the retirement intervention, prediction target and information cutoff before choosing training inputs. Complete G2–G5 before fitting baselines. Keep the fictional Harbour simulation separate from historical training evidence. All unchecked driving and replayability tasks remain deferred during modelling.
