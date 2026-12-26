@@ -364,9 +364,9 @@
     <button id="gpExit" aria-label="Close circuit race">×</button>
   </div>
   <section id="gpGrid" class="gpPanel">
-    <div class="kicker"><i></i> NIGHT RACE &nbsp; / &nbsp; P6 START</div>
+    <div class="kicker"><i></i> QUALIFYING &nbsp; / &nbsp; NIGHT RACE</div>
     <h1>Harbour<br><em>Circuit</em></h1>
-      <p>Three laps. Seven rivals. Start sixth under the floodlights.</p>
+      <p>One solo lap sets your grid position. Then race seven rivals over three laps.</p>
       <div class="gpChoices" id="gpViews">
         <button id="gpDriver" aria-pressed="true">Cockpit · Driver</button>
         <button id="gpOverhead" aria-pressed="false">Overhead · Assisted</button>
@@ -378,7 +378,7 @@
       <button id="gpPaddles" aria-pressed="false">Gearbox · Automatic</button>
       <p id="gpHelp"></p>
     <small>Arrow keys or touch also work · Fictional 2.3 km course</small>
-    <button class="primary" id="gpStart">Start race &nbsp; ▶</button>
+    <button class="primary" id="gpStart">Start qualifying &nbsp; ▶</button>
   </section>
   <section id="gpHud" hidden>
       <div id="gpDriverTools">
@@ -412,7 +412,8 @@
     <div id="gpSummary"></div>
     <div class="actions">
       <button id="gpResume" class="primary">Resume</button>
-      <button id="gpRestart" class="ghost">Back to grid</button>
+      <button id="gpRace" class="primary" hidden>Start race ▶</button>
+      <button id="gpRestart" class="ghost">Retry qualifying</button>
       <button id="gpQuit" class="ghost">Exit</button>
     </div>
   </section>

@@ -20,7 +20,7 @@
   const gear=()=>driver?s.player.gear-1:shifts.findIndex(limit=>s.player.speed<limit);
   function audio(){
     const revs=s.player.speed/shifts[gear()];
-    return {...s.player,elapsed:s.elapsed,pitch:driver?s.player.rpm/60:78+158*revs,passed:gp.order(s)[0]===s.player};
+    return {...s.player,elapsed:s.elapsed,pitch:driver?s.player.rpm/60:78+158*revs,passed:!s.targets && gp.order(s)[0]===s.player};
   }
   function showPhase(next){
     phase=dialog.dataset.phase=next;
@@ -29,8 +29,11 @@
     $("gpExit").hidden=phase!=="grid";
     $("gpHud").hidden=$("gpPause").hidden=!active();
     $("gpLights").hidden=phase!=="lights";
-    $("gpResult").hidden=!["pause","flag"].includes(phase);
+    $("gpResult").hidden=!["pause","flag","qualified"].includes(phase);
     $("gpResume").hidden=phase!=="pause";
+    $("gpRace").hidden=phase!=="qualified";
+    $("gpRestart").textContent=phase==="pause" && !s.targets?"Restart race":
+      phase==="flag"?"New qualifying":"Retry qualifying";
     sound.update(phase,audio());
     last=null;
     if(frame) cancelAnimationFrame(frame);
@@ -42,7 +45,7 @@
   }
   function grid(){
     dialog.dataset.view=driver?"driver":"assisted";
-    s=gp.grid(tyre,dialog.dataset.view);
+    s=gp.qualifying(tyre,dialog.dataset.view);
     s.player.manual=driver && paddles;
     $("gpDriver").setAttribute("aria-pressed",driver);
     $("gpOverhead").setAttribute("aria-pressed",!driver);
@@ -62,13 +65,30 @@
   function pause(){
     if(!active())return;
     showPhase("pause");
-    $("gpStatus").textContent="Race paused";
-    $("gpSummary").innerHTML="<p>W / ↑ gas · S / ↓ brake · A / D or ← / → to steer</p><p>Match the target speed. Brake on red, ease off on amber and accelerate on green. Follow a rival to draft, then pull alongside before contact.</p>";
+    $("gpStatus").textContent=s.targets?"Qualifying paused":"Race paused";
+    $("gpSummary").innerHTML="<p>W / ↑ gas · S / ↓ brake · A / D or ← / → to steer</p><p>Match the target speed. Brake on red, ease off on amber and accelerate on green. "+
+      (s.targets?"Beat "+time(s.targets[0])+" for pole.":"Follow a rival to draft, then pull alongside before contact.")+"</p>";
     if(driver)$("gpSummary").innerHTML+="<p>Space deploys ERS on throttle. Brake to recharge. "+
       (paddles?"Q downshifts and E upshifts.":"The gearbox shifts automatically.")+"</p>";
     $("gpResume").focus();
   }
+  function startingGrid(lapTime){
+    s=gp.grid(tyre,dialog.dataset.view,lapTime);
+    s.player.manual=driver && paddles;
+    lights=3;carry=0;
+    showPhase("qualified");
+    const slot=s.cars.indexOf(s.player)+1;
+    $("gpStatus").textContent=slot===1?"Pole position · P1":"Qualified P"+slot;
+    $("gpSummary").innerHTML="<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+
+      "<small>Starting grid · Three laps</small><ol>"+s.cars.map(c=>
+        '<li class="'+(c===s.player?"you":"")+'" style="color:'+c.color+'">'+c.name+
+        '<span>'+time(c.qualifyingTime)+'</span></li>').join("")+"</ol>";
+    draw(s,false);
+    $("gpRace").focus({preventScroll:true});
+    $("gpResult").scrollTop=0;
+  }
   function finish(){
+    if(s.targets)return startingGrid(s.player.finish);
     const p=s.player,position=gp.order(s).indexOf(p)+1,fast=Math.min(...p.times);
     const key=(driver?"cockpit.":"harbour.")+tyre;
     const best=readLocal(key,null);
@@ -82,13 +102,13 @@
         c===field[0]?time(c.finish):"+"+(c.finish-field[0].finish).toFixed(2)+" s";
       return '<li style="color:'+c.color+'">'+c.name+'<span>'+gap+'</span></li>';
     }).join("");
-    $("gpSummary").innerHTML="<p>"+time(p.finish)+" · "+tyre+" tyres</p>"+
+    $("gpSummary").innerHTML="<p>Started P"+(s.cars.indexOf(p)+1)+" · "+time(p.finish)+" · "+tyre+" tyres</p>"+
       p.times.map((t,i)=>'<div class="lapRow">Lap '+(i+1)+" <b>"+time(t)+(t===fast?" · Fastest":"")+"</b></div>").join("")+
       "<p>"+(record?"New personal best on "+tyre+" tyres":"Personal best · "+time(best))+"</p>"+
       "<small>Order when you crossed the line</small><ol>"+runningOrder+"</ol>";
     $("gpRestart").focus();
   }
-  function display(){
+  function raceBoard(){
     const p=s.player,field=gp.order(s),position=field.indexOf(p);
     $("gpPlace").textContent="P"+(position+1)+" / 8";
     $("gpLap").textContent="LAP "+Math.min(p.times.length+1,gp.laps)+" / "+gp.laps;
@@ -102,6 +122,17 @@
       $("gpOrder").innerHTML=order;
       $("gpOrder").dataset.list=order;
     }
+  }
+  function display(){
+    const p=s.player;
+    if(s.targets){
+      $("gpPlace").textContent="QUALI";
+      $("gpLap").textContent="SOLO · 1 LAP";
+      if($("gpOrder").dataset.list!=="qualifying"){
+        $("gpOrder").dataset.list="qualifying";
+        $("gpOrder").innerHTML='<div style="--paint:var(--lime)">Pole <span>'+time(s.targets[0])+'</span></div>';
+      }
+    }else raceBoard();
     const target=gp.sample(p.distance).target*gp.grip(p);
     $("gpSpeed").textContent=Math.round(p.speed*3.6);
     $("gpGear").textContent="G"+(gear()+1);
@@ -109,7 +140,7 @@
       $("gpEnergy").value=p.energy;
       $("gpDeploy").classList.toggle("using",p.deployed);
     }
-    $("gpClock").textContent=time(s.elapsed-p.lastLine);
+    $("gpClock").textContent=time(p.finish===null?s.elapsed-p.lastLine:p.times.at(-1));
     $("gpTarget").textContent="Target "+Math.round(target*3.6)+" km/h";
     $("gpTyre").textContent=tyre+" · Grip "+Math.round(gp.grip(p)*100)+"%";
     const coach=$("gpCoach");
@@ -181,10 +212,17 @@
   $("gpDown").onclick=()=>changeGear(-1);
   $("gpUp").onclick=()=>changeGear(1);
   bind.Space="deploy";
-  $("gpStart").onclick=$("gpResume").onclick=()=>showPhase(lights>0?"lights":"drive");
+  $("gpStart").onclick=$("gpRace").onclick=$("gpResume").onclick=()=>{
+    showPhase(lights>0?"lights":"drive");
+    display();
+  };
   $("gpSound").onclick=()=>sound.toggle(phase,audio());
   $("gpPause").onclick=pause;
-  $("gpRestart").onclick=grid;
+  $("gpRestart").onclick=()=>{
+    if(phase==="pause" && !s.targets)return startingGrid(s.player.qualifyingTime);
+    grid();
+    $("gpStart").focus({preventScroll:true});
+  };
   $("gpExit").onclick=$("gpQuit").onclick=()=>dialog.close();
   dialog.oncancel=e=>{if(active()){e.preventDefault();pause();}};
   dialog.onclose=()=>showPhase("closed");

@@ -147,11 +147,15 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 - [x] **R26 — Paddock.** Browse each team's season by round and follow either side of the garage.
 - [x] **R27 — GP recap.** Explore the podium and jump from race highlights or a personal feed to the recorded lap.
 
+### Harbour Circuit
+
+- [x] **R28 — Qualifying and race.** Run a solo timed lap in either view, rank all eight cars and start the three-lap race from the earned position.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.
 
-- [ ] **Race weekends** — practice, qualifying and Grand Prix sessions.
+- [ ] **Race weekends** — add practice and expand the R28 qualifying and race sequence into a full weekend.
 - [ ] **Pit wall** — engineer radio, strategy calls and tyre changes.
 - [ ] **Race control** — safety cars, flags and penalties.
 - [ ] **Dynamic conditions** — rain, track temperature and evolving grip.

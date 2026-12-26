@@ -1,5 +1,9 @@
 # Task completion log
 
+## R28 — Qualifying and race
+
+Red on the fixed P6 grid, missing solo session and old Start race button. Tested all eight slots, ties, fresh race state and lap pace in Node. The first browser run exposed a missing session reference on the steering wheel. After the fix and rebuild with python -m altleague.race_room, check-cockpit and check-gp passed in Chrome, including qualifying, a restart from the same grid and a three-lap finish. Checked the phone layout in data/normalized/gp-qualified390.png. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 49. The seven fictional rivals set deterministic solo benchmarks. Practice remains deferred.
+
 ## R27 — GP recap
 
 Red on the absent recap button and later the missing lap scrubber. Rebuilt with python -m altleague.race_room. Chrome checks check-broadcast, check-room, check-fans and check-paddock passed offline. Verified all 24 round menus and podiums, the Las Vegas result, the Spanish withdrawal, jumps to Hamilton's laps 41 and 17 in China, and the story handoff. Reviewed data/normalized/gp-recap390.png and the desktop layout. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 46. These are local historical timing highlights without video or synchronized telemetry.

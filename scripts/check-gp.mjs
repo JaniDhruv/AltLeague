@@ -23,6 +23,7 @@ try {
   assert(await el("startDash").isVisible());
   await click("enterGP");
   await phase("grid");
+  assert.match(await el("gpStart").innerText(),/qualifying/i);
   await click("gpOverhead");
   await click("gpSound");
   assert.equal(await el("gpSound").getAttribute("aria-pressed"),"true");
@@ -34,12 +35,15 @@ try {
   await phase("lights");
   await page.keyboard.down("KeyW");
   await phase("drive");
+  assert.equal(await el("gpPlace").innerText(),"QUALI");
+  assert.match(await el("gpOrder").innerText(),/Pole/);
   await page.waitForFunction(()=>parseInt(document.getElementById("gpSpeed").textContent)>45);
   await shot("gp-drive",1440,900);
   assert.match(await el("gpGear").innerText(),/G[1-8]/);
   await page.keyboard.up("KeyW");
   await page.keyboard.press("Escape");
   await phase("pause");
+  assert.match(await el("gpStatus").innerText(),/Qualifying/);
   await click("gpResume");
   await shot("gp-drive",390,844);
   await el("gpBrake").tap();
@@ -63,12 +67,12 @@ try {
     window.requestAnimationFrame=fn=>raf(()=>fn(t+=140));
   });
   await click("gpStart");
-  await page.evaluate(()=>{
+  const drive=()=>page.evaluate(()=>{
     const held=new Set();
     function control(){
       const get=id=>document.getElementById(id);
       const phase=get("gp").dataset.phase;
-      if(phase==="flag")return;
+      if(phase==="flag" || phase==="qualified")return;
       const speed=Number(get("gpSpeed").textContent);
       const goal=Number(get("gpTarget").textContent.split(" ")[1]);
       for(const [code,on] of [["KeyW",speed<=goal],["KeyS",speed>goal+3]]){
@@ -80,12 +84,37 @@ try {
     }
     control();
   });
+  await drive();
+  await page.locator('#gp[data-phase="qualified"]').waitFor({timeout:90000});
+  const grid=await page.locator("#gpSummary li").allInnerTexts();
+  assert.equal(grid.length,8);
+  const slot=1+grid.findIndex(t=>t.includes("YOU"));
+  assert(slot>0 && slot<6,"clean lap should earn a front grid spot, got "+slot);
+  assert.match(await el("gpStatus").innerText(),new RegExp("P"+slot));
+  await shot("gp-qualified",390,844);
+  await shot("gp-qualified",1440,900);
+  await click("gpRace");
+  await phase("lights");
+  assert.equal(await el("gpPlace").innerText(),"P"+slot+" / 8");
+  assert.equal(await el("gpLap").innerText(),"LAP 1 / 3");
+  assert.equal(await el("gpSpeed").innerText(),"0");
+  await click("gpPause");
+  await click("gpRestart");
+  await phase("qualified");
+  assert.deepEqual(await page.locator("#gpSummary li").allInnerTexts(),grid);
+  await click("gpRace");
+  await drive();
   await page.locator('#gp[data-phase="flag"]').waitFor({timeout:120000});
   assert.equal(await page.locator("#gpSummary .lapRow").count(),3);
   assert.equal(await page.locator("#gpSummary li").count(),8);
   assert.match(await el("gpSummary").innerText(),/YOU/);
   assert.match(await el("gpSummary").innerText(),/Fastest/);
   await shot("gp-finish",390,844);
+  await click("gpRestart");
+  await phase("grid");
+  await click("gpStart");
+  await phase("lights");
+  await click("gpPause");
   await click("gpQuit");
   assert.deepEqual(errors,[]);
   console.log("Circuit race grid, sound, controls, pause, restart, touch, three laps and flag order passed");

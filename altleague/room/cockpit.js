@@ -37,7 +37,8 @@ function makeCockpit(c){
     }
     c.restore();
   }
-  function rim(p,wheelY,enlarge){
+  function rim(s,wheelY,enlarge){
+    const p=s.player;
     c.save();c.translate(0,wheelY);c.scale(enlarge,enlarge);c.rotate(p.wheel*.64);
     // Flattened yoke, shift LEDs and the steering wheel LCD.
     box(-196,-92,392,209,35,"#070911");
@@ -54,7 +55,7 @@ function makeCockpit(c){
     label(p.gear,0,15,68);
     label(Math.round(p.speed*3.6),-63,-9,27);
     label("KM/H",-63,11,11,"#90c9da");
-    label("L"+Math.min(3,p.times.length+1),65,-12,22,"#85e1ff");
+    label(s.targets?"Q":"L"+Math.min(s.laps,p.times.length+1),65,-12,22,"#85e1ff");
     label(p.manual?"MAN":"AUTO",64,10,12);
     fill(c,"#213748",-90,25,180,7);
     fill(c,p.deployed?"#42eeff":"#bafe43",-90,25,180*p.energy,7);
@@ -142,7 +143,7 @@ function makeCockpit(c){
     c.restore();
     label("A L T L E A G U E",0,126,18);
     box(-310,519,620,710,108,"#080b10");
-    rim(p,wheelY,enlarge);
+    rim(s,wheelY,enlarge);
     for(const {r,gap} of field) if(Math.abs(gap)<4.8 && Math.abs(r.lane-p.lane)<5){
       const x=r.lane>p.lane?1:-1;
       shape(c,"#ff9a31",[492*x,310,532*x,340,492*x,370]);

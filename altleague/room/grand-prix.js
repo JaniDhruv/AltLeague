@@ -55,15 +55,47 @@ const grandPrix=(()=>{
     const p=sample(d),q=sample(d+spacing),t=wrap(d,spacing)/spacing;
     return {x:p.x+(q.x-p.x)*t-p.dy*lane,y:p.y+(q.y-p.y)*t+p.dx*lane,dx:p.dx,dy:p.dy};
   }
-  function grid(tyre="medium",mode="assisted"){
-    const cars=["SOL","VALE","JIN","LUX","REY","YOU","FOX","KAI"].map((name,i)=>({
-      name,color:["#ff6746","#42e3ef","#b586ff","#ffca44","#f969ac","#bcff38","#35f5a4","#64a7ff"][i],
-      tyre:i===5?tyre:i%2?"soft":"medium",distance:-i*7,lane:i%2?2.25:-2.25,
-      pace:.945-i*.014,speed:0,lateral:0,contact:0,times:[],lastLine:0,finish:null
-    }));
-    if(mode==="driver") Object.assign(cars[5],{heading:0,wheel:0,gear:1,manual:false,rpm:4000,
+  function car(name,color,tyre,pace){
+    return {name,color,tyre,pace,distance:0,lane:0,speed:0,lateral:0,contact:0,
+      times:[],lastLine:0,finish:null};
+  }
+  function playerCar(tyre,mode){
+    const player=car("YOU","#bcff38",tyre,1);
+    if(mode==="driver") Object.assign(player,{heading:0,wheel:0,gear:1,manual:false,rpm:4000,
       shiftTime:0,energy:.68,deployed:false,impact:0,cornerForce:0,acceleration:0});
-    return {cars,player:cars[5],elapsed:0,finished:false,mode};
+    return player;
+  }
+  function solo(player,mode){
+    return {player,cars:[player],mode,elapsed:0,finished:false,laps:1};
+  }
+  // Simulate one traffic-free standing start per rival. Rank at HUD precision.
+  const hundredths=t=>Math.round(t*100)/100;
+  let rivals;
+  function benchmarks(){
+    return rivals??=[
+      car("SOL","#ff6746","medium",.945), car("VALE","#42e3ef","soft",.931),
+      car("JIN","#b586ff","medium",.917), car("LUX","#ffca44","soft",.903),
+      car("REY","#f969ac","medium",.889), car("FOX","#35f5a4","medium",.861),
+      car("KAI","#64a7ff","soft",.847)
+    ].map(entry=>{
+      const trial=solo({...entry,times:[]},"computer");
+      while(!trial.finished && trial.elapsed<180) step(trial,{},1/60);
+      if(!trial.finished) throw new Error("Rival failed to qualify");
+      return {...entry,qualifyingTime:hundredths(trial.player.finish)};
+    }).sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
+  }
+  function qualifying(tyre="medium",mode="assisted"){
+    const targets=benchmarks().map(c=>c.qualifyingTime);
+    return {...solo(playerCar(tyre,mode),mode),targets};
+  }
+  function grid(tyre="medium",mode="assisted",lapTime=Infinity){
+    const player=playerCar(tyre,mode);
+    player.qualifyingTime=hundredths(lapTime);
+    const cars=benchmarks().map(c=>({...c,times:[]}));
+    cars.push(player);
+    cars.sort((a,b)=>a.qualifyingTime-b.qualifyingTime);
+    cars.forEach((c,i)=>{c.distance=-7*i;c.lane=i%2?2.25:-2.25;});
+    return {cars,player,elapsed:0,finished:false,mode,laps};
   }
   const grip=c=>c.tyre==="soft"?1.055-.041*Math.max(0,c.distance/length):1-.009*Math.max(0,c.distance/length);
   const gap=(a,b)=>wrap(b.distance-a.distance+length/2,length)-length/2;
@@ -122,7 +154,7 @@ const grandPrix=(()=>{
     }
   }
   function advance(s,c,input,dt){
-    const trackHere=sample(c.distance),traction=grip(c),human=c===s.player;
+    const trackHere=sample(c.distance),traction=grip(c),human=c===s.player && s.mode!=="computer";
     const speedLimit=trackHere.limit*traction;
     let steer=Number(!!input.right)-Number(!!input.left),gas=input.gas,brake=input.brake;
     let ahead=null,nearest=46;
@@ -181,10 +213,10 @@ const grandPrix=(()=>{
       const crossing=s.elapsed-Math.min(dt,(c.distance-line)/Math.max(.001,c.speed));
       c.times.push(crossing-c.lastLine);
       c.lastLine=crossing;
-      if(c.times.length===laps) c.finish=crossing;
+      if(c.times.length===s.laps) c.finish=crossing;
     }
     s.finished=s.player.finish!==null;
   }
-  return {grid,step,shift,sample,pose,gap,grip,order,track,length,laps,spacing};
+  return {grid,qualifying,step,shift,sample,pose,gap,grip,order,track,length,laps,spacing};
 })();
 if(typeof module!=="undefined") module.exports=grandPrix;

@@ -94,7 +94,9 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 On Discover, **Cockpit race** opens Harbour Circuit. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
 
-Pick soft tyres for extra grip early or mediums for a steadier three laps. You start sixth in the lime car. Hold the throttle through the lights to launch when they go out.
+Pick soft tyres for extra grip early or mediums for a steadier three laps. Both views open with **Start qualifying**. Hold the throttle through the lights to launch when they go out. Drive one timed solo lap from a standing start. The board shows the time to beat for pole.
+
+Seven simulated rivals each set a solo time under the same start procedure. Times are ranked to the displayed hundredth of a second. An existing time wins a tie. Check your highlighted grid slot from P1 to P8, then choose **Start race** or **Retry qualifying**. The three-lap race starts on fresh tyres of your selected compound with the same controls and a reset clock. Restarting a paused race keeps the grid. After the finish, **New qualifying** begins a fresh attempt.
 
 | Control | Keyboard | Touch |
 | --- | --- | --- |

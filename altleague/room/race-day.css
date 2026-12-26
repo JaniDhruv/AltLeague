@@ -52,7 +52,13 @@ body:has(#gp[open]) {overflow:hidden}
 #gpSummary ol {font:700 13px/1.65 var(--mono);padding-left:24px}
 #gpSummary li span {float:right;color:#cad1dc}
 #gpGear {color:var(--lime);font-size:14px}
-#gp[data-phase=flag] #gpTools,#gp[data-phase=pause] #gpTools {display:none}
+#gp[data-phase=flag] #gpTools,#gp[data-phase=pause] #gpTools,#gp[data-phase=qualified] #gpTools {display:none}
+#gp[data-phase=qualified] #gpSummary ol {padding:0;list-style:none;counter-reset:slot}
+#gp[data-phase=qualified] #gpSummary li {counter-increment:slot;padding:4px 10px;border-left:3px solid currentColor;margin:3px 0;background:#090e19}
+#gp[data-phase=qualified] #gpSummary li:before {content:"P" counter(slot);color:#c2cde0;margin-right:16px}
+#gp[data-phase=qualified] #gpSummary li.you {background:#bcff3817;outline:1px solid currentColor}
+#gp[data-phase=qualified] .actions {gap:8px;margin-top:16px}
+#gpRace {flex:1 0 auto}
 @media(max-width:810px){
   #enterGP {font-size:13px;padding:12px 9px;margin-left:4px}
   #startDash {font-size:14px}

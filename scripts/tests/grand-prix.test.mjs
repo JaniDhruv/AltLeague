@@ -10,7 +10,7 @@ const run=(s,input,seconds)=>{
 test("closed circuit with a real grid and advance braking zones",()=>{
   const s=gp.grid("medium");
   assert.equal(s.cars.length,8);
-  assert.equal(gp.order(s).indexOf(s.player),5);
+  assert.equal(gp.order(s).indexOf(s.player),7); // No qualifying time.
   assert.deepEqual(gp.sample(0),gp.sample(gp.length));
   assert(gp.length>1400);
   assert(gp.track.some(p=>p.target<38));
@@ -19,6 +19,63 @@ test("closed circuit with a real grid and advance braking zones",()=>{
   run(s,{},1);
   assert.equal(s.player.speed,0);
   assert(s.cars[0].distance>0);
+});
+
+test("one solo qualifying lap earns a fresh race grid in either view",()=>{
+  for(const mode of ["driver","assisted"]){
+    const q=gp.qualifying("soft",mode),p=q.player;
+    assert.deepEqual(q.cars,[p]);
+    assert.equal(p.distance,0);
+    assert.equal(q.targets.length,7);
+    for(let i=0;i<60*150 && !q.finished;i++){
+      const bend=gp.sample(p.distance+5),target=bend.target*.96;
+      const steer=bend.curve*p.speed**2/28-p.lane*.15-p.heading*2;
+      gp.step(q,{steer,gas:p.speed<target,brake:p.speed>target+2},dt);
+    }
+    assert(q.finished);
+    assert.deepEqual(p.times,[p.finish]);
+    const race=gp.grid("soft",mode,p.finish);
+    assert.equal(race.player.tyre,"soft");
+    assert.equal(race.player.speed,0);
+    assert.equal(race.elapsed,0);
+    assert.deepEqual(race.player.times,[]);
+    if(mode==="driver")assert.equal(race.player.energy,.68);
+    assert.equal(race.cars.indexOf(race.player),q.targets.filter(t=>t<=race.player.qualifyingTime).length);
+  }
+});
+
+test("the timed lap can earn every slot and keeps rival identities and stagger intact",()=>{
+  const {targets}=gp.qualifying();
+  assert(targets.every((t,i)=>Number.isFinite(t) && t>0 && (!i || t>targets[i-1])));
+  const rivals=s=>s.cars.filter(c=>c!==s.player).map(c=>[c.name,c.tyre,c.pace,c.color]);
+  const original=rivals(gp.grid());
+  for(let slot=0;slot<8;slot++){
+    const lap=slot===0?targets[0]-1:targets[slot-1]; // Existing time wins a tie.
+    const s=gp.grid("medium","driver",lap);
+    assert.equal(gp.order(s).indexOf(s.player),slot);
+    assert.deepEqual(rivals(s),original);
+    assert.equal(s.player.gear,1);
+    assert.equal(s.player.name,"YOU");
+    s.cars.forEach((c,i)=>{
+      assert.equal(c.distance,-7*i);
+      assert.equal(c.lane,i%2?2.25:-2.25);
+    });
+  }
+});
+
+test("qualifying rewards controlled braking over holding the throttle",()=>{
+  function slot(flat){
+    const q=gp.qualifying(),p=q.player;
+    for(let i=0;i<60*150 && !q.finished;i++){
+      const target=gp.sample(p.distance).target*gp.grip(p);
+      gp.step(q,{gas:flat||p.speed<=target,brake:!flat&&p.speed>target+1},dt);
+    }
+    assert(q.finished);
+    const race=gp.grid("medium","assisted",p.finish);
+    return race.cars.indexOf(race.player)+1;
+  }
+  assert.equal(slot(false),1);
+  assert.equal(slot(true),8);
 });
 
 test("manual braking, steering, draft and loss of grip have consequences",()=>{
@@ -66,7 +123,9 @@ test("contact costs speed and a clear lane permits a pass",()=>{
 
 test("braking for the apex beats holding the throttle and the field can be beaten",()=>{
   function finish(flat){
-    const s=gp.grid(),p=s.player;
+    // Keep the original midfield overtaking challenge, now earned by time.
+    const s=gp.grid("medium","assisted",gp.qualifying().targets[4]),p=s.player;
+    assert.equal(s.cars.indexOf(p),5);
     for(let i=0;i<60*300 && !s.finished;i++){
       const target=gp.sample(p.distance).target*gp.grip(p);
       gp.step(s,{gas:flat||p.speed<=target,brake:!flat&&p.speed>target+1},dt);
