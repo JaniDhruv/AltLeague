@@ -173,6 +173,7 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 - [x] **R39 — Driver preparation and camera handoff.** Take the player from the garage to qualifying.
 - [x] **R39.1 — Grip correction.** Wrap both hands behind the rim and keep thumbs on the controls.
 - [x] **R40 — Engineer radio.** Trigger original calls from real game events.
+- [x] **R40.1 — Incident radio.** Distinguish contact ahead, contact from behind, wall strikes and trips off track. Keep the existing physics, timing and scoring.
 - [x] **R41 — Finish and team reactions.** Stage the podium or a quiet debrief according to the result.
 - [x] **R41.1 — Race suit fit.** Keep the podium and debrief suits continuous through bends and the trophy lift.
 - [x] **R42 — Interview.** Ask about the actual drive and respond to the player's choice.

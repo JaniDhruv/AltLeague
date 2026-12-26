@@ -1,5 +1,11 @@
 # Task completion log
 
+## R40.1 — Incident radio
+
+`node --test scripts/tests/radio.test.mjs` first failed on four missing incident behaviours. Added a rear-contact observation to the existing collision check, six original spoken cues and a short delay for track excursions. All 11 radio tests passed, including real forward and rear collisions and a complete race comparison with radio enabled and disabled. The existing speed response, timing, points and classifications are unchanged. No race rules were added.
+
+Rebuilt with `python -m altleague.race_room` and ran `node scripts/check-radio.mjs` in Chrome. Reviewed the six recorded lines, the encoded join, the on-track mix, and portrait and landscape captions. All six new offsets played without overlap. Urgent messages can cut short a position update. Closely spaced incidents share a cooldown. The [radio notes](harbour-weekend.md#r401-incident-calls) describe the source and playback.
+
 ## R42 — Post-race interview
 
 `node --test scripts/tests/interview.test.mjs` first failed because the interview module was missing, then the presenter test failed on the missing pose. `node scripts/check-finish.mjs --interview` failed on the missing interview control. Added five result branches, two responses per question, captioned speech, a presenter and a camera operator. The first screenshots showed a cropped camera and short jacket. Added failing checks for framing, jacket length and the microphone returning from the listening pose. All five interview tests now pass, covering all 64 grid and finish pairs.

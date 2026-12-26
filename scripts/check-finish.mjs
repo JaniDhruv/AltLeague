@@ -79,7 +79,7 @@ try {
     window.voices=[];
     const start=AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start=function(...args){
-      if(this.buffer?.duration>59)voices.push(args[1]);
+      if(Math.abs(this.buffer?.duration-60)<.1)voices.push(args[1]);
       return start.apply(this,args);
     };
   });

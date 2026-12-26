@@ -104,6 +104,8 @@ Select **Sound off** to hear Rio. The briefing and race share that setting. With
 
 **Team radio** works in both routes and cameras. Rio confirms the grid spot you earned, calls the start and final lap, reacts to passes that stick and responds to your finish. The engine and crowd soften while Rio speaks. Captions stay on when muted or when the browser blocks audio. Tap **Radio** (the headset on small screens) to turn off both calls and radio captions while keeping driving sounds. The game remembers that choice locally. Pausing cancels the current message.
 
+Rio also calls contact with the car ahead or a hit from behind. During qualifying and the race, listen for wall contact and advice on rejoining after running wide. Brief trips over the edge stay quiet. These calls add no time penalties or lap deletions.
+
 Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings. Exiting and reopening clears the session and restores the cockpit, automatic gearbox and medium tyres. The saved difficulty and steering assist still apply.
 
 Choose the opposition before qualifying. **Medium** is the initial setting. The pole target updates with each tier. All eight cars use the same grip, steering, gear changes and collision physics.

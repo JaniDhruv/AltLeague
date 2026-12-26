@@ -46,7 +46,9 @@
   function syncRadio(position){
     const session=s.targets && phase==="drive"?"solo":phase;
     const now=performance.now()/1000;
-    const call=nextCall({phase:session,position,lap:s.player.times.length+1,enabled:radioOn},now);
+    const {times,contact,rearContact,impact,off}=s.player;
+    const call=nextCall({phase:session,position,lap:times.length+1,enabled:radioOn,
+      contact,rearContact,impact,off},now);
     if(call===currentCall)return;
     clearTimeout(radioTimer);
     currentCall=call;
@@ -310,6 +312,7 @@
   function display(){
     const p=s.player;
     if(s.targets){
+      if(phase==="drive" && !s.finished)syncRadio(1);
       $("gpPlace").textContent="QUALI";
       $("gpLap").textContent="SOLO · 1 LAP";
       if($("gpOrder").dataset.list!=="qualifying"){

@@ -66,6 +66,7 @@ try{
         return advance(s,input,dt);
       }
       s.elapsed+=dt;
+      Object.assign(s.player,{contact:0,rearContact:0,impact:0,off:false},window.incident);
       s.player.distance=0;
       let slot=0;
       for(const car of s.cars)if(car!==s.player)car.distance=(rank-1.5-slot++)*10;
@@ -144,6 +145,25 @@ try{
   await call("start");
   await page.waitForTimeout(4000);
   await page.setViewportSize({width:1280,height:800});
+  const incidents=[
+    ["contact",{contact:.33}],["rear",{rearContact:.33}],
+    ["wall",{impact:.65,off:true}],["off",{off:true}],
+    ["wallAgain",{impact:.65,off:true}],["offAgain",{off:true}]
+  ];
+  for(const [id,event] of incidents){
+    await page.evaluate(event=>window.incident=event,event);
+    await call(id);
+    assert.equal(await page.evaluate(()=>live.size),1);
+    if(id==="wall")await inspectHud(320,640);
+    if(id==="off")await inspectHud(844,390);
+    await page.waitForTimeout(2850);
+    await page.evaluate(()=>window.incident=null);
+    await page.waitForTimeout(1100);
+    await silent();
+  }
+  const offsets=await page.evaluate(()=>plays.slice(-6).map(p=>p.offset));
+  assert.deepEqual(offsets,[45.12,48.12,51.12,57.12,54.12,60.12]);
+  await page.setViewportSize({width:1280,height:800});
   await page.evaluate(()=>window.finalLap=true);
   await call("last");
   await page.waitForTimeout(2700);
@@ -196,5 +216,5 @@ try{
   assert(await page.evaluate(()=>window.failedDecode));
   assert.equal(await el("gpSound").getAttribute("aria-pressed"),"true");
   assert.deepEqual(errors,[]);
-  console.log("Radio passed earned grid, lights, pass, repass, pause, mute, last lap, finish and exit.",plays);
+  console.log("Radio passed grid, start, pass, repass, pause, mute, six incident calls, last lap, finish and exit.",plays);
 }finally{await browser.close();}

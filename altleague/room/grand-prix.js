@@ -198,6 +198,8 @@ const grandPrix=(()=>{
     c.braking=!!controls.brake;
     c.off=Math.abs(c.lane)>6;
     c.contact=Math.max(0,c.contact-dt);
+    // Observation only. The existing slowdown applies to the trailing car.
+    if(c.rearContact)c.rearContact=Math.max(0,c.rearContact-dt);
     pilot(c,controls,dt,trackHere.curve,traction);
   }
   function step(s,input,dt){
@@ -217,6 +219,7 @@ const grandPrix=(()=>{
       behind.distance-=5.05-Math.abs(delta);
       behind.speed=Math.min(behind.speed,front.speed*.91);
       behind.contact=.33;
+      if(front===s.player)front.rearContact=.33;
     }
     s.elapsed+=dt;
     for(const c of s.cars){
