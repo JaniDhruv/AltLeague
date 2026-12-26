@@ -1,5 +1,9 @@
 # Task completion log
 
+## R20 — Circuit race simulation
+
+Red on missing grand-prix.js. Ran node --test scripts/tests/grand-prix.test.mjs. Six checks passed including the three-lap classification, steering, off-track drag, contact, slipstream, tyre grip and a controlled race against full throttle. This simplified simulation uses no historical timing.
+
 ## R19 — Repository guide
 
 Checked the Imola P2 example, five title changes and timing coverage against the Race Room payload. Verified local README links, anchors and screenshots. Ran python -m altleague.replay with no mismatches, python -m altleague.demo and node scripts/verify-season.mjs with all 182 choices matching.

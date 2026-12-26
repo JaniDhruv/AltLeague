@@ -132,6 +132,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R19 — Repository guide.** Show the current fan experience and document the two offline builds.
 
+- [x] **R20 — Circuit race simulation.** Model a grid start, cornering, tyre compounds, opponents and timed laps on an original course.
+
 Additional work requiring separate evidence or infrastructure
 
 - [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.
