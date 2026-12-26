@@ -94,7 +94,9 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 On Discover, find **Harbour Circuit** below Final Straight. **Race weekend** follows the car into the bay for six seconds before Rio Vega's eight-second briefing. Choose **Meet Rio** to go directly to the briefing or **Skip to setup** to bypass both scenes. Escape also takes you to setup.
 
-Select **Ready · Qualifying** to watch the mechanic lower the car. From inside the helmet, you tighten the cuff, close the visor and take the wheel. **Skip to lights** cuts to your chosen camera. Escape or losing focus during preparation returns you to setup. The lap clock stays stopped until lights out.
+Choose **Free practice** for a timed solo lap or **Ready · Qualifying** to go straight to qualifying. The mechanic lowers the car before your first drive. From inside the helmet, you tighten the cuff, close the visor and take the wheel. **Skip to lights** cuts to your chosen camera. Escape or losing focus during preparation returns you to setup. The lap clock stays stopped until lights out.
+
+Each practice lap returns you to setup with your last and best times for this visit. Change tyres, camera or assists and repeat, or start qualifying on fresh tyres with a reset clock and battery. Returning to setup from pause discards an incomplete lap. Practice awards no grid position or points. Run `node scripts/check-practice.mjs` to verify the session transitions.
 
 **Direct GP** opens setup immediately. Choose **Start qualifying** to earn your place in one lap or **Skip qualifying** to draw a random P1–P8 start. Each spot has the same chance. The draw shows all eight cars in starting order with red S for soft tyres and yellow M for mediums. Choose **Start race** to go to the lights. Restarting a paused race keeps the draw. **Back to setup** lets you qualify or draw again. **Take the wheel** still starts the separate Final Straight arcade game.
 

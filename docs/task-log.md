@@ -1,5 +1,9 @@
 # Task completion log
 
+## R46 — Free practice
+
+`node scripts/check-practice.mjs` first failed on the missing practice entry. Rebuilt with `python -m altleague.race_room` and verified the weekend path in Chrome. Renamed the test clock input to avoid the historical lap slider's window property. Staged crossings tested a discarded lap, two completed laps, camera and tyre changes, the best lap, a fresh qualifying start, leaving and skipping practice. Reviewed the 390 px setup capture. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 94.
+
 ## R45 — Race weekend and Direct GP
 
 Direct GP lets the player draw P1–P8 or qualify. A draw preserves rival order and uses a staggered grid with tyre badges. It has no player qualifying time or qualifying radio praise. A paused race restarts from the same grid. Race weekend still requires the timed lap. Difficulty, physics, timing and points are unchanged.

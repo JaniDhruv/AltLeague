@@ -34,7 +34,7 @@ Verstappen takes the title by one point without scoring another point himself. M
 | [Drivers](docs/race-room.md#rivalries-and-teams) | Compare rivals across all 30 scoring sessions, see who contributed each team’s points and save a season recap. |
 | [Multiverse](docs/race-room.md#timeline-tree) | Hunt for the five title changes, fork a timeline or try double points at Abu Dhabi. |
 | [Final Straight](docs/race-room.md#final-straight) | Draft, steer and boost past a rival at Zandvoort, Imola or Monaco. Take your arcade finish into a what-if. |
-| [Harbour Circuit](docs/race-room.md#harbour-circuit) | Choose **Race weekend** for the garage briefing and qualifying, or **Direct GP** to qualify or draw a random P1–P8 start. Race seven rivals with Rio Vega on the radio. After the podium or garage debrief, give Kai Mercer a [post-race interview](docs/harbour-weekend.md#r42-interview) about your drive. |
+| [Harbour Circuit](docs/race-room.md#harbour-circuit) | Choose **Race weekend** for the garage briefing, optional practice and qualifying, or **Direct GP** to qualify or draw a random P1–P8 start. Race seven rivals with Rio Vega on the radio. After the podium or garage debrief, give Kai Mercer a [post-race interview](docs/harbour-weekend.md#r42-interview) about your drive. |
 | [Daily grid](docs/race-room.md#daily-grid) and [Predict the past](docs/race-room.md#predict-the-past) | Solve three daily puzzles or call which driver will be ahead five laps later. |
 
 <details>

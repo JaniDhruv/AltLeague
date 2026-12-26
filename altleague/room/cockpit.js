@@ -58,7 +58,7 @@ function makeCockpit(c){
     label(p.gear,0,15,68);
     label(Math.round(p.speed*3.6),-63,-9,27);
     label("KM/H",-63,11,11,"#90c9da");
-    label(s.targets?"Q":"L"+Math.min(s.laps,p.times.length+1),65,-12,22,"#85e1ff");
+    label(s.practice?"FP":s.targets?"Q":"L"+Math.min(s.laps,p.times.length+1),65,-12,22,"#85e1ff");
     label(p.manual?"MAN":"AUTO",64,10,12);
     fill(c,"#213748",-90,25,180,7);
     fill(c,p.deployed?"#42eeff":"#bafe43",-90,25,180*p.energy,7);

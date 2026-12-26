@@ -15,6 +15,7 @@
   let tyre="medium",s,phase,overhead,visor,last,frame,lights,carry;
   let driver=true,paddles=false,previousButtons=[],heldPad=new Set();
   let prepared=false;
+  let lastPractice,bestPractice;
   const needsPrep=()=>dialog.dataset.route==="weekend" && !prepared;
   const gamepad=()=>Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
   const pressed=button=>button.pressed || button.value>.05;
@@ -84,7 +85,7 @@
   function showPhase(next,position){
     phase=dialog.dataset.phase=next;
     if(phase!=="flag")$("gpTrack").setAttribute("aria-label",phase==="preparation"?
-      "Driver preparing for qualifying":(driver?"Cockpit":"Overhead")+" view of Harbour Circuit");
+      "Driver preparing for "+(s.practice?"practice":"qualifying"):(driver?"Cockpit":"Overhead")+" view of Harbour Circuit");
     $("gpResultCall").hidden=true;
     if(next!=="flag"){
       press.close();
@@ -103,7 +104,7 @@
     $("gpResume").hidden=phase!=="pause";
     $("gpRace").hidden=phase!=="qualified";
     $("gpRestart").textContent=phase==="pause" && !s.targets?"Restart race":
-      s.drawnSlot?"Back to setup":phase==="flag"?"New qualifying":"Retry qualifying";
+      s.practice || s.drawnSlot?"Back to setup":phase==="flag"?"New qualifying":"Retry qualifying";
     sound.update(phase,audio());
     syncRadio(position??gp.order(s).indexOf(s.player)+1);
     last=null;
@@ -129,9 +130,11 @@
     $("gpPace").textContent=presets[difficulty].pace;
     const weekend=dialog.dataset.route==="weekend";
     $("gpDraw").hidden=weekend;
+    $("gpPractice").hidden=!weekend;
     $("gpStart").textContent=needsPrep()?"Ready · Qualifying ▶":"Start qualifying ▶";
-    $("gpFormat").textContent=weekend?"One solo lap sets your grid spot. Seven rivals. Three laps.":
-      "Three laps. Seven rivals. Draw a grid spot or earn it in one lap.";
+    $("gpFormat").textContent=!weekend?"Three laps. Seven rivals. Draw a grid spot or earn it in one lap.":
+      lastPractice?"Practice "+duration(lastPractice)+" · Best "+duration(bestPractice):
+      "Practise as often as you like. One qualifying lap sets the grid for three race laps.";
     $("gpStage").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+"  /  "+levelName().toUpperCase();
     $("gpSession").textContent=(weekend?"RACE WEEKEND":"DIRECT GP")+" / "+levelName();
     $("meetEngineer").textContent=weekend?"Replay briefing ↻":"Meet engineer ↗";
@@ -159,9 +162,9 @@
     }
     if(!active())return;
     showPhase("pause");
-    $("gpStatus").textContent=s.targets?"Qualifying paused":"Race paused";
+    $("gpStatus").textContent=s.practice?"Practice paused":s.targets?"Qualifying paused":"Race paused";
     $("gpSummary").innerHTML="<p>"+levelName()+" · Steering assist "+s.assist+"</p><p>W / ↑ gas · S / ↓ brake · A / D or ← / → to steer</p><p>Match the target speed. Brake on red, ease off on amber and accelerate on green. "+
-      (s.targets?"Beat "+time(s.targets[0])+" for pole.":"Follow a rival to draft, then pull alongside before contact.")+"</p>";
+      (s.practice?"Return to setup to discard this lap.":s.targets?"Beat "+time(s.targets[0])+" for pole.":"Follow a rival to draft, then pull alongside before contact.")+"</p>";
     $("gpSummary").innerHTML+="<p>Space deploys ERS on throttle. Brake to recharge. "+
       (paddles?"Q downshifts and E upshifts.":"The gearbox shifts automatically.")+"</p>";
     $("gpResume").focus();
@@ -288,6 +291,14 @@
     press.open(result);
   };
   function finish(){
+    if(s.practice){
+      lastPractice=s.player.finish;
+      bestPractice=Math.min(bestPractice,lastPractice);
+      grid();
+      $("gpGrid").scrollTop=0;
+      $("gpStart").focus({preventScroll:true});
+      return;
+    }
     if(s.targets)return startingGrid(s.player.finish);
     result=ceremony.snapshot(gp.classify(s),s.cars.indexOf(s.player)+1,tyre);
     const {rows,position}=result;
@@ -329,11 +340,12 @@
     const p=s.player;
     if(s.targets){
       if(phase==="drive" && !s.finished)syncRadio(1);
-      $("gpPlace").textContent="QUALI";
+      $("gpPlace").textContent=s.practice?"PRACTICE":"QUALI";
       $("gpLap").textContent="SOLO · 1 LAP";
-      if($("gpOrder").dataset.list!=="qualifying"){
-        $("gpOrder").dataset.list="qualifying";
-        $("gpOrder").innerHTML='<div style="--paint:var(--lime)">Pole <span>'+time(s.targets[0])+'</span></div>';
+      const target=s.practice?"Best <span>"+(lastPractice?time(bestPractice):"—"):"Pole <span>"+time(s.targets[0]);
+      if($("gpOrder").dataset.list!==target){
+        $("gpOrder").dataset.list=target;
+        $("gpOrder").innerHTML='<div style="--paint:var(--lime)">'+target+'</span></div>';
       }
     }else raceBoard();
     const target=gp.sample(p.distance).target*gp.grip(p);
@@ -410,6 +422,7 @@
     if(dialog.open)return;
     dialog.dataset.route=route;
     prepared=false;
+    lastPractice=null;bestPractice=Infinity;
     dialog.showModal();
     driver=true;tyre="medium";paddles=false;
     overhead??=harbourView($("gpTrack"),$("gpMap"));
@@ -491,13 +504,17 @@
   $("gpDraw").onclick=()=>{
     if(phase==="grid" && dialog.dataset.route==="quick")startingGrid(null);
   };
-  $("gpStart").onclick=()=>{
+  $("gpPractice").onclick=()=>startSolo(true);
+  $("gpStart").onclick=()=>startSolo(false);
+  function startSolo(practice){
     if(phase!=="grid")return;
+    if(practice && dialog.dataset.route!=="weekend")return;
+    s.practice=practice;
     if(!needsPrep() || reduced())return launch();
     showPhase("preparation");
     $("gpSkip").focus({preventScroll:true});
     frame=requestAnimationFrame(prepareTick);
-  };
+  }
   $("gpSkip").onclick=()=>{if(phase==="preparation")launch();};
   $("gpRace").onclick=()=>{if(phase==="qualified")launch();};
   $("gpResume").onclick=()=>{if(phase==="pause")launch();};

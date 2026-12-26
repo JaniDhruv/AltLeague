@@ -185,7 +185,7 @@ Follow the [driving plan and acceptance checks](harbour-racing.md) one task at a
 
 - [x] **R44 — Plan.** Define the two routes, visual language and simulation stages.
 - [x] **R45 — Race weekend and Direct GP.** Offer qualifying or a random starting slot in Direct GP. Confirm the grid before launch.
-- [ ] **R46 — Free practice.** Add an optional repeatable session before weekend qualifying.
+- [x] **R46 — Free practice.** Add an optional repeatable session before weekend qualifying.
 - [ ] **R47 — Live sector timing.** Track splits, field and personal bests, colour cues and lap summaries.
 - [ ] **R48 — Signals and track status.** Show start lights, incident cautions, green and chequered flags.
 - [ ] **R49 — Pit wall.** Add strategy calls, pit entry, tyre changes and safe rejoining.
