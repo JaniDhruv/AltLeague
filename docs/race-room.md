@@ -151,6 +151,8 @@ Choose **Interview** from either screen to meet Kai Mercer. The question depends
 
 After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. Add `--weekend` to enter through the garage. Run `node scripts/check-routes.mjs` to compare starts from the full briefing, skip and quick routes. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
 
+The [weekend review](harbour-weekend.md#r43-weekend-review) covers offline playback, both entry routes, focus recovery and frame pacing. Run `node scripts/check-harbour.mjs` to repeat the six route and screen-size combinations, including the interviews. Run `node scripts/check-visor.mjs` to check the cockpit view down the starting straight.
+
 ## Paddock studio
 
 The catalogue joins 2025 season entrant records to chassis, engines, drivers and countries in the same pinned F1DB archive as Core. The driver number and constructor for each round come from the race entry. No additional download is required.

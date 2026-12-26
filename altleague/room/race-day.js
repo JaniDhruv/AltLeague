@@ -83,6 +83,8 @@
   };
   function showPhase(next,position){
     phase=dialog.dataset.phase=next;
+    if(phase!=="flag")$("gpTrack").setAttribute("aria-label",phase==="preparation"?
+      "Driver preparing for qualifying":(driver?"Cockpit":"Overhead")+" view of Harbour Circuit");
     $("gpResultCall").hidden=true;
     if(next!=="flag"){
       press.close();
@@ -204,6 +206,7 @@
   function timingBoard(fallback=false){
     stopFilm();
     press.close();
+    $("gpTrack").setAttribute("aria-label","Harbour Circuit results");
     $("gpResult").hidden=false;
     canReplay=!fallback;
     $("gpReplayFinish").hidden=fallback;
@@ -227,6 +230,8 @@
     if(!dialog.open || phase!=="flag" || !result)return;
     stopFilm();
     dialog.dataset.finish=result.kind;
+    $("gpTrack").setAttribute("aria-label",result.kind==="garage"?
+      "Post-race garage debrief":"Harbour Circuit podium");
     $("gpSummary").hidden=$("gpReplayFinish").hidden=true;
     $("gpTiming").hidden=$("gpFinishDetail").hidden=false;
     const me=result.rows[result.position-1],won=result.position===1;
@@ -269,6 +274,7 @@
     clearTimeout(radioTimer);
     sound.update("interview",audio());
     $("gpResult").hidden=true;
+    $("gpTrack").setAttribute("aria-label","Post-race interview with Kai Mercer");
     press.open(result);
   };
   function finish(){

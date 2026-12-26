@@ -177,7 +177,7 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 - [x] **R41 — Finish and team reactions.** Stage the podium or a quiet debrief according to the result.
 - [x] **R41.1 — Race suit fit.** Keep the podium and debrief suits continuous through bends and the trophy lift.
 - [x] **R42 — Interview.** Ask about the actual drive and respond to the player's choice.
-- [ ] **R43 — Rehearse and polish.** Verify both routes, accessibility, media and performance.
+- [x] **R43 — Rehearse and polish.** Verify both routes, accessibility, media and performance. See the [weekend review](harbour-weekend.md#r43-weekend-review).
 
 ### Driving simulation backlog (deferred)
 

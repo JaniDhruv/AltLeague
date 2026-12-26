@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R42 post-race interviews available · Next task R43.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. Both routes offer an interview after the race. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**Harbour Circuit weekend · R43 reviewed.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. Both routes offer an interview after the race. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -156,6 +156,36 @@ Run `node --test scripts/tests/interview.test.mjs` and rebuild Race Room. Use `n
 **R43 — Rehearse and polish.** Run the entire weekend and quick route offline. Review shot transitions, lip sync, speech clarity, frame pacing, loading, memory after repeated restarts and the fallback for unsupported 3D or missing media. Compare against R35 on the same hardware. Keep driving responsive by stopping scene rendering during laps.
 
 **Done when** both routes pass desktop, portrait and landscape checks with keyboard and touch, captions, mute, reduced motion, focus loss and recovery. Capture one podium and one quiet finish. Record actual measurements, any untested hardware and remaining issues. Update the [Race Room guide](race-room.md#harbour-circuit) and README with the verified experience.
+
+#### R43 weekend review
+
+The offline build passed both routes through qualifying, three laps, the finish, the interview and the timing board. Desktop used keyboard controls and the phone layouts used emulated touch. The full route used cockpit view and sound. Quick race used overhead view and mute. The portrait runs requested reduced motion. Focus loss paused the car and resume continued the same session. No draws from the shared garage and character renderer occurred during driving.
+
+The accessibility check caught the canvas announcing a chase view everywhere. Its label now follows the active camera and post-race scene. A second check counted 3,060 canvas fills per frame on the starting straight. The road now keeps two-metre sections close to the car and combines distant sections while retaining the braking boards, start line and gantry. The isolated test measured 1,039 fills and checked the same rival at 110 distances. The simulation still runs at 60 steps per second.
+
+| Local desktop check | R35 | R43 |
+| --- | ---: | ---: |
+| Standalone file, bytes | 4,805,929 | 6,487,751 |
+| Median of three page loads, ms | 245.4 | 318.5 |
+| First preview click to playing canvas, ms | 605 | 1,116 |
+| Discover frame interval, median / p95 in ms | 16.7 / 16.9 | 16.7 / 16.9 |
+| Briefing frame interval, median / p95 in ms | 16.7 / 16.8 | 16.7 / 16.8 |
+
+The [R35 setup](#r35-recording-and-measurements) and this check used the same Windows laptop with Intel Iris Xe and headless Chrome 159.0.8154.113. The frame figures measure animation callbacks. Startup includes local cache and browser variance. The larger file includes two character voices and the expanded game.
+
+| Qualifying frame interval, median / p95 in ms | Cockpit before | Cockpit after | Overhead after |
+| --- | ---: | ---: | ---: |
+| 1440 × 900 | 50.0 / 66.8 | 33.4 / 50.3 | 16.7 / 17.3 |
+| 390 × 844 | 33.5 / 50.0 | 33.4 / 50.0 | 16.7 / 16.8 |
+| 844 × 390 | 50.1 / 83.4 | 33.3 / 50.2 | 16.7 / 16.9 |
+
+Each sample covers 31 consecutive intervals after resuming qualifying at normal speed. The harness then batches physics steps to finish the race sooner. These are short samples on the starting straight. Physical phones, gamepad hardware and sustained frame rates across a full lap remain unverified.
+
+Across five desktop restarts, the JavaScript heap after garbage collection rose from 24,411,952 to 24,573,540 bytes. The DOM count rose from 5,137 to 5,139 nodes on the first restart and then held steady. All six readings showed 290 listeners and seven canvases. The small heap increase warrants a longer run before drawing conclusions about memory growth. The cockpit still took about twice as long between frames as overhead in this check. An isolated cockpit run varied between 16.7 and 33.4 ms median.
+
+Run `node scripts/check-weekend.mjs --record` for the briefing, fallback and load checks. Run `node scripts/check-visor.mjs` for the straight and `node scripts/check-harbour.mjs` for the six route checks. The latter writes `data/normalized/harbour-review.json` and captures each result locally, including `review-1440-victory.png` and `review-1440-garage.png`.
+
+The first briefing syllable arrived at 2.102 seconds in the desktop recording and 2.100 seconds in portrait. The voice remained clear in both. The briefing uses hand-timed mouth poses and the interview uses approximate sound-level animation. Denied playback retained captions. When WebGL was unavailable the briefing transcript still allowed entry, and the timing board and interview choices remained accessible without their 3D scenes.
 
 ## Implementation and evidence
 

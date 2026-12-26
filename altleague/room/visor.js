@@ -84,11 +84,18 @@ function driverView(canvas){
     for(let d=Math.floor(p.distance/2)*2-4;d<=p.distance+245;d+=2){
       const row=road(d);
       if(d>p.distance+14 && row.dx<.1)break;
+      // At distance the 2 m strips project to less than a pixel vertically.
+      // Group them on fixed world boundaries, retaining landmarks, lights
+      // and braking boards at their exact positions on each lap.
+      const depth=d-p.distance,section=(d+gp.length)%gp.length;
+      const stride=depth<38?2:depth<94 || Math.abs(gp.sample(d).curve)>.01?6:18;
+      if(d%stride && section!==2 && section!==4 && section!==18 &&
+         !signs.has(section) && depth<243)continue;
       visible.push({d,row});
     }
     const cars=s.cars.filter(r=>r!==p && r.finish===null).map(r=>({r,gap:gp.gap(p,r)}));
     for(let i=visible.length-2;i>=0;i--){
-      const {d,row:a}=visible[i],b=visible[i+1].row;
+      const {d,row:a}=visible[i],{d:end,row:b}=visible[i+1];
       if(b.origin.z<.3)continue;
       const n=Math.floor(d/2), stripe=(n%2+2)%2;
       const quad=(l,r,color,lo=0,hi=lo)=>{
@@ -105,13 +112,13 @@ function driverView(canvas){
         quad(6.34*side,6.57*side,"#dfe5ed");
       }
       quad(-6.41,6.41,"rgb("+shade+","+(shade+4)+","+(shade+15)+")");
-      for(const side of [-1,1]){
+      if(d-p.distance<94)for(const side of [-1,1]){
         quad(side*1.25,side*1.75,"#10132225");
         quad(side*4.8,side*5,"#181a261c");
         if(n%6===0)quad(5.81*side,5.94*side,"#d3e0eb");
       }
       if(d%gp.length===2)for(let j=0;j<26;j++)quad(j*.5-6.5,j*.5-6,j%2?"#f9fcff":"#151620");
-      if(n%2===0 && !preview){
+      if((n%2===0 || end-d>2) && !preview){
         const corner=gp.sample(d),lane=Math.max(-2.6,Math.min(2.6,corner.curve*120));
         const delta=p.speed-corner.target*gp.grip(p);
         quad(lane-.13,lane+.13,delta>0?"#ff4840":delta>-6?"#ffe03f":"#acff6baa");
@@ -165,7 +172,7 @@ function driverView(canvas){
       }
       for(const {r,gap} of cars){
         const rear=p.distance+gap-2.45;
-        if(gap<2.6 || rear<d || rear>=d+2)continue;
+        if(gap<2.6 || rear<d || rear>=end)continue;
         const pt=world(rear,r.lane);
         if(pt.z<.8)continue;
         const [x,y,k]=screen(pt);

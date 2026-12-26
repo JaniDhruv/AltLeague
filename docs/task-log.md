@@ -1,5 +1,11 @@
 # Task completion log
 
+## R43 — Weekend rehearsal and polish
+
+`node scripts/check-harbour.mjs` failed on a fixed chase-view label. Updated the race canvas description for cockpit, overhead, preparation, podium, garage, timing and interview. The first rehearsal then passed but measured a 50 ms median desktop cockpit frame interval. `node scripts/check-visor.mjs` failed with 3,060 fills on the straight. Grouped distant road sections and checked for missing boards and cars. The rerun passed at 1,039 fills. Repeated the full rehearsal across six route and viewport combinations, including five desktop restarts, with no character renderer draws during driving. The [weekend review](harbour-weekend.md#r43-weekend-review) records hardware, sample sizes, startup, memory, frame times and limitations.
+
+Ran `python -m altleague.race_room`, `python -m unittest` (60 passed) and `node --test scripts/tests/*.test.mjs` (93 passed). Chrome passed the route, preparation, cockpit, overhead, drive and radio checks. Ran `node scripts/check-gp.mjs` with and without `--weekend`, and `node scripts/check-finish.mjs` with and without `--interview`. Reviewed the two recordings from `node scripts/check-weekend.mjs --record`, the cockpit corner, both finish types and the radio mix. The offline checks include simulated WebGL and audio failures. Physical mobile devices and gamepads remain untested. Captures and the generated HTML stay local.
+
 ## R40.1 — Incident radio
 
 `node --test scripts/tests/radio.test.mjs` first failed on four missing incident behaviours. Added a rear-contact observation to the existing collision check, six original spoken cues and a short delay for track excursions. All 11 radio tests passed, including real forward and rear collisions and a complete race comparison with radio enabled and disabled. The existing speed response, timing, points and classifications are unchanged. No race rules were added.
