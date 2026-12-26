@@ -140,7 +140,24 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R23 — Cockpit race.** Race from the driver's seat with a live steering wheel, mirrors, braking boards and proximity warnings.
 
-Additional work requiring separate evidence or infrastructure
+### Fan experience
+
+- [x] **R24 — Roadmap.** Separate the next fan features from future driving work.
+- [ ] **R25 — Driver cards.** Show team form and let fans pin a driver and pick a result to replay.
+- [ ] **R26 — Paddock.** Browse each team's season by round and follow either side of the garage.
+- [ ] **R27 — GP recap.** Explore the podium and jump from race highlights or a personal feed to the recorded lap.
+
+### Driving simulation backlog (deferred)
+
+Revisit these after the fan experience. They are outside the active work queue.
+
+- [ ] **Race weekends** — practice, qualifying and Grand Prix sessions.
+- [ ] **Pit wall** — engineer radio, strategy calls and tyre changes.
+- [ ] **Race control** — safety cars, flags and penalties.
+- [ ] **Dynamic conditions** — rain, track temperature and evolving grip.
+- [ ] **Full 3D simulation** — detailed circuits, vehicle physics and environmental lighting.
+
+### Additional work requiring separate evidence or infrastructure
 
 - [ ] Verify rights and coverage for car coordinates, weather, tyres, sectors, DRS, race control, audio and portraits before adding accurate telemetry and media.
 - [ ] Evaluate public profiles, friend challenges, tournaments, sharing and community scenarios with hosting, privacy and distribution checks.

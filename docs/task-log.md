@@ -1,5 +1,9 @@
 # Task completion log
 
+## R24 — Roadmap
+
+Checked all five requested driving areas against the deferred list. R25–R27 are the active fan tasks. No changes to driving behavior.
+
 ## R23 — Cockpit race
 
 Red on missing driver view, then on the pause guide missing ERS. Built with python -m altleague.race_room. Ran node scripts/check-cockpit.mjs in Chrome covering launch, energy use, shifts, the first braking zone, steering and both phone orientations. Verified a full simulated three-lap drive in Node. Browser regressions check-gp, check-drive, check-fans, check-room and check-paddock passed. Ran python -m unittest and node --test scripts/tests/*.test.mjs with 60 and 46 passes. Replay and all 182 scenario checks matched. Audio quality and physical gamepad input were not assessed.
