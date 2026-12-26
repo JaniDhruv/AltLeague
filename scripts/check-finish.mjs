@@ -41,12 +41,24 @@ try {
     window.requestAnimationFrame=fn=>raf(()=>fn(t+=145));
   });
   await click("enterGP");
-  for(const position of [1,3,4,8]){
+  for(const position of [1,2,3,4,8,1]){
+    const reduce=position===3;
+    await page.emulateMedia({reducedMotion:reduce?"reduce":"no-preference"});
     await page.evaluate(rank=>window.finishRank=rank,position);
     await click("gpStart");
     await phase("qualified");
+    assert.equal(await page.locator("#gpPodium .step").count(),0);
     await click("gpRace");
     await phase("flag");
+    const count=await page.locator("#gpPodium .step").count();
+    assert.equal(count,position<=3?3:0);
+    assert.equal(await el("gpPodium").isVisible(),position<=3);
+    assert.equal(await page.locator("#gpPodium .cup").count(),position===1?1:0);
+    if(position<=3){
+      assert.match(await page.locator("#gpPodium .you").innerText(),new RegExp("P"+position));
+      if(reduce)assert.equal(await el("gpPodium").evaluate(n=>n.getAnimations({subtree:true}).length),0);
+      else await page.waitForTimeout(720);
+    }
     const summary=await el("gpSummary").innerText();
     assert.doesNotMatch(summary,/m left|metres left/i);
     assert.match(summary,/2:\d{2}\.\d{3}/);
@@ -62,6 +74,7 @@ try {
     }
     await click("gpRestart");
     await phase("grid");
+    assert.equal(await page.locator("#gpPodium .step").count(),0);
   }
   assert.deepEqual(errors,[]);
   console.log("Race classifications passed in desktop and mobile layouts.");

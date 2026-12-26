@@ -5,7 +5,7 @@ function suit(d,prefix) {
     HAD:"#ffda32",LEC:"#f7394b",HAM:"#fff142",ANT:"#38edbe",RUS:"#64c6ff",
     SAI:"#ffcb2b",ALB:"#fa989a",GAS:"#fa506f",DOO:"#e1f0ff",COL:"#62dcff",
     ALO:"#51aaff",STR:"#d0f72e",OCO:"#fe5151",BEA:"#f7df79",HUL:"#53e6ff",BOR:"#fcdf36"
-  }[d.code];
+  }[d.code]??d.color;
   const id=prefix+d.code;
   return `<svg aria-hidden="true" viewBox="0 0 220 220" class="suit">
     <defs>

@@ -54,10 +54,10 @@ function trackside(button=$("soundDash")) {
     const gravel=kerb?.27+.18*Math.sin(s.distance*2):s?.off?.35:0;
     rumble.setTargetAtTime(loaded?(s.impact || s.contact?.6:gravel):0,now,.025);
     wind.setTargetAtTime(driving ? s.off?.43:s.deployed?.26:.11 : 0,now,.09);
-    if(phase==="flag") {
-      crowd.setTargetAtTime(s.passed?.62:.25,now,.11);
+    if(phase==="flag" && (s.podium??s.passed)) {
+      crowd.setTargetAtTime(s.passed?.62:.36,now,.11);
       clearTimeout(cheer);
-      cheer=setTimeout(()=>crowd.setTargetAtTime(0,ctx.currentTime,.55),1600);
+      cheer=setTimeout(()=>crowd.setTargetAtTime(0,ctx.currentTime,.55),s.passed?2400:1300);
     } else {
       clearTimeout(cheer);
       crowd.setTargetAtTime(playing ? s.passed?.24:.085 : 0,now,.18);

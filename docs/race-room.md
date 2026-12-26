@@ -129,6 +129,8 @@ P1 through P8 earn 25, 18, 15, 12, 10, 8, 6 and 4 points respectively for this f
 
 After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls, responsive layout and first corner. Run `node scripts/check-gp.mjs` for a complete assisted race on an accelerated clock.
 
+P1–P3 get a podium with all three drivers. P1 also gets the trophy, a longer confetti shower and a louder cheer when sound is enabled. P4–P8 show the timing and points board without a celebration. Reduced motion keeps the podium still.
+
 ## Paddock studio
 
 The catalogue joins 2025 season entrant records to chassis, engines, drivers and countries in the same pinned F1DB archive as Core. The driver number and constructor for each round come from the race entry. No additional download is required.

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R32 — Podium ceremony
+
+The browser first found zero of three podium steps. Rebuilt Race Room and passed check-finish for P1, P2, P3, P4 and P8, including reduced motion and resets. Inspected data/normalized/flag-p1-390.png. The sound gate uses the same placing cut-off. Audio loudness was not assessed.
+
 ## R31 — Race classification
 
 Red on the missing classify function and on metres remaining in the finish panel. After rebuilding, all three finish.test.mjs checks and the Chrome check-finish script passed. Covered an overtake after the player finished, a lapped car, all eight scores and immutable recorded results. Inspected data/normalized/flag-p4-390.png. Points apply to this race only.

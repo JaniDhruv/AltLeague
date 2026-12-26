@@ -157,6 +157,8 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R31 — Race classification.** Project unfinished rivals to the line and show total time, gaps and points for all eight cars.
 
+- [x] **R32 — Podium ceremony.** Show the top three, give P1 a trophy and keep P4–P8 quiet.
+
 ### Driving simulation backlog (deferred)
 
 Revisit these after the fan experience. They are outside the active work queue.
