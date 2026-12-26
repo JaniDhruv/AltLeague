@@ -1,7 +1,7 @@
 "use strict";
 // Local WebGL 2 scene. Only the rig moves. The garage and the shaded car are
 // rendered once into the background plane, then sampled at the shot's focus.
-(()=>{
+const garageBriefing=(()=>{
   function garage(){
     const plate=document.createElement("canvas"),car=document.createElement("canvas");
     plate.width=1920;plate.height=1080;
@@ -210,7 +210,7 @@
   const voice=$("briefVoice"),sound=$("briefSound"),caption=$("briefCaption");
   const {speaker,lines,clip}=engineer.briefing;
   $("briefName").textContent=speaker;
-  let draw,frame,playback;
+  let draw,frame,playback,onLeave;
   function syncSound(){
     const control=$("gpSound");
     voice.muted=control.getAttribute("aria-pressed")!=="true";
@@ -237,6 +237,9 @@
     syncSound();
     dialog.dataset.state=state;
     $("briefPause").textContent="Play";
+    if(dialog.dataset.intro==="true"){
+      $("briefBack").textContent=state==="ended" || state==="unavailable"?"Continue to setup →":"Skip to setup →";
+    }
     if(state==="closed" || state==="unavailable")caption.textContent="";
   }
   // The recording includes the lead-in and listening beat. Fall back to a
@@ -282,7 +285,12 @@
     $("briefTransport").hidden=true;
     sound.hidden=true;
   }
-  $("meetEngineer").onclick=()=>{
+  function open(intro,done){
+    onLeave=done;
+    dialog.dataset.intro=String(intro);
+    $("briefExit").hidden=!intro;
+    $("briefStage").textContent=intro?"WEEKEND  /  BRIEFING":"HARBOUR  /  GARAGE 01";
+    $("briefBack").textContent=intro?"Skip to setup →":"Back to setup ×";
     dialog.showModal();
     syncSound();
     try{
@@ -290,9 +298,19 @@
       if(reduced()){stop();paint(1900);}
       else play(0);
     }catch(error){console.warn(error);unavailable();}
-  };
-  $("briefBack").onclick=()=>dialog.close();
-  dialog.onclose=()=>{if(!dialog.open)stop("closed");};
+  }
+  function leave(exit=false){
+    if(!onLeave)return;
+    const done=onLeave;
+    onLeave=null;
+    stop("closed");
+    dialog.close();
+    done(exit);
+  }
+  $("briefBack").onclick=()=>leave();
+  $("briefExit").onclick=()=>leave(true);
+  dialog.oncancel=e=>{e.preventDefault();leave();};
+  dialog.onclose=()=>{if(!dialog.open)leave();};
   $("briefReplay").onclick=()=>play(0);
   $("briefPause").onclick=()=>{
     if(dialog.dataset.state==="playing")stop();
@@ -310,4 +328,5 @@
     if(document.hidden && dialog.open && dialog.dataset.state==="playing")stop();
   });
   new ResizeObserver(()=>{if(draw && dialog.open)paint(+seek.value);}).observe(canvas);
+  return {open};
 })();

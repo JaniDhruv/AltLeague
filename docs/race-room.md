@@ -92,9 +92,11 @@ Final Straight synthesizes engine, wind and crowd effects as you drive. Use **So
 
 ![Driver steering into a right turn at Harbour Circuit with mirrors, rev lights and live timing](images/cockpit.png)
 
-On Discover, **Cockpit race** opens Harbour Circuit. **Take the wheel** still starts Final Straight. Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings.
+On Discover, find **Harbour Circuit** below Final Straight. **Race weekend** opens in the garage with Rio Vega. Watch the eight-second briefing and choose **Continue to setup**, or use **Skip to setup** or Escape at any time. **Quick race** goes directly to the same car setup. Both routes require one solo qualifying lap to earn a grid spot for the three-lap race. **Take the wheel** still starts the separate Final Straight arcade game.
 
-Choose **Meet engineer** beside **Start qualifying** for an eight-second briefing from Rio Vega in Garage 01. Select **Sound off** to turn on the voice. The briefing and the race share that setting. Captions stay on even when muted or when the browser blocks audio. Pause, drag the timeline or replay the shot. **Back to setup** or Escape returns to your selections. With reduced motion enabled, press Play to begin. If WebGL 2 is unavailable, you can read the transcript and return to qualifying.
+Select **Sound off** to hear Rio. The briefing and race share that setting. Captions stay on when muted or when the browser blocks audio. With reduced motion enabled, press Play to begin. If WebGL 2 is unavailable, read the transcript and continue to setup. **Replay briefing** or **Meet engineer** lets you revisit the garage without losing your selections. Only **Start qualifying** begins the countdown. Release any controls held in the menu, then hold gas during the lights.
+
+Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings. Exiting and reopening clears the session and restores the cockpit, automatic gearbox and medium tyres. The saved difficulty and steering assist still apply.
 
 Choose the opposition before qualifying. **Medium** is the initial setting. The pole target updates with each tier. All eight cars use the same grip, steering, gear changes and collision physics.
 
@@ -133,7 +135,7 @@ P1 through P8 earn 25, 18, 15, 12, 10, 8, 6 and 4 points respectively for this f
 
 P1–P3 get a podium with all three drivers. P1 also gets the trophy, a longer confetti shower and a louder cheer when sound is enabled. P4–P8 show the timing and points board without a celebration. Reduced motion keeps the podium still.
 
-After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
+After [setting up Chrome and Playwright Core](performance-2025.md#reproduction), run `node scripts/check-cockpit.mjs` for the cockpit controls and first corner. Run `node scripts/check-gp.mjs` for a complete race on an accelerated clock. Add `--weekend` to enter through the garage. Run `node scripts/check-routes.mjs` to compare starts from the full briefing, skip and quick routes. The scripts `node scripts/check-overhead.mjs` and `node scripts/check-finish.mjs` use controlled race states to inspect the camera, timing board and podium at desktop and mobile sizes.
 
 ## Paddock studio
 

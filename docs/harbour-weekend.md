@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R36 briefing available · Next task R37.** Hear Rio in [Race Room](race-room.md#harbour-circuit) by turning on sound and choosing **Meet engineer**. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R37 weekend route available · Next task R38.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to start with Rio's briefing or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -38,7 +38,7 @@ Aim for grounded, stylised 3D. Give the face a readable silhouette, a warm work 
 
 #### R35 recording and measurements
 
-Run `python -m altleague.race_room` and open `data/normalized/race-room.html`. Choose **Discover → Cockpit race → Meet engineer**. Check the glance up at 1.9 s, headset tap at 3.2 s and open hand at 5.1 s. The final focus shift brings the car into view.
+Run `python -m altleague.race_room` and open `data/normalized/race-room.html`. Choose **Discover → Race weekend**. Check the glance up at 1.9 s, headset tap at 3.2 s and open hand at 5.1 s. The final focus shift brings the car into view.
 
 Rio Vega is an original AltLeague character. On first open, `altleague/room/engineer.js` builds the rig and exports indexed triangles in each joint's local coordinates directly to the WebGL 2 renderer in `briefing.js`. This keeps the model editable in source and avoids a separate model loader. The renderer lights the moving figure against a fixed background composed once from the existing `pit-bay.png` and a lime concept car drawn by `showcar.js`. The garage cannot be explored. No extra package, remote asset or downloaded character is required.
 
@@ -71,6 +71,12 @@ After rebuilding, run `node scripts/check-weekend.mjs --record`. Open `data/norm
 **R37 — Weekend flow and quick entry.** Add an optional **Race weekend** route alongside the existing direct game entry. Connect scenes to the race controller. Keep one source of truth for setup and earned grid position. Use a simple scene transition test before adding further art.
 
 **Done when** a full and a skipped route reach the same starting state for identical choices. A scene cannot start the clock, carry a held key into a launch, change the grid or award points. Exiting and reopening starts cleanly.
+
+#### R37 route checks
+
+The race controller owns one session. The briefing can return to that session's setup or exit the weekend. Finishing the clip waits for **Continue to setup**. Skipping and replaying leave qualifying untouched. Both routes require an explicit start for qualifying and another for the race. A retry stays in the current route.
+
+Run `node scripts/check-routes.mjs` to compare the first qualifying and race physics steps, held inputs and grid order across the full, skipped and quick routes. This check places the car near the qualifying line to get identical times. Run `node scripts/check-gp.mjs --weekend` for a complete qualifying lap, grid restart and three-lap race after the briefing. Omit the flag to drive from quick entry. The browser drives against the target speed on an accelerated clock.
 
 **R38 — Arrival and working garage.** Add the short harbour establishing shot, mechanic, wheel and jack movement. Stage the R36 briefing with the player's actual setup visible on the tablet. Let the player change settings before committing.
 

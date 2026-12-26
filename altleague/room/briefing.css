@@ -17,6 +17,13 @@
 #briefing button {background:#101622c9;border:1px solid #ffffff50;border-radius:8px;padding:11px 14px;font:700 14px Arial}
 #briefing button:hover {background:#243043}
 #briefing #briefSound {margin-left:auto;margin-right:8px}
+#briefing #briefExit {margin-left:8px;font-size:18px;padding:8px 13px}
+#briefing[data-intro=true] #briefBack {border-color:var(--lime)}
+#briefing[data-intro=true]:is([data-state=ended],[data-state=unavailable]) #briefBack {
+  color:var(--ink);background:var(--lime)}
+@media(max-width:480px){
+  #briefing[data-intro=true] #briefStage {font-size:0}
+}
 #briefing #briefSound[aria-pressed=true] {border-color:var(--lime);color:var(--lime)}
 #briefing #briefSound:disabled {border-color:#ffffff57;color:#ddd;cursor:default}
 #briefCaption:not(:empty) {width:fit-content;max-width:100%;margin:0 auto 24px;padding:9px 16px;

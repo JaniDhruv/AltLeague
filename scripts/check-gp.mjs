@@ -80,7 +80,14 @@ try {
   assert(await el("startDash").isVisible());
   // Drive a complete race using the visible target, on an accelerated animation
   // clock. The production physics and finish logic still run every 1/60 second.
-  await click("enterGP");
+  if(process.argv.includes("--weekend")){
+    await click("enterWeekend");
+    await phase("briefing");
+    await click("briefPause"); // reduced motion starts the briefing paused
+    await page.locator('#briefing[data-state="ended"]').waitFor({timeout:15000});
+    await click("briefBack");
+    await phase("grid");
+  }else await click("enterGP");
   await click("gpOverhead");
   await click("gpMedium");
   assert.equal(await selected(),"easy");
@@ -133,6 +140,7 @@ try {
   assert.equal(await page.locator("#gpSummary li").count(),8);
   assert.match(await el("gpSummary").innerText(),/YOU/);
   assert.match(await el("gpSummary").innerText(),/Fastest/);
+  if(process.argv.includes("--weekend"))assert.match(await el("gpSession").innerText(),/RACE WEEKEND/);
   assert.match(await el("gpSummary").innerText(),/Easy/);
   assert(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.endsWith("harbour.easy.full.auto.medium"))));
   await shot("gp-finish",390,844);

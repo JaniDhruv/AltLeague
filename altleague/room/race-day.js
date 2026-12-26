@@ -1,11 +1,16 @@
 "use strict";
 (()=>{
   const gp=grandPrix,dialog=$("gp"),sound=trackside($("gpSound"));
+  const briefing=$("briefing");
+  $("harbourOutline").setAttribute("d","M"+gp.track.filter((_,i)=>i%4===0)
+    .map(p=>Math.round(p.x)+","+Math.round(p.y)).join(" ")+"Z");
   const keys=new Set();
   const bind={KeyW:"gas",ArrowUp:"gas",KeyS:"brake",ArrowDown:"brake",
     KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right"};
   let tyre="medium",s,phase,overhead,visor,last,frame,lights,carry;
-  let driver=true,paddles=false,previousButtons=[];
+  let driver=true,paddles=false,previousButtons=[],heldPad=new Set();
+  const gamepad=()=>Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
+  const pressed=button=>button.pressed || button.value>.05;
   const presets={
     easy:{assist:"full",pace:"Slower rivals leave room and lift earlier."},
     medium:{assist:"light",pace:"Rivals defend their line and occasionally lift early."},
@@ -52,11 +57,16 @@
     if(frame) cancelAnimationFrame(frame);
     frame=null;
     if(active()){
+      // An input already down in a menu must be released before it can drive.
+      const pad=gamepad();
+      previousButtons=pad?.buttons.map(b=>b.pressed)??[];
+      heldPad=new Set(pad?[0,6,7].filter(i=>pressed(pad.buttons[i])):[]);
+      if(pad && Math.abs(pad.axes[0])>.1)heldPad.add("steer");
       $("gpPause").focus({preventScroll:true});
       frame=requestAnimationFrame(tick);
     }
   }
-  function grid(){
+  function grid(next="grid"){
     dialog.dataset.view=driver?"driver":"assisted";
     s=gp.qualifying(tyre,dialog.dataset.view,settings());
     s.player.manual=paddles;
@@ -64,7 +74,10 @@
       button.setAttribute("aria-pressed",button.dataset.level===difficulty);
     $("gpPole").textContent=time(s.targets[0]);
     $("gpPace").textContent=presets[difficulty].pace;
-    $("gpSession").textContent="HARBOUR CIRCUIT / "+levelName();
+    const weekend=dialog.dataset.route==="weekend";
+    $("gpStage").textContent=weekend?"WEEKEND  /  CAR SETUP":"QUALIFYING  /  NIGHT RACE";
+    $("gpSession").textContent=(weekend?"RACE WEEKEND":"HARBOUR CIRCUIT")+" / "+levelName();
+    $("meetEngineer").textContent=weekend?"Replay briefing ↻":"Meet engineer ↗";
     $("gpDriver").setAttribute("aria-pressed",driver);
     $("gpOverhead").setAttribute("aria-pressed",!driver);
     $("gpShift").hidden=!paddles;
@@ -76,7 +89,7 @@
       off:"You control every turn. Brake before steering."
     }[s.assist];
     lights=3;carry=0;
-    showPhase("grid");
+    showPhase(next);
     $("gpSoft").setAttribute("aria-pressed",tyre==="soft");
     $("gpMedium").setAttribute("aria-pressed",tyre==="medium");
     draw(s,true);
@@ -243,13 +256,16 @@
     last=now;
     const input={gas:keys.has("gas"),brake:keys.has("brake"),left:keys.has("left"),right:keys.has("right")};
     input.deploy=keys.has("deploy");
-    const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==="standard");
+    const pad=gamepad();
     if(pad){
       const buttons=pad.buttons.map(b=>b.pressed),axis=pad.axes[0];
-      if(Math.abs(axis)>.1) input.steer=Math.sign(axis)*(Math.abs(axis)-.1)/.9;
-      input.gas||=pad.buttons[7].value;
-      input.brake||=pad.buttons[6].value;
-      input.deploy||=buttons[0];
+      for(const i of heldPad){
+        if(i==="steer"?Math.abs(axis)<=.1:!pressed(pad.buttons[i]))heldPad.delete(i);
+      }
+      if(!heldPad.has("steer") && Math.abs(axis)>.1) input.steer=Math.sign(axis)*(Math.abs(axis)-.1)/.9;
+      input.gas||=heldPad.has(7)?0:pad.buttons[7].value;
+      input.brake||=heldPad.has(6)?0:pad.buttons[6].value;
+      input.deploy||=!heldPad.has(0) && buttons[0];
       if(buttons[4] && !previousButtons[4]) changeGear(-1);
       if(buttons[5] && !previousButtons[5]) changeGear(1);
       previousButtons=buttons;
@@ -266,14 +282,36 @@
     if(s.finished) finish();
     else frame=requestAnimationFrame(tick);
   }
-  $("enterGP").onclick=()=>{
+  function enter(route){
+    if(dialog.open)return;
+    dialog.dataset.route=route;
     dialog.showModal();
-    driver=true;
+    driver=true;tyre="medium";paddles=false;
     overhead??=harbourView($("gpTrack"),$("gpMap"));
     visor??=driverView($("gpTrack"));
-    grid();
-    $("gpStart").focus({preventScroll:true});
+    $("gpSummary").replaceChildren();
+    $("gpGrid").scrollTop=0;
+    const intro=route==="weekend";
+    grid(intro?"briefing":"grid");
+    if(intro)openBriefing(true);
+    else $("gpStart").focus({preventScroll:true});
+  }
+  $("enterGP").onclick=()=>enter("quick");
+  $("enterWeekend").onclick=()=>enter("weekend");
+  $("meetEngineer").onclick=()=>{
+    if(phase!=="grid")return;
+    showPhase("briefing");
+    openBriefing(false);
   };
+  function openBriefing(intro){
+    garageBriefing.open(intro,exit=>{
+      if(!dialog.open || phase!=="briefing")return;
+      if(exit)return dialog.close();
+      // Keep the existing qualifying session, including any setup edits.
+      showPhase("grid");
+      $(intro?"gpStart":"meetEngineer").focus({preventScroll:true});
+    });
+  }
   function applySettings(){
     saveLocal("harbour.setup",settings());
     grid();
@@ -296,6 +334,7 @@
   $("gpUp").onclick=()=>changeGear(1);
   bind.Space="deploy";
   $("gpStart").onclick=$("gpRace").onclick=$("gpResume").onclick=()=>{
+    if(!["grid","qualified","pause"].includes(phase))return;
     showPhase(lights>0?"lights":"drive");
     display();
   };
@@ -308,11 +347,17 @@
   };
   $("gpExit").onclick=$("gpQuit").onclick=()=>dialog.close();
   dialog.oncancel=e=>{if(active()){e.preventDefault();pause();}};
-  dialog.onclose=()=>showPhase("closed");
+  dialog.onclose=()=>{
+    if(dialog.open)return;
+    if(briefing.open)briefing.close();
+    showPhase("closed");
+  };
   dialog.addEventListener("keydown",e=>{
+    if(e.repeat && (e.code==="Enter" || e.code==="Space"))e.preventDefault();
     if(!e.repeat && (e.code==="KeyQ" || e.code==="KeyE"))changeGear(e.code==="KeyQ"?-1:1);
     if(!active() || !bind[e.code])return;
-    e.preventDefault();keys.add(bind[e.code]);
+    e.preventDefault();
+    if(!e.repeat)keys.add(bind[e.code]);
   });
   addEventListener("keyup",e=>keys.delete(bind[e.code]));
   for(const button of dialog.querySelectorAll("[data-gp]")){

@@ -168,7 +168,7 @@ The [Harbour Circuit weekend plan](harbour-weekend.md) defines the scene directi
 - [x] **R34 — Plan.** Scope one fictional team and one connected weekend around the existing game.
 - [x] **R35 — Garage performance prototype.** Prove one lit, animated engineer shot offline.
 - [x] **R36 — Voice, expression and subtitles.** Finish and review the first spoken exchange.
-- [ ] **R37 — Weekend flow and quick entry.** Connect the optional route to the existing race controller.
+- [x] **R37 — Weekend flow and quick entry.** Connect the optional route to the existing race controller.
 - [ ] **R38 — Arrival and working garage.** Stage the crew and show the selected setup.
 - [ ] **R39 — Driver preparation and camera handoff.** Take the player from the garage to qualifying.
 - [ ] **R40 — Engineer radio.** Trigger original calls from real game events.

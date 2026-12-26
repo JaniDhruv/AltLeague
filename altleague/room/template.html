@@ -40,7 +40,6 @@
         <h1 id="hook"></h1>
         <p id="context"></p>
         <button class="primary" id="startDash">Take the wheel &nbsp; ▶</button>
-        <button class="ghost" id="enterGP">Cockpit race ↗</button>
         <small>Fictional sprint · Real championship points rules</small>
       </div>
       <div id="episode">
@@ -68,6 +67,20 @@
         <div class="actions"><button id="retry" class="primary">Race again</button>
           <button id="impactDash" class="ghost">See the impact</button>
           <button id="leaveDash">Exit</button></div>
+      </div>
+    </section>
+    <section id="harbourEntry" aria-labelledby="harbourTitle">
+      <svg viewBox="-288 -44 702 470" aria-hidden="true">
+        <path id="harbourOutline"></path>
+        <path d="M0 -23V23" stroke="white" stroke-width="13"></path>
+      </svg>
+      <div>
+        <div class="kicker"><i></i> NIGHT RACE &nbsp; / &nbsp; 3 LAPS</div>
+        <h2 id="harbourTitle">Harbour <em>Circuit</em></h2>
+      </div>
+      <div class="harbourRoutes">
+        <button id="enterWeekend"><strong>Race weekend <span>↗</span></strong>Start in the garage</button>
+        <button id="enterGP"><strong>Quick race <span>↗</span></strong>Go to qualifying setup</button>
       </div>
     </section>
     <div id="shortcuts">
@@ -364,7 +377,7 @@
     <button id="gpExit" aria-label="Close circuit race">×</button>
   </div>
   <section id="gpGrid" class="gpPanel">
-    <div class="kicker"><i></i> QUALIFYING &nbsp; / &nbsp; NIGHT RACE</div>
+    <div class="kicker"><i></i> <span id="gpStage">QUALIFYING &nbsp; / &nbsp; NIGHT RACE</span></div>
     <h1>Harbour<br><em>Circuit</em></h1>
       <p>One solo lap sets your grid spot. Seven rivals. Three laps.</p>
       <div class="gpLevelTitle">Difficulty <span>Pole target &nbsp; <b id="gpPole"></b></span></div>
@@ -399,9 +412,10 @@
     <audio id="briefVoice" preload="none" muted></audio>
     <canvas id="engineerScene" aria-label="Race engineer Rio Vega lowers a tablet, looks up, touches the headset and gestures down the pit lane."></canvas>
     <div class="baySlate">
-      <span>HARBOUR &nbsp; / &nbsp; GARAGE 01</span>
+      <span id="briefStage">HARBOUR &nbsp; / &nbsp; GARAGE 01</span>
       <button id="briefSound" aria-pressed="false">Sound off</button>
       <button id="briefBack">Back to setup ×</button>
+      <button id="briefExit" aria-label="Exit weekend" hidden>×</button>
     </div>
     <div class="bayControls">
       <div class="crewCredit"><strong id="briefName"></strong>Race engineer</div>

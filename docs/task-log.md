@@ -1,5 +1,11 @@
 # Task completion log
 
+## R37 — Weekend flow and quick entry
+
+`node scripts/check-routes.mjs` first failed on the absent Race weekend entry. The initial browser checks then caught a held controller button, a delayed return to setup and a clipped circuit outline. Fixed input release, made the briefing handoff synchronous and widened the map view. Rebuilt with `python -m altleague.race_room`. The route check passed with identical qualifying and race starts and earned grid order for full, skipped and quick entry. It stages the qualifying finish and emulates a gamepad. Reviewed the entry at desktop and phone widths and the portrait handoff.
+
+Both `node scripts/check-gp.mjs` and `node scripts/check-gp.mjs --weekend` passed a full accelerated qualifying lap, grid restart and three-lap race. Chrome checks for Final Straight, cockpit and finish passed. `node scripts/check-weekend.mjs` timed out once on audio resume during concurrent Chrome runs and passed when rerun separately. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 61. Physical phones and controllers remain untested. Arrival and crew work start in R38.
+
 ## R36 — Voice, expression and subtitles
 
 The first `node --test scripts/tests/engineer.test.mjs` run failed on missing speech data. Chrome timed out looking for the briefing sound control. Further tests exposed a clickable blocked-audio indicator and a shared lid material that collapsed the lashes during a blink. After fixes, all five engineer tests passed. `python -m unittest` passed 60 tests and `node --test scripts/tests/*.test.mjs` passed 61.
