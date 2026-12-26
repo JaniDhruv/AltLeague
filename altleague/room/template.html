@@ -93,7 +93,7 @@
   <section id="garage" hidden aria-label="Paddock studio">
     <div class="bayTitle">
       <div class="kicker"><i></i> PADDOCK STUDIO <span>/</span> 2025</div>
-      <button id="meetCrew">Meet the drivers ↓</button>
+      <button id="meetCrew">Team season &amp; drivers ↓</button>
       <label>Jump to team <select class="control" id="baySelect"></select></label>
     </div>
     <div id="garages" aria-label="Team garages"></div>
@@ -124,9 +124,14 @@
     </div>
     <div id="pitCrew">
       <div class="bayTitle">
-        <h2>Driver passes</h2>
+        <h2>Inside the team</h2>
         <label>Lineup <select id="lineup"><option value="0">Full season</option></select></label>
       </div>
+      <section class="weekBoard panel" aria-label="Team season">
+        <div class="bayTitle"><b>Weekend points · Pick a round</b><strong id="weekTitle" aria-live="polite"></strong></div>
+        <div id="weekends"></div>
+        <div id="teamFeed" hidden></div>
+      </section>
       <div id="crew"></div>
       <small>Original helmet and suit designs · Select a pass to follow a driver.</small>
     </div>

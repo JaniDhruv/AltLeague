@@ -144,7 +144,7 @@ Exit: the complete deterministic 2025 product works without a trained model. Mod
 
 - [x] **R24 — Roadmap.** Separate the next fan features from future driving work.
 - [x] **R25 — Driver cards.** Show team form and let fans pin a driver and pick a result to replay.
-- [ ] **R26 — Paddock.** Browse each team's season by round and follow either side of the garage.
+- [x] **R26 — Paddock.** Browse each team's season by round and follow either side of the garage.
 - [ ] **R27 — GP recap.** Explore the podium and jump from race highlights or a personal feed to the recorded lap.
 
 ### Driving simulation backlog (deferred)

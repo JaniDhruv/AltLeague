@@ -121,3 +121,59 @@
     visit(Math.max(0,teams.findIndex(t=>t.id===saved)));
   };
 })();
+
+// Round numbers stay fixed as fans switch garages.
+function showWeekends(id,round) {
+  const weeks=races.map(r=>{
+    const pair=r.drivers.filter(d=>d.team===id);
+    const gp=pair.reduce((sum,d)=>sum+d.points,0);
+    const sprint=sessions.find(s=>s.round===r.round && s.session==="sprint");
+    const extra=sprint?.rows.filter(row=>row.team===id).reduce((sum,row)=>sum+row.points,0);
+    return {r,pair,gp,extra,total:gp+(extra??0)};
+  });
+  const chosen=weeks[round-1];
+  const best=weeks.reduce((a,b)=>a.total>=b.total?a:b);
+  for(const {r,total} of weeks) {
+    const b=$("weekends").children[r.round-1];
+    b.setAttribute("aria-pressed",round===r.round);
+    b.style.setProperty("--points",total+"%");
+    b.title=`R${pad(r.round)} · ${short(r)} · ${total} pts`;
+    b.setAttribute("aria-label",b.title);
+    b.innerHTML=`<strong>${total}</strong><i></i>${pad(r.round)}`;
+  }
+  $("weekTitle").textContent=chosen
+    ? `${short(chosen.r)} · ${chosen.gp} GP pts`+(chosen.extra===undefined?"":` + ${chosen.extra} sprint pts`)
+    : `Best haul · ${short(best.r)} · ${best.total} pts`;
+  $("teamFeed").hidden=!chosen;
+  $("teamFeed").replaceChildren();
+  if(!chosen) return;
+  for(const d of chosen.pair) {
+    const b=document.createElement("button");
+    b.dataset.feed=d.code;
+    b.disabled=!d.laps.length;
+    const star=readLocal("star",null)===d.code?"★ ":"";
+    b.innerHTML=`<strong>${star}${d.code}</strong> <b>${finish(d)}</b>
+      ${lapTrace(d,chosen.r.total)}
+      <small>${d.laps.length?`L1 P${d.laps[0][0]} · ${d.laps.length} timed laps`:"No timed laps"}</small>
+      <span>${d.laps.length?"▶ Follow "+d.code:"Unavailable"}</span>`;
+    b.onclick=()=>followEntry(round,d.code);
+    $("teamFeed").append(b);
+  }
+}
+for(const r of races) {
+  const b=document.createElement("button");
+  b.dataset.week=r.round;
+  b.onclick=()=>{
+    $("lineup").value=r.round;
+    showLineup($("baySelect").value);
+  };
+  $("weekends").append(b);
+}
+
+function lapTrace(d,total) {
+  const line=d.laps.map(([p],i)=>`${300*i/(total-1)},${2*p}`).join(" ");
+  return `<svg class="lapTrace" viewBox="-1 0 302 42" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 2h300M0 21h300M0 40h300" stroke="#ffffff24" stroke-width=".7"/>
+    <polyline points="${line}" stroke="var(--bay)" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+  </svg>`;
+}

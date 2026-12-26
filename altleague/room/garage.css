@@ -77,6 +77,30 @@ body:has(#wideBay[open]) {overflow:hidden}
 #meetCrew {margin-right:auto;font-weight:700;color:white}
 #meetCrew:hover {color:var(--bay)}
 #pitCrew {margin:12px 0}
+.weekBoard {padding:0 16px 16px;margin-bottom:14px}
+.weekBoard strong {color:var(--bay)}
+#weekends {display:grid;grid-template-columns:repeat(24,1fr);gap:4px}
+#weekends button {display:grid;grid-template-rows:auto 36px auto;gap:4px;color:var(--muted);
+  background:#0c0e14;padding:6px 0;border-radius:6px;font:12px var(--mono)}
+#weekends button i {background:var(--bay);height:max(2px,calc(var(--points) * 1.7));width:60%;
+  place-self:end center;opacity:.8;border-radius:2px 2px 0 0}
+#weekends button:is(:hover,[aria-pressed=true]) {box-shadow:inset 0 0 0 2px var(--bay);color:white;background:#282d38}
+#teamFeed:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#teamFeed button {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;text-align:left;
+  background:linear-gradient(105deg,color-mix(in srgb,var(--bay) 15%,#111319),#0a0b10);
+  border-radius:8px;border-left:4px solid var(--bay);padding:14px}
+#teamFeed strong,#teamFeed b {font:italic 1000 24px Arial}
+#teamFeed span,#teamFeed b {justify-self:end}
+#teamFeed span {color:var(--bay);font-weight:bold;font-size:13px}
+#teamFeed small {color:#c2cad8}
+button svg.lapTrace {grid-column:1/-1;width:100%;height:54px;stroke:none;fill:none}
+@media(max-width:850px) {
+  #weekends {grid-template-columns:repeat(12,1fr)}
+  #weekends button {grid-template-rows:auto 18px auto;font-size:11px}
+  .weekBoard {padding:0 8px 10px}
+  .weekBoard .bayTitle {gap:5px}
+  #teamFeed:not([hidden]) {grid-template-columns:1fr}
+}
 #pitCrew h2 {color:white;font:italic 1000 25px Arial;letter-spacing:-.045em;text-transform:uppercase}
 #pitCrew>small {display:block;color:var(--muted);margin-top:12px}
 #crew {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:14px}

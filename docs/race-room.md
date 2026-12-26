@@ -119,7 +119,9 @@ Run `node scripts/check-paddock.mjs` after rebuilding for the offline garage che
 
 ### Driver passes
 
-Use **Meet the drivers** in any garage. Full season shows every driver entered by the team during 2025. Choose a Grand Prix to see the pairing for that weekend. Passes show team-specific GP entry counts and points alongside each driver's full-season standings. Both point totals include sprints. Helmet colours and suits are original illustrations.
+Use **Team season & drivers** in any garage. Select a round by its points bar or the lineup menu. The garage separates GP and sprint points. Each line traces one driver's recorded positions by completed lap, with P1 at the top and the GP distance across the width. The result alongside can differ after penalties. Pick a driver to see both teammates in replay. Switching teams keeps the round.
+
+Full season shows every driver entered by the team during 2025. Passes show team-specific GP entry counts and points alongside each driver's full-season standings. Both point totals include sprints. Helmet colours and suits are original illustrations.
 
 Open a pass and choose a race to follow the driver and their teammate from lap one. The race menu only lists entries with that constructor. **Full season profile** includes all the driver's teams and shows GP-only performance.
 

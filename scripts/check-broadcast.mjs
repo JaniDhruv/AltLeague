@@ -46,6 +46,28 @@ try {
   await click("#followPass");
   assert.equal(await el("#driverA").inputValue(),"LAW");
   assert.equal(await el("#race").inputValue(),"2");
+  await click("#paddock");
+  assert.equal(await el("#weekends button").count(),24);
+  await click('#weekends [data-week="2"]');
+  assert.equal(await el("#lineup").inputValue(),"2");
+  assert.match(await text("#teamFeed"),/LAW/);
+  await click('[data-bay="ferrari"]');
+  assert.match(await text("#weekTitle"),/0 GP pts.*12 sprint pts/i);
+  assert.equal((await text("#teamFeed")).match(/DSQ/g)?.length,2);
+  await click('[data-bay="red-bull"]');
+  await lineup(3);
+  assert.match(await text("#teamFeed"),/TSU/);
+  await el("#weekends").scrollIntoViewIfNeeded();
+  await fit("paddock-feed");
+  await click('[data-feed="TSU"]');
+  assert.equal(await el("#driverA").inputValue(),"TSU");
+  assert.equal(await el("#driverB").inputValue(),"VER");
+  await click("#paddock");
+  await click('[data-bay="aston-martin"]');
+  await lineup(9);
+  assert(await el('[data-feed="STR"]').isDisabled());
+  await lineup(0);
+  assert(await el("#teamFeed").isHidden());
   assert.deepEqual(errors,[]);
   console.log("Broadcast checks passed");
 } finally { await browser.close(); }

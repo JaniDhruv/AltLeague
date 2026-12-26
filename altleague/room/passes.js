@@ -58,6 +58,7 @@ function showLineup(id) {
   for(const s of sessions) for(const row of s.rows)
     if(row.team===id) members.get(row.id).points+=row.points;
   const round=+$("lineup").value;
+  showWeekends(id,round);
   $("crew").replaceChildren();
   for(const {d,events,points} of members.values()) {
     if(round && !events.some(r=>r.round===round)) continue;
@@ -92,6 +93,7 @@ function openPass(d,events,points,round) {
   pin.onclick=()=>{
     saveLocal("star",readLocal("star",null)===d.code?null:d.code);
     showPin();
+    showWeekends(d.team,round);
     for(const card of $("crew").children) {
       const label=card.querySelector("small");
       label.textContent=(card.dataset.pass===readLocal("star",null)?"★ ":"")+label.textContent.replace(/^★ /,"");

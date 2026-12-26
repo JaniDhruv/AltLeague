@@ -1,5 +1,9 @@
 # Task completion log
 
+## R26 — Paddock
+
+The broadcast check first found zero of 24 round buttons. After rebuilding, check-broadcast and check-paddock passed in offline Chrome. Verified Ferrari's zero GP and 12 sprint points in China, Red Bull's switch in Japan, and the unavailable Stroll feed in Spain. Inspected data/normalized/paddock-feed390.png. Position traces use completed laps, without synchronized car locations.
+
 ## R25 — Driver cards
 
 The new check first found zero of five expected form tiles. Rebuilt Race Room and passed node scripts/check-broadcast.mjs for Norris, the Las Vegas DSQ, local pin persistence and Lawson's Red Bull results. Checked layout from 320 to 1440 px, including data/normalized/driver-card390.png. Pin persistence depends on local storage.
