@@ -410,8 +410,11 @@
 <dialog id="driverPass" aria-labelledby="passName">
   <form method="dialog"><button aria-label="Close driver pass">×</button></form>
   <div id="passFront"></div>
+  <div class="passBand"><strong id="passRecord"></strong><button id="pinDriver"></button></div>
   <div id="passStats"></div>
+  <div id="passResults" role="group" aria-label="Choose a Grand Prix result"></div>
   <label>Race with this team<select id="passRound" class="control"></select></label>
+  <div id="passResult" aria-live="polite"></div>
   <div class="actions">
     <button id="followPass" class="primary">Follow from lap 1 ↗</button>
     <button id="passProfile" class="ghost">Full season profile ↗</button>

@@ -1,5 +1,9 @@
 # Task completion log
 
+## R25 — Driver cards
+
+The new check first found zero of five expected form tiles. Rebuilt Race Room and passed node scripts/check-broadcast.mjs for Norris, the Las Vegas DSQ, local pin persistence and Lawson's Red Bull results. Checked layout from 320 to 1440 px, including data/normalized/driver-card390.png. Pin persistence depends on local storage.
+
 ## R24 — Roadmap
 
 Checked all five requested driving areas against the deferred list. R25–R27 are the active fan tasks. No changes to driving behavior.

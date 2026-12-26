@@ -44,6 +44,10 @@ $("meetCrew").onclick=()=>{
   $("pitCrew").scrollIntoView({behavior:reduced()?"instant":"smooth"});
   $("lineup").focus({preventScroll:true});
 };
+function formTile(d) {
+  const podium=Number.isInteger(d.finish) && d.finish<=3;
+  return `<i class="${podium?"podium":""}">${d.finish==="WITHDRAWN"?"WD":finish(d)}</i>`;
+}
 function showLineup(id) {
   const members=new Map();
   for(const r of races) for(const d of r.drivers) {
@@ -59,9 +63,13 @@ function showLineup(id) {
     if(round && !events.some(r=>r.round===round)) continue;
     const btn=document.createElement("button");
     btn.dataset.pass=d.code;
+    const recent=events.filter(r=>!round || r.round<=round).slice(-5);
+    const pinned=readLocal("star",null)===d.code;
     btn.innerHTML=`<span class="watermark" aria-hidden="true">${d.number}</span>${suit(d,"card")}
-      <small>${d.code} &nbsp; / &nbsp; #${d.number}</small>
+      <small>${pinned?"★ ":""}${d.code} &nbsp; / &nbsp; #${d.number}</small>
       <strong>${d.name}</strong><span>${people[d.id].nationality} · ${events.length} GPs</span>
+      <span class="formStrip" aria-label="Recent GP results with this team">${recent.map(r=>
+        formTile(r.drivers.find(row=>row.id===d.id))).join("")}</span>
       <b>Open pass ↗</b>`;
     btn.onclick=()=>openPass(d,events,points,round);
     $("crew").append(btn);
@@ -71,6 +79,25 @@ function openPass(d,events,points,round) {
   const bio=people[d.id];
   const season=baseSeason.drivers.find(row=>row.id===d.id);
   const dialog=$("driverPass");
+  const results=events.map(r=>r.drivers.find(row=>row.id===d.id));
+  const wins=results.filter(row=>row.finish===1).length;
+  const podiums=results.filter(row=>Number.isInteger(row.finish) && row.finish<=3).length;
+  $("passRecord").textContent=`${wins} win${wins===1?"":"s"} · ${podiums} podium${podiums===1?"":"s"}`;
+  const pin=$("pinDriver");
+  function showPin(){
+    const active=readLocal("star",null)===d.code;
+    pin.textContent=active?"★ Pinned":"☆ Pin driver";
+    pin.setAttribute("aria-pressed",active);
+  }
+  pin.onclick=()=>{
+    saveLocal("star",readLocal("star",null)===d.code?null:d.code);
+    showPin();
+    for(const card of $("crew").children) {
+      const label=card.querySelector("small");
+      label.textContent=(card.dataset.pass===readLocal("star",null)?"★ ":"")+label.textContent.replace(/^★ /,"");
+    }
+  };
+  showPin();
   dialog.style.setProperty("--bay",colors[d.team]);
   $("passFront").innerHTML=`${suit(d,"pass")}
     <small>${team(d)} &nbsp; / &nbsp; #${d.number}</small>
@@ -79,7 +106,26 @@ function openPass(d,events,points,round) {
     <div>2025 season<strong>P${season.beforeRank}</strong>${season.beforePoints} pts</div>
     <small>Points include sprints · Concept helmet and suit</small>`;
   $("passRound").replaceChildren(...events.map(r=>new Option("R"+pad(r.round)+" · "+short(r),r.round)));
-  if(round) $("passRound").value=round;
+  const select=$("passRound");
+  function showResult(){
+    const row=results[select.selectedIndex];
+    for(const b of $("passResults").children)
+      b.setAttribute("aria-pressed",b.dataset.round===select.value);
+    $("passResult").textContent=`${finish(row)} · ${row.points} GP pts · ${row.laps.length} timed laps`;
+    $("followPass").disabled=!row.laps.length;
+  }
+  $("passResults").replaceChildren(...events.map((r,i)=>{
+    const b=document.createElement("button");
+    b.dataset.round=r.round;
+    b.title=short(r)+" · "+finish(results[i]);
+    b.setAttribute("aria-label",b.title);
+    b.innerHTML=`R${pad(r.round)}${formTile(results[i])}`;
+    b.onclick=()=>{select.value=r.round;showResult();};
+    return b;
+  }));
+  select.value=round || events[0].round;
+  select.onchange=showResult;
+  showResult();
   $("followPass").onclick=()=>{
     dialog.close();
     followEntry(+$("passRound").value,d.code);
@@ -91,4 +137,5 @@ function openPass(d,events,points,round) {
     driverSeason();
   };
   dialog.showModal();
+  dialog.scrollTop=0;
 }

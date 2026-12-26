@@ -84,7 +84,22 @@ body:has(#wideBay[open]) {overflow:hidden}
   position:relative;text-align:left;overflow:hidden;border-radius:14px;padding:22px 42% 22px 5%;min-height:202px;
   background:linear-gradient(117deg,#11151c 42%,transparent 74%),repeating-linear-gradient(117deg,#ffffff0b 0 2px,transparent 2px 6px),
   linear-gradient(117deg,#191b23 50%,var(--bay) 130%);border:1px solid #ffffff25}
+#crew button {border-top:3px solid var(--bay);transition:border-color .2s}
 #crew button:hover {border-color:var(--bay);color:white}
+#crew button:hover .suit {filter:drop-shadow(0 0 16px #fff3)}
+.formStrip {display:flex;gap:3px;margin-top:16px;flex-wrap:wrap}
+.formStrip i,#passResults i {display:block;background:#262d38;font:bold 12px/23px var(--mono);
+  border-radius:4px;text-align:center;min-width:27px;padding-inline:3px;color:white}
+.formStrip i.podium,#passResults i.podium {background:var(--bay);color:#090c10}
+.passBand {display:flex;gap:6px;align-items:center;justify-content:space-between;padding:10px 5%;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--bay) 19%,#101217),#101217);font-size:14px}
+#pinDriver {background:#202530;border:1px solid #49505d;border-radius:20px;padding:6px 10px;font-weight:700;white-space:nowrap}
+#pinDriver[aria-pressed=true] {background:var(--lime);color:var(--ink)}
+#passResults {margin:0 5% 16px;display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+#passResults button {display:grid;gap:4px;font:11px var(--mono);color:#bbc6d5;padding:4px 0;border-radius:5px}
+#passResults button:is(:hover,[aria-pressed=true]) {outline:2px solid white;color:white}
+#passResult {margin:8px 5% 0;color:var(--bay);font:bold 13px var(--mono)}
+@media(max-width:530px) {#passResults {grid-template-columns:repeat(6,1fr)}}
 #crew button:hover b {text-decoration:underline}
 #crew button small,#passFront small {color:var(--bay);font:bold 14px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 #crew strong,#passName {margin:12px 0 7px;font:italic 1000 clamp(23px,2vw,32px)/1 "Arial Black",Arial;

@@ -123,6 +123,8 @@ Use **Meet the drivers** in any garage. Full season shows every driver entered b
 
 Open a pass and choose a race to follow the driver and their teammate from lap one. The race menu only lists entries with that constructor. **Full season profile** includes all the driver's teams and shows GP-only performance.
 
+The strip on each pass shows the last five GP results for that team through the selected round, with podiums in team colour. Open the card for the driver's full year with that team. Choose a tile to inspect a result and follow the driver from lap one when timing exists. Pin one driver locally with the star. Run `node scripts/check-broadcast.mjs` after rebuilding.
+
 ### Expanded garage
 
 Use the upper-right expand button to fill the window. Press Escape or the same button to return. The camera keeps its angle and the studio fits the car to the available space. A static pit backdrop sits behind the interactive model. The software renderer computes lighting on the bodywork and projects tyre and chassis shadows onto the floor. Top view fades out the wall to keep the car visible.
