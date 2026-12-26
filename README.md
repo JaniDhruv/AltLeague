@@ -28,7 +28,8 @@ Verstappen takes the title by one point without scoring another point himself. M
 
 | In Race Room | Try this |
 | --- | --- |
-| [Paddock](docs/race-room.md#paddock-studio) | Tour 10 garages, rotate a 3D car and open a driver pass. Switch Red Bull from round 2 to round 3 to see the seat swap, then follow a driver from lap one. |
+| [Paddock](docs/race-room.md#paddock-studio) | Tour 10 garages, rotate a 3D car and pin a driver. Pick a points bar to see both teammates, then switch Red Bull from round 2 to round 3 to see the seat swap. |
+| [GP recap](docs/race-room.md#gp-recap) | Pick any race and jump from the podium to a driver's feed. In China, compare Hamilton's lap 41 with his final classification. |
 | [Race replay](docs/race-room.md#build-and-open) | Pick any of the 24 Grands Prix on the globe. Scrub through the timing tower, jump to a pit stop or compare two recorded lap times with Lap ghosts. |
 | [Drivers](docs/race-room.md#rivalries-and-teams) | Compare rivals across all 30 scoring sessions, see who contributed each team’s points and save a season recap. |
 | [Multiverse](docs/race-room.md#timeline-tree) | Hunt for the five title changes, fork a timeline or try double points at Abu Dhabi. |

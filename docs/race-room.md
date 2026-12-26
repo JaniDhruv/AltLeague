@@ -24,6 +24,14 @@ Hover over the chart to preview, click it to jump or focus the slider and use ar
 
 To exercise the built page in Chrome, follow the [optional test driver setup](performance-2025.md#reproduction) and run `node scripts/check-room.mjs`. It checks all 1,444 laps and 26,657 times, controls, DSQs, rendering at five widths and offline operation.
 
+## GP recap
+
+Open **GP recap** from Race stories or a replay. In a garage, choose a round and open **Full GP recap**. Discover starts with your pinned driver when entered, replay keeps the current driver and the garage starts with a team entry. Pick one of the three podium cards or any driver in the menu. Drag across their position trace to inspect an individual lap, then open the replay alongside their teammate. Play the race story for a short three-chapter introduction.
+
+Highlights come from completed-lap timing. The quickest recorded lap includes disqualified entries. For example, the China recap shows Hamilton's lap 41 time alongside his DSQ. Pit visits use the recorded duration, which can include time beyond stationary service. The first lap with the most pit visits and the first peak activity score are shown together when they coincide. The podium always uses the final classification.
+
+Run `node scripts/check-broadcast.mjs` after building. The offline browser check visits all 24 rounds, verifies driver and teammate selection, and saves desktop and mobile previews under `data/normalized/`.
+
 ## The butterfly effect
 
 Open **What if?** or play through a confirmed mechanical retirement. Playback pauses at the last completed lap. The race-specific shortcut opens the matching case. For example, select the Dutch GP, assume Norris finishes P4 and acknowledge the assumption. Compare the season drivers, teams and race order, then return to the historical lap. Every change resets the acknowledgement.

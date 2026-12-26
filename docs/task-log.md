@@ -1,5 +1,9 @@
 # Task completion log
 
+## R27 — GP recap
+
+Red on the absent recap button and later the missing lap scrubber. Rebuilt with python -m altleague.race_room. Chrome checks check-broadcast, check-room, check-fans and check-paddock passed offline. Verified all 24 round menus and podiums, the Las Vegas result, the Spanish withdrawal, jumps to Hamilton's laps 41 and 17 in China, and the story handoff. Reviewed data/normalized/gp-recap390.png and the desktop layout. Python unittest passed 60 tests and node --test scripts/tests/*.test.mjs passed 46. These are local historical timing highlights without video or synchronized telemetry.
+
 ## R26 — Paddock
 
 The broadcast check first found zero of 24 round buttons. After rebuilding, check-broadcast and check-paddock passed in offline Chrome. Verified Ferrari's zero GP and 12 sprint points in China, Red Bull's switch in Japan, and the unavailable Stroll feed in Spain. Inspected data/normalized/paddock-feed390.png. Position traces use completed laps, without synchronized car locations.

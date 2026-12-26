@@ -145,6 +145,7 @@ function showWeekends(id,round) {
     ? `${short(chosen.r)} · ${chosen.gp} GP pts`+(chosen.extra===undefined?"":` + ${chosen.extra} sprint pts`)
     : `Best haul · ${short(best.r)} · ${best.total} pts`;
   $("teamFeed").hidden=!chosen;
+  $("teamRecap").hidden=!chosen;
   $("teamFeed").replaceChildren();
   if(!chosen) return;
   for(const d of chosen.pair) {

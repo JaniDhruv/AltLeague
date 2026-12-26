@@ -93,7 +93,7 @@ body:has(#wideBay[open]) {overflow:hidden}
 #teamFeed span,#teamFeed b {justify-self:end}
 #teamFeed span {color:var(--bay);font-weight:bold;font-size:13px}
 #teamFeed small {color:#c2cad8}
-button svg.lapTrace {grid-column:1/-1;width:100%;height:54px;stroke:none;fill:none}
+svg.lapTrace {grid-column:1/-1;width:100%;height:54px;stroke:none;fill:none}
 @media(max-width:850px) {
   #weekends {grid-template-columns:repeat(12,1fr)}
   #weekends button {grid-template-rows:auto 18px auto;font-size:11px}

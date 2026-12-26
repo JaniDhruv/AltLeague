@@ -76,7 +76,10 @@
       <button id="watch">▶ &nbsp; Watch Australia</button>
       <button id="shuffle">Surprise me ↗</button>
     </div>
-    <div class="heading"><h2>Race stories</h2><button id="atlas" class="ghost">◎ &nbsp; Season globe</button></div>
+    <div class="heading storyNav"><h2>Race stories</h2>
+      <button id="openRecap" class="primary">▶ &nbsp; GP recap</button>
+      <button id="atlas" class="ghost">◎ &nbsp; Season globe</button>
+    </div>
     <div id="stories"></div>
     <div class="arcade">
       <button id="challenge"><span>Predict the past</span> Five races. Three drivers. Who’s ahead five laps later?<b>Play ↗</b></button>
@@ -131,6 +134,7 @@
         <div class="bayTitle"><b>Weekend points · Pick a round</b><strong id="weekTitle" aria-live="polite"></strong></div>
         <div id="weekends"></div>
         <div id="teamFeed" hidden></div>
+        <button id="teamRecap" hidden>Full GP recap ↗</button>
       </section>
       <div id="crew"></div>
       <small>Original helmet and suit designs · Select a pass to follow a driver.</small>
@@ -221,6 +225,7 @@
     </svg>
   </section>
   <div class="tools">
+    <button id="viewerRecap">▶ GP recap</button>
     <button id="follow"></button>
     <button id="ghosts">Lap ghosts ↗</button>
     <button id="turn" hidden></button>
@@ -411,6 +416,29 @@
       <button id="gpQuit" class="ghost">Exit</button>
     </div>
   </section>
+</dialog>
+<dialog id="gpRecap" aria-label="Grand Prix recap">
+  <form method="dialog">
+    <b>GP RECAP</b>
+    <select id="recapRound" aria-label="Recap Grand Prix"></select>
+    <button aria-label="Close GP recap">×</button>
+  </form>
+  <div id="recapHero">
+    <div id="recapVenue"></div>
+    <div id="podium" role="group" aria-label="Official podium. Select a driver to change the feed."></div>
+  </div>
+  <div class="recapDesk">
+    <section>
+      <h3>Race highlights <button id="recapFilm">▶ Play story</button></h3>
+      <div id="raceClips" class="clips"></div>
+    </section>
+    <section id="personal">
+      <label>Driver feed<select id="channel"></select></label>
+      <div id="channelInfo" aria-live="polite"></div>
+      <div id="driverClips" class="clips"></div>
+    </section>
+  </div>
+  <div id="recapNote">Select a moment to open the lap replay. Traces show positions by completed lap, with P1 at the top. Timing includes disqualified drivers. The podium uses final results.</div>
 </dialog>
 <dialog id="driverPass" aria-labelledby="passName">
   <form method="dialog"><button aria-label="Close driver pass">×</button></form>

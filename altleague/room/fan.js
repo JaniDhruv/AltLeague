@@ -189,8 +189,8 @@ $("drivers").onclick = () => {
   peopleTab("solo");
   driverSeason();
 };
-function followEntry(round,code) {
-  watch(round,1,code);
+function followEntry(round,code,n=1) {
+  watch(round,n,code);
   following = true;
   choose("B",teammate(race,selected("A")).code);
 }
