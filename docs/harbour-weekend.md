@@ -1,6 +1,6 @@
 # Harbour Circuit · A race weekend with a crew
 
-**R39 garage-to-track demo available · Next task R40.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
+**R40 engineer radio available · Next task R41.** In [Race Room](race-room.md#harbour-circuit), choose **Race weekend** to follow the car into the garage or **Quick race** to go directly to setup. The table below describes the planned weekend. The [2025 roadmap](2025-roadmap.md#cinematic-race-weekend) tracks completion.
 
 Build one playable evening with one fictional team at Harbour Circuit. The player meets their engineer, drives the existing qualifying lap and three-lap race, then talks about what actually happened. Keep **Quick race** available for players who want to drive immediately.
 
@@ -110,6 +110,16 @@ Run `node --test scripts/tests/preparation.test.mjs` for the finger and shot tim
 **R40 — Engineer radio.** Use recorded lines for the actual qualifying slot, race start, selected position changes, final lap and finish. Queue by priority, cancel stale calls, leave space between messages and briefly lower other sounds during speech. Caption each call. Keep radio optional.
 
 **Done when** a scripted race with a pass, immediate repass, pause and restart produces no overlapping or outdated calls. No radio after exit. The same driving inputs produce the same lap times and points with radio on or off.
+
+#### R40 team radio
+
+The headset in setup and on track controls calls and captions independently of engine sound. The result sheet keeps Rio’s last line for reading. A race restart keeps the grid without repeating the qualifying announcement. **Sound** mutes all audio and leaves captions available.
+
+`radio.js` reads the controller’s phase, position and lap. It waits 1.05 seconds for a place to settle and drops an unspoken position report after four seconds. A reversal cancels an inaccurate call. The last lap takes the pending slot ahead of position reports. The finish replaces any active message with the classified result. During racing, a 1.15-second gap separates transmissions. Speech runs on wall time and never advances the car.
+
+The 15 original lines use the same synthetic Rio voice as R36. Sound recorded one 45-second dry take with three seconds per line. FFmpeg 7.1 filtered the voice at 230 Hz and 4.9 kHz, compressed the dynamics and applied 18 dB of gain with a limiter. The offline builder embeds only the mono 32 kHz MP3 in `altleague/room/rio-radio.mp3`. The matching transcript and playback offsets live in `radio.js`. Web Audio decodes once when sound is enabled. Unavailable audio leaves the current caption in place and never starts a delayed call.
+
+Run `node --test scripts/tests/radio.test.mjs` for scheduling and race equivalence. After rebuilding, `node scripts/check-radio.mjs` stages race events in Chrome and records the actual output to `data/normalized/radio-mix.webm`. The deliberate repass interrupts a spoken call. `node scripts/check-finish.mjs` checks the result captions for wins, other podiums and lower finishes.
 
 **R41 — Finish and team reactions.** Use the R31 classification and R32 celebration rules. Stage the top three with animated drivers, team reactions and a trophy lift for the winner. For P4–P8, cut to a calm garage reaction and the results. Keep the timing board one action away.
 

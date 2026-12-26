@@ -50,6 +50,8 @@ try {
     assert.equal(await page.locator("#gpPodium .step").count(),0);
     await click("gpRace");
     await phase("flag");
+    assert.equal(await el("gpResultCall").getAttribute("data-call"),
+      position===1?"win":position<=3?"podium":"finish");
     const count=await page.locator("#gpPodium .step").count();
     assert.equal(count,position<=3?3:0);
     assert.equal(await el("gpPodium").isVisible(),position<=3);

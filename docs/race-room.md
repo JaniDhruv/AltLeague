@@ -100,7 +100,9 @@ Select **Ready · Qualifying** to watch the mechanic lower the car. From inside 
 
 Select **Setup** beside the tyre badge in either scene to pause and change tyres, difficulty, steering assist, gearbox or camera. Changes apply immediately. Look for red sidewalls on soft tyres and yellow on mediums. Rio's tablet shows the current selections. Choose **Done** and press Play to continue, or go straight to setup to review them before qualifying.
 
-Select **Sound off** to hear Rio. The briefing and race share that setting. Captions stay on when muted or when the browser blocks audio. With reduced motion enabled, press Play to begin. If WebGL 2 is unavailable, read the transcript and continue to setup. **Replay briefing** or **Meet engineer** lets you revisit the garage without losing your selections. Only **Start qualifying** begins the countdown. Release any controls held in the menu, then hold gas during the lights.
+Select **Sound off** to hear Rio. The briefing and race share that setting. With reduced motion enabled, press Play to begin. If WebGL 2 is unavailable, read the transcript and continue to setup. **Replay briefing** or **Meet engineer** lets you revisit the garage without losing your selections. Release any controls held in the menu, then hold gas during the lights.
+
+**Team radio** works in both routes and cameras. Rio confirms the grid spot you earned, calls the start and final lap, reacts to passes that stick and responds to your finish. The engine and crowd soften while Rio speaks. Captions stay on when muted or when the browser blocks audio. Tap **Radio** (the headset on small screens) to turn off both calls and radio captions while keeping driving sounds. The game remembers that choice locally. Pausing cancels the current message.
 
 Harbour Circuit is an original 2.3 km course with eight fictional cars and a standing start. Its results stay separate from 2025 standings. Exiting and reopening clears the session and restores the cockpit, automatic gearbox and medium tyres. The saved difficulty and steering assist still apply.
 

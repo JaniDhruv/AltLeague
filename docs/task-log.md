@@ -1,5 +1,13 @@
 # Task completion log
 
+## R40 — Engineer radio
+
+`node --test scripts/tests/radio.test.mjs` initially failed on the missing radio module. `node scripts/check-radio.mjs` failed on the missing headset control. Two additional failing tests caught a repeated grid announcement on race restart and an outdated pass call when a repass coincided with the last lap. Fixed both in the scheduler. The same simulated race with calls on and off gave identical lap times, order and points.
+
+Rebuilt with `python -m altleague.race_room`. All 60 Python and 75 Node tests passed with `python -m unittest` and `node --test scripts/tests/*.test.mjs`. Chrome passed `node scripts/check-radio.mjs`, `check-finish.mjs`, `check-routes.mjs`, `check-cockpit.mjs` and `check-gp.mjs --weekend`. The radio script stages positions and lap crossings, checks the number of simultaneous voices and forces a decoding failure. The weekend run drives qualifying and three laps. Reviewed captions at 1280 × 800, 390 × 844, 320 × 640 and 844 × 390. Physical mobile devices and controllers remain untested.
+
+Listened to all 15 original Rio calls, their filtered MP3 and the recorded browser mix. The grid numbers match, the engine softens under the calls and the crowd is audible under the win. A deliberate repass cuts off the start of “Nice move.” The final-lap and win excerpt is saved locally as `data/normalized/rio-final-lap.wav` and MP3. The standalone HTML is 5,448,820 bytes. Only the finished voice track ships. See [R40 team radio](harbour-weekend.md#r40-team-radio) for source and export details.
+
 ## R39 — Driver preparation and camera handoff
 
 `node --test scripts/tests/preparation.test.mjs` first failed on the missing hand module. `node scripts/check-routes.mjs` timed out waiting for preparation. A later route check caught the garage viewport parameter shadowing the tablet renderer. Renamed it and made the check report an unavailable briefing immediately. Visual review caught a hidden little finger and a cropped cuff in portrait. A final failing pose assertion prompted a second pass on the strap so the driver presses it down before letting go.

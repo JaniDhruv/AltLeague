@@ -372,6 +372,11 @@
 <dialog id="gp" aria-label="Harbour Circuit race">
   <canvas id="gpTrack" aria-label="Chase view of the fictional Harbour Circuit"></canvas>
   <div id="gpTools">
+    <button id="gpRadio" aria-label="Engineer radio" aria-pressed="true" title="Engineer radio">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 14v-3a9 9 0 0 1 18 0v5q0 5-7 5M3 11h4v7H5q-2 0-2-2zM21 11h-4v7h3M10 21h5"/>
+      </svg><span>Radio</span>
+    </button>
     <button id="gpSound" aria-pressed="false">Sound off</button>
     <button id="gpSkip" hidden>Skip to lights →</button>
     <button id="gpPause" aria-label="Pause circuit race">Ⅱ</button>
@@ -442,6 +447,7 @@
     </div>
   </dialog>
   <section id="gpHud" hidden>
+    <div id="gpCall" class="gpCall" role="status" aria-atomic="true" hidden></div>
       <div id="gpDriverTools">
         <meter id="gpEnergy" min="0" max="1" aria-label="Stored energy"></meter>
         <button id="gpDeploy" data-gp="deploy">ERS · Space</button>
@@ -471,6 +477,7 @@
   <section id="gpResult" class="gpPanel" hidden>
     <div class="kicker" id="gpSession"></div>
     <h2 id="gpStatus"></h2>
+    <div id="gpResultCall" class="gpCall" role="status" aria-atomic="true" hidden></div>
     <section id="gpPodium" aria-label="Harbour Circuit podium" hidden></section>
     <div id="gpSummary"></div>
     <div class="actions">

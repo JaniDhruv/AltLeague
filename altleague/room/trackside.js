@@ -1,13 +1,14 @@
 "use strict";
 
-// Procedural engine harmonics, passing air and a filtered stand roar. No samples.
-function trackside(button=$("soundDash")) {
+// Mix the procedural motor, wind and crowd under optional recorded team radio.
+function trackside(button=$("soundDash"),radioClip) {
   let ctx, motor, wind, crowd, scrub, rumble, harmonics, gate, enabled=false, cheer;
   let filter,latched=false;
+  let bed,recording,voice;
   function channel(level) {
     const gain=ctx.createGain();
     gain.gain.value=level;
-    gain.connect(gate);
+    gain.connect(bed);
     return gain;
   }
   function noise(buffer,hz,q) {
@@ -22,6 +23,15 @@ function trackside(button=$("soundDash")) {
     ctx=new AudioContext();
     gate=ctx.createGain();
     gate.gain.value=0;
+    bed=ctx.createGain();
+    bed.connect(gate);
+    if(radioClip){
+      // Decode once on the sound gesture. Never play a late line on decode.
+      try{
+        const bytes=Uint8Array.from(atob(radioClip.split(",")[1]),c=>c.charCodeAt(0));
+        ctx.decodeAudioData(bytes.buffer).then(buffer=>{recording=buffer;}).catch(()=>{});
+      }catch{/* A missing clip leaves captions and driving sounds available. */}
+    }
     filter=ctx.createBiquadFilter();
     filter.type="lowpass";filter.frequency.value=21000;
     gate.connect(filter).connect(ctx.destination);
@@ -42,6 +52,27 @@ function trackside(button=$("soundDash")) {
     crowd=noise(buffer,990,2.1);
     scrub=noise(buffer,1650,4.1);
     rumble=noise(buffer,125,1.8);
+  }
+  function transmit(call){
+    if(voice){
+      voice.onended=null;
+      voice.stop();
+      voice.disconnect();
+      voice=null;
+      bed.gain.setTargetAtTime(1,ctx.currentTime,.12);
+    }
+    if(!call || !recording || !enabled || ctx.state!=="running")return;
+    const source=ctx.createBufferSource();
+    source.buffer=recording;
+    source.connect(gate);
+    source.onended=()=>{
+      if(voice!==source)return;
+      voice=null;
+      bed.gain.setTargetAtTime(1,ctx.currentTime,.12);
+    };
+    source.start(0,call.offset,call.duration);
+    voice=source;
+    bed.gain.setTargetAtTime(.28,ctx.currentTime,.035);
   }
   function visor(seal){
     if(!enabled || latched)return;
@@ -91,6 +122,7 @@ function trackside(button=$("soundDash")) {
       if(!ctx) init();
       await ctx.resume();
       enabled=!enabled;
+      if(!enabled)transmit(null);
       gate.gain.setTargetAtTime(enabled?.75:0,ctx.currentTime,.04);
       button.textContent=enabled?"Sound on":"Sound off";
       button.setAttribute("aria-pressed",enabled);
@@ -100,5 +132,5 @@ function trackside(button=$("soundDash")) {
       button.disabled=true;
     }
   }
-  return {update,toggle,visor};
+  return {update,toggle,visor,transmit};
 }

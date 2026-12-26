@@ -1,6 +1,9 @@
 "use strict";
 (()=>{
-  const gp=grandPrix,dialog=$("gp"),sound=trackside($("gpSound"));
+  const gp=grandPrix,dialog=$("gp"),sound=trackside($("gpSound"),engineerRadio.clip);
+  const nextCall=engineerRadio.create(),radio=$("gpRadio");
+  let radioOn=readLocal("harbour.radio",true),currentCall=null,radioTimer;
+  radio.setAttribute("aria-pressed",radioOn);
   const briefing=$("briefing");
   $("harbourOutline").setAttribute("d","M"+gp.track.filter((_,i)=>i%4===0)
     .map(p=>Math.round(p.x)+","+Math.round(p.y)).join(" ")+"Z");
@@ -38,8 +41,45 @@
     const place=s.targets?0:gp.order(s).indexOf(s.player)+1;
     return {...s.player,elapsed:s.elapsed,pitch:s.player.rpm/60,passed:place===1,podium:place>0 && place<=3};
   }
-  function showPhase(next){
+  function syncRadio(position){
+    const session=s.targets && phase==="drive"?"solo":phase;
+    const now=performance.now()/1000;
+    const call=nextCall({phase:session,position,lap:s.player.times.length+1,enabled:radioOn},now);
+    if(call===currentCall)return;
+    clearTimeout(radioTimer);
+    currentCall=call;
+    sound.transmit(call);
+    // Keep the completed quote on its own result sheet so the action
+    // buttons don't move underneath the pointer when speech ends.
+    if(!call && radioOn && (phase==="qualified" || phase==="flag")){
+      delete $("gpResultCall").dataset.call;
+      return;
+    }
+    for(const id of ["gpCall","gpResultCall"]){
+      const bar=$(id);
+      bar.hidden=true;
+      bar.replaceChildren();
+      delete bar.dataset.call;
+    }
+    if(!call)return;
+    const bar=$(phase==="drive"?"gpCall":"gpResultCall");
+    const name=document.createElement("strong");
+    name.textContent="RIO VEGA";
+    bar.dataset.call=call.id;
+    bar.append(name,document.createTextNode(call.text));
+    bar.hidden=false;
+    // The result screens have no driving loop to retire captions.
+    if(!active())radioTimer=setTimeout(()=>syncRadio(position),call.duration*1000+20);
+  }
+  radio.onclick=()=>{
+    radioOn=!radioOn;
+    radio.setAttribute("aria-pressed",radioOn);
+    saveLocal("harbour.radio",radioOn);
+    syncRadio(gp.order(s).indexOf(s.player)+1);
+  };
+  function showPhase(next,position){
     phase=dialog.dataset.phase=next;
+    $("gpResultCall").hidden=true;
     if(next!=="flag"){
       $("gpPodium").hidden=true;
       $("gpPodium").replaceChildren();
@@ -56,6 +96,7 @@
     $("gpRestart").textContent=phase==="pause" && !s.targets?"Restart race":
       phase==="flag"?"New qualifying":"Retry qualifying";
     sound.update(phase,audio());
+    syncRadio(position??gp.order(s).indexOf(s.player)+1);
     last=null;
     if(frame) cancelAnimationFrame(frame);
     frame=null;
@@ -117,8 +158,8 @@
     s=gp.grid(tyre,dialog.dataset.view,lapTime,settings());
     s.player.manual=paddles;
     lights=3;carry=0;
-    showPhase("qualified");
     const slot=s.cars.indexOf(s.player)+1;
+    showPhase("qualified",slot);
     $("gpStatus").textContent=slot===1?"Pole position · P1":"Qualified P"+slot;
     $("gpSummary").innerHTML="<p>Your lap · <b>"+time(lapTime)+"</b> · "+tyre+" tyres</p>"+
       "<small>"+levelName()+" · Starting grid · Three laps</small><ol>"+s.cars.map(c=>
@@ -181,7 +222,7 @@
     const p=s.player,fast=Math.min(...p.times);
     const key=["harbour",s.difficulty,s.assist,p.manual?"manual":"auto",tyre].join(".");
     const best=readLocal(key,null);
-    showPhase("flag");
+    showPhase("flag",position);
     $("gpStatus").textContent=position===1?"Race winner · P1":position<=3?"Podium · P"+position:"Finished P"+position;
     if(position<=3)podium(rows,position);
     const record=typeof best!=="number" || p.finish<best;
@@ -198,6 +239,7 @@
   }
   function raceBoard(){
     const p=s.player,field=gp.order(s),position=field.indexOf(p);
+    if(phase==="drive" && !s.finished)syncRadio(position+1);
     $("gpPlace").textContent="P"+(position+1)+" / 8";
     $("gpLap").textContent="LAP "+Math.min(p.times.length+1,gp.laps)+" / "+gp.laps;
     const start=Math.min(5,Math.max(0,position-1));
